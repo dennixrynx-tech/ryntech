@@ -31,18 +31,150 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initCliTerminal, 'CliTerminal');
   safeInit(initNetworkOfferPanels, 'NetworkOfferPanels');
   safeInit(initNetworkOffersWallpaper, 'NetworkOffersWallpaper');
+  safeInit(initNetworkOfferLinks, 'NetworkOfferLinks');
+  safeInit(initNetworkCheckout, 'NetworkCheckout');
 });
+
+function initNetworkOfferLinks() {
+  document.querySelectorAll('.network-offer-list li').forEach(row => {
+    const name = row.querySelector('span')?.textContent.trim();
+    const amountText = row.querySelector('strong')?.textContent || '';
+    const validity = row.querySelector('small')?.textContent.trim();
+    const amount = amountText.replace(/[^\d]/g, '');
+    if (!name || !amount) return;
+
+    row.setAttribute('role', 'link');
+    row.setAttribute('tabindex', '0');
+    row.classList.add('network-offer-selectable');
+    row.setAttribute('aria-label', `Pay KSh ${amount} for ${name}, ${validity || ''}`);
+
+    const openCheckout = () => {
+      const params = new URLSearchParams({
+        bundle: `${name} ${validity ? `- ${validity}` : ''}`,
+        amount
+      });
+      window.location.href = `network-payment.html?${params.toString()}`;
+    };
+
+    row.addEventListener('click', openCheckout);
+    row.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCheckout();
+      }
+    });
+  });
+}
+
+function initNetworkCheckout() {
+  const form = document.getElementById('mpesaCheckoutForm');
+  if (!form) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const bundle = params.get('bundle') || 'RynCorp Internet Bundle';
+  const amount = params.get('amount') || '';
+  document.getElementById('checkoutBundleName').textContent = bundle;
+  document.getElementById('mpesaAmount').value = amount;
+
+  const status = document.getElementById('mpesaPaymentStatus');
+  const submitButton = document.getElementById('mpesaSubmitButton');
+
+  async function pollStatus(checkoutRequestId) {
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      await new Promise(resolve => window.setTimeout(resolve, 5000));
+      try {
+        const result = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
+        const transaction = await result.json();
+        if (transaction.status === 'SUCCESS') {
+          status.textContent = `Payment received${transaction.receipt ? ` — receipt ${transaction.receipt}` : ''}.`;
+          status.dataset.state = 'success';
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+          return;
+        }
+        if (transaction.status === 'FAILED') {
+          status.textContent = transaction.resultDescription || 'Payment was not completed.';
+          status.dataset.state = 'error';
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+          return;
+        }
+      } catch (error) {
+        console.error('Could not check M-Pesa payment status:', error);
+      }
+    }
+    status.textContent = 'Payment is still pending. If approved, wait for the confirmation SMS.';
+    status.dataset.state = 'pending';
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    submitButton.disabled = true;
+    submitButton.setAttribute('aria-busy', 'true');
+    status.textContent = 'Sending the M-Pesa payment prompt...';
+    status.dataset.state = 'pending';
+
+    try {
+      const response = await fetch('/api/mpesa/stk-push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: formData.get('phone'),
+          amount: formData.get('amount'),
+          bundle
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        status.textContent = result.message || 'Could not start the M-Pesa payment.';
+        status.dataset.state = 'error';
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        return;
+      }
+
+      status.textContent = result.message || 'Check your phone and enter your M-Pesa PIN.';
+      status.dataset.state = 'pending';
+      if (result.checkoutRequestId) pollStatus(result.checkoutRequestId);
+    } catch (error) {
+      console.error('Could not submit M-Pesa payment:', error);
+      status.textContent = 'Could not connect to the payment service.';
+      status.dataset.state = 'error';
+      submitButton.disabled = false;
+      submitButton.removeAttribute('aria-busy');
+    }
+  });
+
+  const voucherForm = document.getElementById('voucherLoginForm');
+  voucherForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = new FormData(voucherForm).get('voucherCode');
+    const voucherStatus = document.getElementById('voucherStatus');
+    voucherStatus.textContent = code
+      ? 'Voucher verification is not connected yet. The code is ready for backend validation.'
+      : 'Enter a voucher code.';
+    voucherStatus.dataset.state = code ? 'pending' : 'error';
+  });
+}
 
 function initNetworkOffersWallpaper() {
   const wallpapers = Array.from(document.querySelectorAll('.network-offers-wallpaper'));
   if (wallpapers.length < 2) return;
 
-  let activeIndex = 0;
+  let activeIndex = wallpapers.findIndex(wallpaper => wallpaper.classList.contains('is-active'));
+  if (activeIndex < 0) {
+    activeIndex = 0;
+    wallpapers[activeIndex].classList.add('is-active');
+  }
+
   window.setInterval(() => {
     wallpapers[activeIndex].classList.remove('is-active');
     activeIndex = (activeIndex + 1) % wallpapers.length;
     wallpapers[activeIndex].classList.add('is-active');
-  }, 8000);
+  }, 7000);
 }
 
 function initNetworkOfferPanels() {

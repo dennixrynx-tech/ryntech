@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bundle Checkout | RynCorp Network Solutions</title>
+  <meta name="description" content="Pay for a RynCorp internet bundle using M-Pesa.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="network-checkout-page">
+  <div class="network-offers-wallpapers" aria-hidden="true">
+    <img class="network-offers-wallpaper is-active" src="images/network-wallpaper-01.jpg" alt="">
+  </div>
+
+  <main class="network-checkout-main">
+    <a class="network-checkout-back" href="network-offers.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to network offers
+    </a>
+
+    <section class="network-checkout-grid" aria-label="Bundle checkout and voucher login">
+      <article class="network-payment-card">
+        <p class="network-offer-label">Secure M-Pesa payment</p>
+        <h1 id="checkoutBundleName">Internet bundle</h1>
+        <p class="network-payment-subtitle">Enter your M-Pesa number, confirm the amount and approve the phone prompt.</p>
+
+        <form id="mpesaCheckoutForm">
+          <label for="mpesaPhone">M-Pesa phone number</label>
+          <input id="mpesaPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="0712 345 678" maxlength="12" required>
+
+          <label for="mpesaAmount">Amount (KSh)</label>
+          <input id="mpesaAmount" name="amount" type="number" inputmode="numeric" min="1" max="70000" required>
+
+          <button class="network-confirm-payment" id="mpesaSubmitButton" type="submit">
+            <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+            Confirm &amp; Pay with M-Pesa
+          </button>
+        </form>
+
+        <p class="network-payment-status" id="mpesaPaymentStatus" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="network-voucher-card">
+        <p class="network-offer-label">Existing customer</p>
+        <h2>Voucher code login</h2>
+        <form id="voucherLoginForm">
+          <label for="voucherCode">Voucher code</label>
+          <input id="voucherCode" name="voucherCode" type="text" autocomplete="off"
+            placeholder="Enter voucher code" required>
+          <button class="network-voucher-button" type="submit">
+            <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+            Login with voucher
+          </button>
+        </form>
+        <p class="network-payment-status" id="voucherStatus" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

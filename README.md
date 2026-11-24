@@ -36,6 +36,15 @@ Passwords are handled by Supabase Auth. After signing in or confirming an accoun
 
 The customer dashboard shows WiFi usage and package status as unavailable until a WiFi billing/service API is connected. Its package cards are temporary reference examples from public Truth WiFi listings, clearly marked as unconfirmed RynCorp offers; no package purchase is processed.
 
+## M-Pesa STK Push
+
+The Network Solutions offer rows open `network-payment.html`, where customers enter their M-Pesa phone number and confirm the bundle amount. The Node endpoint at `POST /api/mpesa/stk-push` starts Daraja STK Push and `/api/mpesa/callback` receives Safaricom payment results.
+
+1. Copy `.env.example` to `.env`.
+2. Enter sandbox or production Daraja credentials, the passkey, Till/Business Short Code `1944467`, and a public HTTPS callback URL.
+3. Start the site with `npm start`.
+4. Do not put Consumer Secret or Passkey values in HTML or JavaScript.
+
 ## Contact form
 
 The form opens the visitor's configured email application with the message addressed to Dennis. A server-side form service can be added later if direct background delivery is required.

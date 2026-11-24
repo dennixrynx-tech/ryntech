@@ -13,7 +13,7 @@ test('sitemap lists the main public pages', () => {
 });
 
 test('main HTML pages contain viewport and stylesheet metadata', () => {
-  for (const file of ['index.html', 'network-offers.html', 'ryncorp-wifi.html', 'exchange.html']) {
+  for (const file of ['index.html', 'network-offers.html', 'network-payment.html', 'ryncorp-wifi.html', 'exchange.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /name="viewport"/);
     assert.match(html, /href="styles\.css"/);

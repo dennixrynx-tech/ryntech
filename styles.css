@@ -868,6 +868,14 @@ body {
 }
 
 @media (max-width: 768px) {
+  .network-checkout-main {
+    padding-top: 2rem;
+  }
+
+  .network-checkout-grid {
+    grid-template-columns: 1fr;
+  }
+
   .ovm-twin-grid {
     grid-template-columns: 1fr;
   }
@@ -3435,9 +3443,7 @@ input[type="range"] {
 /* Network Offers Page */
 .network-offers-page {
   position: relative;
-  background:
-    radial-gradient(ellipse at 50% 0, rgba(16, 185, 129, 0.1), transparent 55%),
-    var(--bg-dark);
+  background: transparent;
 }
 
 .network-offers-wallpapers {
@@ -3449,12 +3455,7 @@ input[type="range"] {
 }
 
 .network-offers-wallpapers::after {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgba(5, 14, 24, 0.58), rgba(5, 14, 24, 0.82)),
-    radial-gradient(circle at 50% 20%, transparent, rgba(5, 14, 24, 0.42));
-  content: "";
+  display: none;
 }
 
 .network-offers-wallpaper {
@@ -3465,17 +3466,19 @@ input[type="range"] {
   opacity: 0;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.72) contrast(1.05);
+  background: #050e18;
+  filter: saturate(0.88) contrast(1.03);
   transition: opacity 1.2s ease-in-out;
 }
 
 .network-offers-wallpaper.is-active {
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .network-offers-page .navbar {
-  background: rgba(15, 23, 42, 0.48);
-  backdrop-filter: blur(14px);
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
 }
 
 .network-offers-page .nav-actions {
@@ -3496,9 +3499,16 @@ input[type="range"] {
 }
 
 .network-offers-intro {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto 2.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(18, 18, 20, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   text-align: center;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
 }
 
 .network-offers-eyebrow,
@@ -3529,12 +3539,14 @@ input[type="range"] {
   gap: 0.75rem;
   margin: 0 auto 2rem;
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(18, 18, 20, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text-muted);
   text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 .offers-ticker i {
@@ -3550,11 +3562,12 @@ input[type="range"] {
 
 .network-offer-panel {
   overflow: hidden;
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  background: rgba(15, 23, 42, 0.68);
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(18, 18, 20, 0.56);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .network-offer-toggle {
@@ -3573,7 +3586,7 @@ input[type="range"] {
   text-align: left;
 }
 
-.network-offer-toggle > span:nth-child(2) {
+.network-offer-toggle>span:nth-child(2) {
   display: grid;
   gap: 0.2rem;
 }
@@ -3601,8 +3614,9 @@ input[type="range"] {
 
 .network-offer-card {
   padding: 0 1.1rem 1.1rem;
-  border-top: 1px solid var(--border-glass);
-  background: rgba(5, 14, 24, 0.38);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(18, 18, 20, 0.38);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
   animation: networkOfferUnfold 0.25s ease-out;
 }
 
@@ -3628,11 +3642,12 @@ input[type="range"] {
   height: 46px;
   margin: 0;
   place-items: center;
-  border: 1px solid var(--border-accent);
+  border: 0;
   border-radius: 14px;
-  background: var(--accent-emerald-glow);
+  background: transparent;
   color: var(--accent-emerald);
   font-size: 1.1rem;
+  color-scheme: var(--exchange-gold);
 }
 
 .network-offer-label {
@@ -3676,9 +3691,12 @@ input[type="range"] {
   gap: 0.15rem 0.5rem;
   align-items: baseline;
   padding: 0.7rem 0.75rem;
-  border: 1px solid var(--border-glass);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(18, 18, 20, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 .network-offer-list span {
@@ -3706,11 +3724,13 @@ input[type="range"] {
   gap: 1rem;
   margin-top: 1.25rem;
   padding: 1.25rem;
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-lg);
-  background: rgba(15, 23, 42, 0.68);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(18, 18, 20, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 .network-purchase-panel h2 {
@@ -3722,6 +3742,156 @@ input[type="range"] {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.82rem;
+}
+
+.network-offer-selectable {
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.network-offer-selectable:hover,
+.network-offer-selectable:focus-visible {
+  border-color: rgba(245, 196, 94, 0.48);
+  background: rgba(245, 196, 94, 0.08);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.network-checkout-page {
+  min-height: 100vh;
+  background: #080707;
+  color: #FFFFFF;
+}
+
+.network-checkout-main {
+  position: relative;
+  z-index: 2;
+  width: min(980px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 6rem 0 3rem;
+}
+
+.network-checkout-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.network-checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 1rem;
+}
+
+.network-payment-card,
+.network-voucher-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(74, 48, 32, 0.68);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 1.35rem;
+}
+
+.network-voucher-card {
+  background: rgba(18, 13, 11, 0.72);
+}
+
+.network-payment-card h1,
+.network-voucher-card h2 {
+  margin: 0.35rem 0 0.55rem;
+  color: #FFFFFF;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+.network-payment-subtitle {
+  margin: 0 0 1.15rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+}
+
+.network-payment-card form,
+.network-voucher-card form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.network-payment-card label,
+.network-voucher-card label {
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.network-payment-card input,
+.network-voucher-card input {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #25180F;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  outline: none;
+}
+
+.network-payment-card input:focus,
+.network-voucher-card input:focus {
+  border-color: #F5C45E;
+  box-shadow: 0 0 0 3px rgba(245, 196, 94, 0.18);
+}
+
+.network-confirm-payment,
+.network-voucher-button {
+  min-height: 50px;
+  margin-top: 0.35rem;
+  border: 0;
+  border-radius: 999px;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.network-confirm-payment {
+  background: linear-gradient(105deg, #4A3020, #1B120D);
+  border: 1px solid rgba(245, 196, 94, 0.48);
+}
+
+.network-voucher-button {
+  background: #FFFFFF;
+  color: #352116;
+}
+
+.network-confirm-payment:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.network-payment-status {
+  min-height: 1.2rem;
+  margin: 0.8rem 0 0;
+  color: #F5C45E;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.network-payment-status[data-state="error"] {
+  color: #FEB4B4;
+}
+
+.network-payment-status[data-state="success"] {
+  color: #A7F3D0;
 }
 
 .network-purchase-button,
