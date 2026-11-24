@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Deploy to Vercel",
+      "type": "shell",
+      "command": "npx vercel --prod",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Start Local Preview",
+      "type": "shell",
+      "command": "npx serve . -l 5000",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
