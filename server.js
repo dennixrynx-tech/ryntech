@@ -82,7 +82,10 @@ function darajaUrls() {
       : 'https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials',
     stk: sandbox
       ? 'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest'
-      : 'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest'
+      : 'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest',
+    query: sandbox
+      ? 'https://sandbox.safaricom.co.ke/mpesa/stkpushquery/v1/query'
+      : 'https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query'
   };
 }
 
@@ -142,6 +145,7 @@ async function handleStkPush(request, response) {
 
     const timestamp = timestampNow();
     const shortCode = process.env.MPESA_BUSINESS_SHORT_CODE;
+    const partyB = process.env.MPESA_PARTY_B || process.env.MPESA_TILL_NUMBER || shortCode;
     const password = Buffer.from(`${shortCode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
     const accessToken = await getAccessToken();
     const urls = darajaUrls();
@@ -159,7 +163,7 @@ async function handleStkPush(request, response) {
         TransactionType: process.env.MPESA_TRANSACTION_TYPE || 'CustomerBuyGoodsOnline',
         Amount: amount,
         PartyA: phone,
-        PartyB: shortCode,
+        PartyB: partyB,
         PhoneNumber: phone,
         CallBackURL: callbackUrl,
         AccountReference: process.env.MPESA_ACCOUNT_REFERENCE || 'RYNCORP',
@@ -198,25 +202,85 @@ async function handleStkPush(request, response) {
   }
 }
 
+async function checkTransactionStatus(checkoutRequestId) {
+  let record = transactions.get(checkoutRequestId);
+  if (!record) {
+    record = { status: 'PENDING', checkoutRequestId };
+  }
+
+  if (record.status !== 'PENDING') {
+    return record;
+  }
+
+  try {
+    const urls = darajaUrls();
+    const timestamp = timestampNow();
+    const shortCode = process.env.MPESA_BUSINESS_SHORT_CODE;
+    const password = Buffer.from(`${shortCode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
+    const accessToken = await getAccessToken();
+
+    const queryResponse = await fetch(urls.query, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        BusinessShortCode: shortCode,
+        Password: password,
+        Timestamp: timestamp,
+        CheckoutRequestID: checkoutRequestId
+      })
+    });
+
+    const queryData = await queryResponse.json();
+    if (queryData && queryData.ResultCode !== undefined) {
+      const code = Number(queryData.ResultCode);
+      record.resultCode = code;
+      record.resultDescription = queryData.ResultDesc;
+      record.status = code === 0 ? 'SUCCESS' : 'FAILED';
+      transactions.set(checkoutRequestId, record);
+    }
+  } catch (error) {
+    console.error('M-Pesa STK status query error:', error);
+  }
+
+  return record;
+}
+
 function handleMpesaCallback(request, response) {
   readJson(request).then(body => {
     const callback = body.Body && body.Body.stkCallback;
-    if (!callback) {
+    if (!callback || !callback.CheckoutRequestID) {
       sendJson(response, 400, { success: false, message: 'Invalid Safaricom callback.' });
       return;
     }
 
-    const record = transactions.get(callback.CheckoutRequestID);
-    if (record) {
-      record.status = callback.ResultCode === 0 ? 'SUCCESS' : 'FAILED';
-      record.resultCode = callback.ResultCode;
-      record.resultDescription = callback.ResultDesc;
-      if (Array.from(callback.CallbackMetadata?.Item || []).length) {
-        const metadata = Object.fromEntries(callback.CallbackMetadata.Item.map(item => [item.Name, item.Value]));
-        record.receipt = metadata.MpesaReceiptNumber || null;
-      }
-      transactions.set(callback.CheckoutRequestID, record);
+    let record = transactions.get(callback.CheckoutRequestID);
+    if (!record) {
+      record = {
+        checkoutRequestId: callback.CheckoutRequestID,
+        bundle: 'RynCorp Internet Bundle'
+      };
     }
+
+    record.status = callback.ResultCode === 0 ? 'SUCCESS' : 'FAILED';
+    record.resultCode = callback.ResultCode;
+    record.resultDescription = callback.ResultDesc;
+
+    if (Array.isArray(callback.CallbackMetadata?.Item)) {
+      const metadata = Object.fromEntries(
+        callback.CallbackMetadata.Item
+          .filter(item => item && item.Name)
+          .map(item => [item.Name, item.Value])
+      );
+      record.receipt = metadata.MpesaReceiptNumber || record.receipt || null;
+      if (metadata.Amount) record.amount = metadata.Amount;
+      if (metadata.PhoneNumber) record.phone = String(metadata.PhoneNumber);
+      if (metadata.TransactionDate) record.transactionDate = metadata.TransactionDate;
+    }
+
+    transactions.set(callback.CheckoutRequestID, record);
     sendJson(response, 200, { ResultCode: 0, ResultDesc: 'Callback received successfully' });
   }).catch(() => sendJson(response, 400, { success: false, message: 'Invalid callback JSON.' }));
 }
@@ -236,7 +300,7 @@ const server = http.createServer(async (request, response) => {
 
   if (request.method === 'GET' && requestUrl.pathname.startsWith('/api/mpesa/status/')) {
     const checkoutRequestId = decodeURIComponent(requestUrl.pathname.split('/').pop());
-    const transaction = transactions.get(checkoutRequestId);
+    const transaction = await checkTransactionStatus(checkoutRequestId);
     sendJson(response, 200, transaction || { status: 'UNKNOWN' });
     return;
   }
@@ -282,6 +346,16 @@ const server = http.createServer(async (request, response) => {
   });
 });
 
-server.listen(port, '0.0.0.0', () => {
-  console.log(`RynCorp site server running at http://localhost:${port}`);
-});
+if (require.main === module) {
+  server.listen(port, '0.0.0.0', () => {
+    console.log(`RynCorp site server running at http://localhost:${port}`);
+  });
+}
+
+module.exports = {
+  server,
+  normalizePhone,
+  darajaUrls,
+  timestampNow,
+  transactions
+};
