@@ -188,16 +188,8 @@ function initNetworkOfferPanels() {
       if (!panel) return;
 
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggles.forEach(otherToggle => {
-        const otherPanel = document.getElementById(otherToggle.getAttribute('aria-controls'));
-        otherToggle.setAttribute('aria-expanded', 'false');
-        if (otherPanel) otherPanel.hidden = true;
-      });
-
-      if (!isOpen) {
-        toggle.setAttribute('aria-expanded', 'true');
-        panel.hidden = false;
-      }
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      panel.hidden = isOpen;
     });
   });
 }
