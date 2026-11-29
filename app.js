@@ -198,6 +198,11 @@ function initNetworkOfferPanels() {
    0. Theme Toggle Switch (Dark / Light Mode)
    ---------------------------------------------------- */
 function initThemeToggle() {
+  if (document.body.classList.contains('network-offers-page')) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    return;
+  }
+
   const toggleBtn = document.getElementById('themeToggleBtn');
   const savedTheme = localStorage.getItem('dk_theme') || 'dark';
 

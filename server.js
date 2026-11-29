@@ -145,7 +145,6 @@ async function handleStkPush(request, response) {
 
     const timestamp = timestampNow();
     const shortCode = process.env.MPESA_BUSINESS_SHORT_CODE;
-    const partyB = process.env.MPESA_PARTY_B || process.env.MPESA_TILL_NUMBER || shortCode;
     const password = Buffer.from(`${shortCode}${process.env.MPESA_PASSKEY}${timestamp}`).toString('base64');
     const accessToken = await getAccessToken();
     const urls = darajaUrls();
@@ -163,7 +162,7 @@ async function handleStkPush(request, response) {
         TransactionType: process.env.MPESA_TRANSACTION_TYPE || 'CustomerBuyGoodsOnline',
         Amount: amount,
         PartyA: phone,
-        PartyB: partyB,
+        PartyB: shortCode,
         PhoneNumber: phone,
         CallBackURL: callbackUrl,
         AccountReference: process.env.MPESA_ACCOUNT_REFERENCE || 'RYNCORP',
