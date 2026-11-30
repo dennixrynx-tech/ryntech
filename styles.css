@@ -6023,6 +6023,66 @@ input[type="range"] {
   scroll-margin-top: 1rem;
 }
 
+.wifi-dashboard-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.wifi-dashboard-detail-grid>.wifi-dashboard-panel {
+  width: 100%;
+  margin: 0;
+  animation: wifiPanelZoomIn 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+#wifiProfile,
+#wifiEditProfilePanel {
+  grid-column: 1;
+}
+
+#wifiPasswordPanel,
+#wifiPurchasedPlans {
+  grid-column: 2;
+}
+
+#wifiDevices {
+  grid-column: 1 / -1;
+}
+
+@keyframes wifiPanelZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.wifi-recent-login-details {
+  margin-top: 0.9rem;
+  border-top: 1px solid #E5E7EB;
+  color: #111827;
+}
+
+.wifi-recent-login-details summary {
+  padding-top: 0.65rem;
+  color: #9700A8;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.wifi-profile-details-card .wifi-login-history {
+  max-height: 130px;
+  padding: 0.4rem 0 0 1.1rem;
+  color: #374151;
+}
+
 .wifi-device-card {
   display: flex;
   align-items: center;
@@ -6127,6 +6187,18 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 
+  .wifi-dashboard-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #wifiProfile,
+  #wifiPasswordPanel,
+  #wifiEditProfilePanel,
+  #wifiPurchasedPlans,
+  #wifiDevices {
+    grid-column: 1;
+  }
+
   .wifi-plan-metrics {
     grid-template-columns: 1fr;
   }
@@ -6157,6 +6229,10 @@ input[type="range"] {
 @media (prefers-reduced-motion: reduce) {
   .wifi-background-slide {
     transition: none;
+  }
+
+  .wifi-dashboard-detail-grid>.wifi-dashboard-panel {
+    animation: none;
   }
 }
 

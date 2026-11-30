@@ -296,6 +296,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('wifiProfileEmail').textContent = accountEmail;
     document.getElementById('wifiProfileName').textContent = user.user_metadata?.full_name || 'Not provided';
     document.getElementById('wifiEditFullName').value = user.user_metadata?.full_name || '';
+    document.getElementById('wifiEditEmail').value = user.email || '';
     passwordResetButton.disabled = !user.email;
 
     passwordForm.addEventListener('submit', async event => {
@@ -340,22 +341,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     editProfileForm.addEventListener('submit', async event => {
       event.preventDefault();
       const fullName = document.getElementById('wifiEditFullName').value.trim();
+      const newEmail = document.getElementById('wifiEditEmail').value.trim();
       editProfileSubmitButton.disabled = true;
-      editProfileStatus.textContent = 'Saving your name...';
+      editProfileStatus.textContent = 'Saving your profile...';
       editProfileStatus.dataset.state = 'pending';
       try {
-        const { error } = await client.auth.updateUser({ data: { full_name: fullName } });
+        const updates = { data: { full_name: fullName } };
+        if (newEmail.toLowerCase() !== String(user.email || '').toLowerCase()) updates.email = newEmail;
+        const { error } = await client.auth.updateUser(updates);
         if (error) {
-          editProfileStatus.textContent = error.message || 'Could not save your name.';
+          editProfileStatus.textContent = error.message || 'Could not save your profile.';
           editProfileStatus.dataset.state = 'error';
           return;
         }
         document.getElementById('wifiProfileName').textContent = fullName || 'Not provided';
-        editProfileStatus.textContent = 'Your name has been updated.';
+        if (newEmail.toLowerCase() !== String(user.email || '').toLowerCase()) {
+          editProfileStatus.textContent = 'Name saved. Check your new email to confirm the address change.';
+        } else {
+          editProfileStatus.textContent = 'Your profile has been updated.';
+        }
         editProfileStatus.dataset.state = 'success';
       } catch (error) {
-        console.error('Could not update the WiFi account name:', error);
-        editProfileStatus.textContent = 'Could not save your name. Please try again.';
+        console.error('Could not update the WiFi account profile:', error);
+        editProfileStatus.textContent = 'Could not save your profile. Please try again.';
         editProfileStatus.dataset.state = 'error';
       } finally {
         editProfileSubmitButton.disabled = false;

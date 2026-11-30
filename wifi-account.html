@@ -130,12 +130,10 @@
         </button>
       </div>
 
-      <section class="wifi-dashboard-grid wifi-dashboard-panel" id="wifiProfile" hidden
-        aria-label="My profile details">
-        <section class="wifi-dashboard-card wifi-profile-details-card" aria-labelledby="wifiDashboardDetailsTitle">
-          <div class="wifi-dashboard-card-heading">
-            <h2 id="wifiDashboardDetailsTitle">My profile</h2>
-          </div>
+      <div class="wifi-dashboard-detail-grid">
+        <section class="wifi-dashboard-card wifi-profile-details-card wifi-dashboard-panel" id="wifiProfile" hidden
+          aria-labelledby="wifiDashboardDetailsTitle">
+          <h2 id="wifiDashboardDetailsTitle">My Profile</h2>
           <dl class="wifi-account-details">
             <div><dt>Username</dt><dd id="wifiProfileUsername">Loading...</dd></div>
             <div><dt>Name</dt><dd id="wifiProfileName">Not provided</dd></div>
@@ -144,67 +142,67 @@
             <div><dt>Tariff</dt><dd id="wifiProfileTariff">No active package</dd></div>
             <div><dt>Joined</dt><dd id="wifiProfileCreated">Loading...</dd></div>
           </dl>
+          <details class="wifi-recent-login-details">
+            <summary id="wifiDashboardLoginsTitle">Recent logins</summary>
+            <ul class="wifi-login-history" id="wifiLoginHistory" aria-label="Recent account login times"></ul>
+          </details>
         </section>
 
-        <section class="wifi-dashboard-card" aria-labelledby="wifiDashboardLoginsTitle">
-          <h2 id="wifiDashboardLoginsTitle">Recent logins</h2>
-          <ul class="wifi-login-history" id="wifiLoginHistory" aria-label="Recent account login times"></ul>
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-password-panel" id="wifiPasswordPanel" hidden
+          aria-labelledby="wifiPasswordTitle">
+          <h2 id="wifiPasswordTitle">Change Your Password</h2>
+          <form id="wifiPasswordForm">
+            <label for="wifiOldPassword">Old password</label>
+            <input id="wifiOldPassword" name="oldPassword" type="password" autocomplete="current-password" required>
+            <label for="wifiNewPassword">New password</label>
+            <input id="wifiNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="wifiConfirmPassword">Confirm password</label>
+            <input id="wifiConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <p id="wifiPasswordStatus" role="status" aria-live="polite"></p>
+            <button type="submit" id="wifiPasswordSubmit">Change password</button>
+          </form>
         </section>
-      </section>
 
-      <section class="wifi-dashboard-card wifi-dashboard-panel wifi-password-panel" id="wifiPasswordPanel" hidden
-        aria-labelledby="wifiPasswordTitle">
-        <h2 id="wifiPasswordTitle">Change Your Password</h2>
-        <form id="wifiPasswordForm">
-          <label for="wifiOldPassword">Old password</label>
-          <input id="wifiOldPassword" name="oldPassword" type="password" autocomplete="current-password" required>
-          <label for="wifiNewPassword">New password</label>
-          <input id="wifiNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
-          <label for="wifiConfirmPassword">Confirm password</label>
-          <input id="wifiConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
-          <p id="wifiPasswordStatus" role="status" aria-live="polite"></p>
-          <button type="submit" id="wifiPasswordSubmit">Change password</button>
-        </form>
-      </section>
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-edit-profile-panel" id="wifiEditProfilePanel" hidden
+          aria-labelledby="wifiEditProfileTitle">
+          <h2 id="wifiEditProfileTitle">Edit Profile</h2>
+          <form id="wifiEditProfileForm">
+            <label for="wifiEditFullName">Name</label>
+            <input id="wifiEditFullName" name="fullName" type="text" autocomplete="name" maxlength="80">
+            <label for="wifiEditEmail">Email</label>
+            <input id="wifiEditEmail" name="email" type="email" autocomplete="email" required>
+            <p id="wifiEditProfileStatus" role="status" aria-live="polite"></p>
+            <button type="submit" id="wifiEditProfileSubmit">Change profile</button>
+            <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20updating%20my%20WiFi%20phone%20number."
+              target="_blank" rel="noopener noreferrer">Contact support to update your phone number</a>
+          </form>
+        </section>
 
-      <section class="wifi-dashboard-card wifi-dashboard-panel wifi-edit-profile-panel" id="wifiEditProfilePanel" hidden
-        aria-labelledby="wifiEditProfileTitle">
-        <h2 id="wifiEditProfileTitle">Edit Profile</h2>
-        <form id="wifiEditProfileForm">
-          <label for="wifiEditFullName">Name</label>
-          <input id="wifiEditFullName" name="fullName" type="text" autocomplete="name" maxlength="80">
-          <p>Email and phone changes need RynCorp support.</p>
-          <p id="wifiEditProfileStatus" role="status" aria-live="polite"></p>
-          <button type="submit" id="wifiEditProfileSubmit">Save name</button>
-          <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20updating%20my%20WiFi%20profile."
-            target="_blank" rel="noopener noreferrer">Contact support to update email or phone</a>
-        </form>
-      </section>
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-purchased-plans-panel" id="wifiPurchasedPlans" hidden
+          aria-labelledby="wifiPurchasedPlansTitle">
+          <h2 id="wifiPurchasedPlansTitle">My Purchased Plans</h2>
+          <div class="wifi-purchased-table-wrap">
+            <table class="wifi-purchased-table">
+              <thead><tr><th scope="col">Name</th><th scope="col">Balance</th><th scope="col">Expiry</th></tr></thead>
+              <tbody><tr><td colspan="3">No purchased plans are linked to this account yet.</td></tr></tbody>
+            </table>
+          </div>
+          <p>WiFi access is activated manually after payment confirmation.</p>
+          <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20checking%20a%20WiFi%20purchase."
+            target="_blank" rel="noopener noreferrer">
+            Contact RynCorp about a purchase
+          </a>
+        </section>
 
-      <section class="wifi-dashboard-card wifi-purchased-plans-panel" id="wifiPurchasedPlans" hidden
-        aria-labelledby="wifiPurchasedPlansTitle">
-        <h2 id="wifiPurchasedPlansTitle">My Purchased Plans</h2>
-        <div class="wifi-purchased-table-wrap">
-          <table class="wifi-purchased-table">
-            <thead><tr><th scope="col">Name</th><th scope="col">Balance</th><th scope="col">Expiry</th></tr></thead>
-            <tbody><tr><td colspan="3">No purchased plans are linked to this account yet.</td></tr></tbody>
-          </table>
-        </div>
-        <p>WiFi access is activated manually after payment confirmation.</p>
-        <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20checking%20a%20WiFi%20purchase."
-          target="_blank" rel="noopener noreferrer">
-          Contact RynCorp about a purchase
-        </a>
-      </section>
-
-      <section class="wifi-dashboard-card wifi-dashboard-card-wide wifi-device-card wifi-dashboard-panel"
-        id="wifiDevices" hidden aria-labelledby="wifiDevicesTitle">
-        <div>
-          <h2 id="wifiDevicesTitle">My devices</h2>
-          <p>Device management will be available when RynCorp WiFi service management is connected.</p>
-        </div>
-        <span class="wifi-coming-soon-badge">Coming soon</span>
-      </section>
+        <section class="wifi-dashboard-card wifi-dashboard-card-wide wifi-device-card wifi-dashboard-panel"
+          id="wifiDevices" hidden aria-labelledby="wifiDevicesTitle">
+          <div>
+            <h2 id="wifiDevicesTitle">My devices</h2>
+            <p>Device management will be available when RynCorp WiFi service management is connected.</p>
+          </div>
+          <span class="wifi-coming-soon-badge">Coming soon</span>
+        </section>
+      </div>
 
       <p class="wifi-dashboard-footer">Copyright &copy; Ryncorp Innovatives</p>
     </section>
