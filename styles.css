@@ -6210,7 +6210,11 @@ input[type="range"] {
 }
 
 .wifi-feature-primary {
-  background: #3B82F6;
+  background: #79502F;
+}
+
+.wifi-feature-primary:hover {
+  background: #624126;
 }
 
 .wifi-feature-link {
