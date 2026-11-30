@@ -5007,6 +5007,8 @@ input[type="range"] {
 
 .wifi-purchase-dialog {
   position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(92vw, 460px);
   max-width: none;
   max-height: min(90vh, 720px);
