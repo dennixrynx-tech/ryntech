@@ -138,6 +138,27 @@
     </section>
   </main>
 
+  <dialog class="network-checkout-dialog" id="networkCheckoutDialog" aria-labelledby="networkDialogBundleName">
+    <section class="network-checkout-modal">
+      <button class="network-checkout-close" id="networkCheckoutClose" type="button" aria-label="Close payment window">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <p class="network-offer-label">RynCorp Internet Checkout</p>
+      <h2 id="networkDialogBundleName">Internet bundle</h2>
+      <p class="network-dialog-amount">Amount to pay: <strong id="networkDialogAmount">KSh 0</strong></p>
+      <form id="networkDialogCheckoutForm">
+        <label for="networkDialogPhone">M-Pesa phone number</label>
+        <input id="networkDialogPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+          placeholder="0712 345 678" maxlength="12" required>
+        <button class="network-dialog-submit" id="networkDialogSubmit" type="submit">
+          <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+          Send M-Pesa prompt
+        </button>
+      </form>
+      <p class="network-payment-status" id="networkDialogStatus" role="status" aria-live="polite"></p>
+    </section>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 
