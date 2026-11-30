@@ -4771,14 +4771,15 @@ input[type="range"] {
   position: relative;
   z-index: 3;
   display: flex;
-  width: min(1120px, calc(100% - 2rem));
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0.8rem auto 0;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 14px;
+  margin: 0;
+  padding: 0.65rem clamp(1rem, 4vw, 3rem);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
   background: linear-gradient(105deg, rgba(5, 48, 37, 0.94), rgba(7, 85, 62, 0.9));
   backdrop-filter: blur(14px);
 }
@@ -6109,6 +6110,214 @@ input[type="range"] {
   color: #B91C1C;
 }
 
+/* Standalone WiFi device and rewards pages */
+.wifi-feature-page {
+  min-height: 100vh;
+}
+
+.wifi-feature-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 5vw, 3rem) 1rem;
+}
+
+.wifi-feature-panel {
+  width: min(100%, 640px);
+  padding: clamp(1.15rem, 3.5vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  border-radius: 16px;
+  background: linear-gradient(125deg, rgba(255, 194, 92, 0.78), rgba(210, 228, 196, 0.74) 48%, rgba(51, 79, 66, 0.78));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  color: #FFFFFF;
+  backdrop-filter: blur(16px);
+}
+
+.wifi-feature-panel h1,
+.wifi-feature-panel h2 {
+  margin: 0 0 0.75rem;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.wifi-feature-panel h2 {
+  margin-top: 1.6rem;
+}
+
+.wifi-feature-intro {
+  margin: 0 0 0.8rem;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.wifi-feature-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.wifi-feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.wifi-feature-table th,
+.wifi-feature-table td {
+  padding: 0.55rem 0.35rem;
+  vertical-align: top;
+}
+
+.wifi-feature-table th {
+  font-weight: 800;
+}
+
+.wifi-feature-empty {
+  padding: 0.75rem 0.35rem !important;
+  text-align: center;
+}
+
+.wifi-feature-primary,
+.wifi-rewards-choice {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 0.7rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.wifi-feature-primary:hover,
+.wifi-rewards-choice:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.wifi-feature-primary {
+  background: #3B82F6;
+}
+
+.wifi-feature-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem auto 0;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.wifi-feature-back {
+  margin-top: 0.75rem;
+}
+
+.wifi-feature-status {
+  margin: 0.75rem 0 0;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.wifi-feature-copyright {
+  margin: 2rem 0 0;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.wifi-rewards-main {
+  gap: 0.65rem;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.wifi-rewards-points,
+.wifi-rewards-note {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.wifi-rewards-note {
+  color: #E5E7EB;
+  font-size: 0.83rem;
+  font-weight: 400;
+}
+
+.wifi-rewards-feature {
+  width: min(100%, 360px);
+  margin: 0.35rem 0 0.45rem;
+  padding: 1.35rem 1.5rem;
+  color: #1F2937;
+}
+
+.wifi-rewards-feature .wifi-feature-intro {
+  color: #1F2937;
+}
+
+.wifi-rewards-choice {
+  margin-top: 0.75rem;
+}
+
+.wifi-watch-ad {
+  background: #F97316;
+}
+
+.wifi-play-trivia {
+  background: #22A45A;
+}
+
+.wifi-rewards-availability {
+  min-height: 2.4em;
+  margin: 0.9rem 0 0;
+  color: #4B5563;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .wifi-feature-main {
+    justify-content: flex-start;
+    padding: max(2rem, env(safe-area-inset-top)) 0.75rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .wifi-feature-panel {
+    padding: 1rem 0.85rem;
+  }
+
+  .wifi-feature-table {
+    font-size: 0.76rem;
+  }
+
+  .wifi-feature-table th,
+  .wifi-feature-table td {
+    padding: 0.5rem 0.2rem;
+  }
+}
+
 .wifi-installation-status[data-state="success"] {
   color: #047857;
 }
@@ -6258,10 +6467,6 @@ input[type="range"] {
   grid-column: 2;
 }
 
-#wifiDevices {
-  grid-column: 1 / -1;
-}
-
 @keyframes wifiPanelZoomIn {
   from {
     opacity: 0;
@@ -6357,11 +6562,11 @@ input[type="range"] {
   }
 
   .wifi-dashboard-nav {
-    width: calc(100% - 1rem);
+    width: 100%;
     align-items: center;
     gap: 0.45rem;
-    margin-top: 0.5rem;
-    padding: 0.6rem;
+    margin: 0;
+    padding: 0.6rem max(0.75rem, env(safe-area-inset-right)) 0.6rem max(0.75rem, env(safe-area-inset-left));
   }
 
   .wifi-dashboard-menu {
@@ -6405,8 +6610,7 @@ input[type="range"] {
   #wifiProfile,
   #wifiPasswordPanel,
   #wifiEditProfilePanel,
-  #wifiPurchasedPlans,
-  #wifiDevices {
+  #wifiPurchasedPlans {
     grid-column: 1;
   }
 

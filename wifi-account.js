@@ -26,7 +26,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('wifiProfileButton'),
     document.getElementById('wifiMenuProfileButton')
   ];
-  const devicesPanel = document.getElementById('wifiDevices');
   const devicesButton = document.getElementById('wifiDevicesButton');
   const purchasedPlansPanel = document.getElementById('wifiPurchasedPlans');
   const purchasedPlansButton = document.getElementById('wifiPurchasedPlansButton');
@@ -210,7 +209,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     setPanelOpen(profilePanel, profileButtons, true, true);
     setMenuOpen(false);
   });
-  devicesButton.addEventListener('click', () => togglePanel(devicesPanel, [devicesButton], true));
+  devicesButton.addEventListener('click', () => window.location.assign('wifi-devices.html'));
   purchasedPlansButton.addEventListener('click', () => togglePanel(purchasedPlansPanel, [purchasedPlansButton], true));
   passwordResetButton.addEventListener('click', () => togglePanel(passwordPanel, [passwordResetButton], true));
   editProfileButton.addEventListener('click', () => togglePanel(editProfilePanel, [editProfileButton], true));

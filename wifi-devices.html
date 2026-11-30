@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Devices | Ryncorp WiFi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="wifi-landing-page wifi-customer-dashboard wifi-feature-page">
+  <div class="wifi-background-slideshow" aria-hidden="true">
+    <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-2.jpg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-3.jpg" alt="" loading="lazy">
+  </div>
+  <main class="wifi-feature-main">
+    <section class="wifi-feature-panel wifi-devices-feature" aria-labelledby="devicesTitle">
+      <h1 id="devicesTitle">Online Now</h1>
+      <p class="wifi-feature-intro">Devices using your account right now. Remove any you do not recognise.</p>
+      <div class="wifi-feature-table-wrap">
+        <table class="wifi-feature-table">
+          <thead><tr><th scope="col">Device</th><th scope="col">Online From</th><th scope="col">Data Used</th></tr></thead>
+          <tbody><tr><td colspan="3" class="wifi-feature-empty">Live device activity is not connected yet.</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Saved Devices</h2>
+      <div class="wifi-feature-table-wrap">
+        <table class="wifi-feature-table">
+          <thead><tr><th scope="col">Device Name</th><th scope="col">Device MAC</th><th scope="col">Actions</th></tr></thead>
+          <tbody><tr><td colspan="3" class="wifi-feature-empty">No saved devices are linked to this account.</td></tr></tbody>
+        </table>
+      </div>
+      <button class="wifi-feature-primary" id="wifiAddDeviceButton" type="button">Add Current Device</button>
+      <p class="wifi-feature-status" id="wifiDeviceStatus" role="status" aria-live="polite" hidden></p>
+      <a class="wifi-feature-link" href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20updating%20my%20WiFi%20security%20questions." target="_blank" rel="noopener noreferrer">Update security questions</a>
+      <a class="wifi-feature-link wifi-feature-back" href="wifi-account.html">Back to My Account</a>
+    </section>
+    <p class="wifi-feature-copyright">Copyright &copy; TRUTH WIRELESS LIMITED</p>
+  </main>
+  <script src="wifi-feature-pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
