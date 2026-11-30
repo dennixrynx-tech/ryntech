@@ -4453,11 +4453,19 @@ input[type="range"] {
 }
 
 .wifi-sign-in {
-  background: #347FE9;
+  background: linear-gradient(105deg, #F6D98B, #C58B28);
+  color: #24190A;
 }
 
 .wifi-register {
-  background: #D94850;
+  background: #79502F;
+}
+
+.wifi-landing-page .wifi-contact-actions .wifi-install-button {
+  border: 1px solid rgba(255, 232, 185, 0.85);
+  background: linear-gradient(110deg, rgba(16, 17, 17, 0.88), #C99A3C 52%, #F5F0E5);
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .wifi-account-note {
