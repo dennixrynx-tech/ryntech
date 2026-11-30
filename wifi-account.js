@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const logoutButton = document.getElementById('wifiDashboardLogout');
   const passwordResetButton = document.getElementById('wifiDashboardPasswordReset');
   const packageList = document.getElementById('wifiBundleOffers');
+  const checkoutDialog = document.getElementById('wifiPurchaseDialog');
   const checkoutForm = document.getElementById('wifiBundleCheckoutForm');
   const checkoutPhone = document.getElementById('wifiMpesaPhone');
   const checkoutStatus = document.getElementById('wifiPurchaseStatus');
@@ -124,10 +125,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         selectedOffer = offer;
         document.getElementById('wifiSelectedBundle').textContent = `${offer.name} · ${offer.duration}`;
         document.getElementById('wifiSelectedPrice').textContent = `Amount to pay: KSh ${offer.price}`;
-        checkoutForm.hidden = false;
         activationContact.hidden = true;
         setCheckoutStatus('', '');
-        checkoutForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!checkoutDialog.open) checkoutDialog.showModal();
         checkoutPhone.focus({ preventScroll: true });
       });
 
@@ -207,6 +207,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       checkoutButton.disabled = false;
       checkoutButton.removeAttribute('aria-busy');
     }
+  });
+
+  document.getElementById('wifiPurchaseClose').addEventListener('click', () => checkoutDialog.close());
+  checkoutDialog.addEventListener('click', event => {
+    if (event.target === checkoutDialog) checkoutDialog.close();
   });
 
   menuToggle.addEventListener('click', () => setMenuOpen(menu.hidden));

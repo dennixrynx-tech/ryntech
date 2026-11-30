@@ -4908,8 +4908,21 @@ input[type="range"] {
 
 .wifi-plan-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .wifi-plan-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .wifi-plan-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .wifi-plan-card {
@@ -4962,10 +4975,10 @@ input[type="range"] {
   justify-content: center;
   gap: 0.45rem;
   padding: 0.6rem 0.9rem;
-  border: 1px solid rgba(138, 240, 198, 0.46);
+  border: 1px solid #F6D98B;
   border-radius: 999px;
-  background: #0D6847;
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #F6D98B, #E7B849);
+  color: #2B210B;
   cursor: pointer;
   font: inherit;
   font-size: 0.75rem;
@@ -4974,7 +4987,8 @@ input[type="range"] {
 
 .wifi-bundle-buy-button:hover,
 .wifi-bundle-pay-button:hover {
-  background: #0A7C52;
+  border-color: #FFE9AC;
+  background: linear-gradient(135deg, #FFE9AC, #F0C85E);
 }
 
 .wifi-bundle-pay-button:disabled {
@@ -4985,29 +4999,68 @@ input[type="range"] {
 .wifi-purchase-form {
   display: grid;
   gap: 0.6rem;
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid rgba(138, 240, 198, 0.22);
-  border-radius: 14px;
-  background: rgba(2, 12, 14, 0.7);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #10251F, #091310);
 }
 
-.wifi-purchase-form[hidden] {
-  display: none;
+.wifi-purchase-dialog {
+  position: fixed;
+  width: min(92vw, 460px);
+  max-width: none;
+  max-height: min(90vh, 720px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(246, 217, 139, 0.65);
+  border-radius: 22px;
+  background: #091310;
+  color: #FFFFFF;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.wifi-purchase-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
 }
 
 .wifi-purchase-form h3,
+.wifi-purchase-form h2,
 .wifi-purchase-total {
   margin: 0;
 }
 
-.wifi-purchase-form h3 {
+.wifi-purchase-form h2 {
+  padding-right: 2rem;
   color: #FFFFFF;
-  font-size: 0.92rem;
+  font-size: 1.1rem;
+}
+
+.wifi-purchase-eyebrow {
+  margin: 0;
+  color: #F2C96D;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.wifi-purchase-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  cursor: pointer;
 }
 
 .wifi-purchase-total {
-  color: #8AF0C6;
+  color: #F2C96D;
   font-size: 0.84rem;
   font-weight: 800;
 }
@@ -5030,6 +5083,7 @@ input[type="range"] {
 }
 
 .wifi-purchase-form input:focus-visible,
+.wifi-purchase-close:focus-visible,
 .wifi-bundle-buy-button:focus-visible,
 .wifi-bundle-pay-button:focus-visible {
   outline: 3px solid #F2C96D;
