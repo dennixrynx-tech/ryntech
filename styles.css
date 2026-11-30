@@ -6283,11 +6283,21 @@ input[type="range"] {
 }
 
 .wifi-watch-ad {
-  background: #F97316;
+  background: #79502F;
 }
 
 .wifi-play-trivia {
-  background: #22A45A;
+  background: #3B82F6;
+}
+
+.wifi-rewards-back-link {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: #79502F;
+  color: #FFFFFF;
+}
+
+.wifi-rewards-back-link:hover {
+  background: #624126;
 }
 
 .wifi-rewards-availability {
