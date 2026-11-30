@@ -4954,6 +4954,114 @@ input[type="range"] {
   font-weight: 800;
 }
 
+.wifi-bundle-buy-button,
+.wifi-bundle-pay-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(138, 240, 198, 0.46);
+  border-radius: 999px;
+  background: #0D6847;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.wifi-bundle-buy-button:hover,
+.wifi-bundle-pay-button:hover {
+  background: #0A7C52;
+}
+
+.wifi-bundle-pay-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.wifi-purchase-form {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(138, 240, 198, 0.22);
+  border-radius: 14px;
+  background: rgba(2, 12, 14, 0.7);
+}
+
+.wifi-purchase-form[hidden] {
+  display: none;
+}
+
+.wifi-purchase-form h3,
+.wifi-purchase-total {
+  margin: 0;
+}
+
+.wifi-purchase-form h3 {
+  color: #FFFFFF;
+  font-size: 0.92rem;
+}
+
+.wifi-purchase-total {
+  color: #8AF0C6;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.wifi-purchase-form label {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.wifi-purchase-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #17211D;
+  font: inherit;
+}
+
+.wifi-purchase-form input:focus-visible,
+.wifi-bundle-buy-button:focus-visible,
+.wifi-bundle-pay-button:focus-visible {
+  outline: 3px solid #F2C96D;
+  outline-offset: 2px;
+}
+
+.wifi-purchase-status {
+  min-height: 1.25rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.wifi-purchase-status[data-state="success"] {
+  color: #8AF0C6;
+}
+
+.wifi-purchase-status[data-state="error"] {
+  color: #FDA4AF;
+}
+
+.wifi-purchase-form .wifi-contact-button {
+  width: fit-content;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.wifi-purchase-form .wifi-contact-button[hidden] {
+  display: none;
+}
+
 .wifi-dashboard-card .wifi-package-note {
   color: rgba(255, 255, 255, 0.78);
 }

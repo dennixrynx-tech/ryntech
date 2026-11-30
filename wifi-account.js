@@ -1,17 +1,13 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  const referencePackages = [
-    { name: '5-Minute Unlimited', duration: '5 minutes', price: 1 },
-    { name: '1-Hour Unlimited', duration: '1 hour', price: 5 },
-    { name: '5-Hour Unlimited', duration: '5 hours', price: 10 },
-    { name: '12-Hour Unlimited', duration: '12 hours', price: 20 },
-    { name: 'Daily Saver Unlimited', duration: '24 hours', price: 30 },
-    { name: 'Daily Plus Unlimited', duration: '24 hours', price: 50 },
-    { name: 'Weekly Unlimited', duration: '7 days', price: 200 }
-  ];
   const status = document.getElementById('wifiDashboardStatus');
   const logoutButton = document.getElementById('wifiDashboardLogout');
   const passwordResetButton = document.getElementById('wifiDashboardPasswordReset');
-  const packageList = document.getElementById('wifiReferencePackages');
+  const packageList = document.getElementById('wifiBundleOffers');
+  const checkoutForm = document.getElementById('wifiBundleCheckoutForm');
+  const checkoutPhone = document.getElementById('wifiMpesaPhone');
+  const checkoutStatus = document.getElementById('wifiPurchaseStatus');
+  const checkoutButton = document.getElementById('wifiBundlePayButton');
+  const activationContact = document.getElementById('wifiActivationContact');
   const menuToggle = document.getElementById('wifiDashboardMenuToggle');
   const menu = document.getElementById('wifiDashboardMenu');
   const plansPanel = document.getElementById('wifiPlans');
@@ -84,31 +80,134 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  function renderReferencePackages() {
-    const cards = referencePackages.map(plan => {
+  let selectedOffer = null;
+  let accountEmail = '';
+
+  function setCheckoutStatus(text, state) {
+    checkoutStatus.textContent = text;
+    checkoutStatus.dataset.state = state || '';
+  }
+
+  function buildActivationLink(offer, phone, receipt) {
+    const message = [
+      'Hello RynCorp, please activate my WiFi bundle after payment.',
+      `Account email: ${accountEmail}`,
+      `Bundle: ${offer.name} (${offer.duration}) — KSh ${offer.price}`,
+      `M-Pesa number: ${phone}`,
+      `M-Pesa receipt: ${receipt || 'I will provide the receipt from my M-Pesa SMS'}`
+    ].join('\n');
+    activationContact.href = `https://wa.me/254715990127?text=${encodeURIComponent(message)}`;
+    activationContact.hidden = false;
+  }
+
+  function renderWifiOffers(offers) {
+    const cards = offers.map(offer => {
       const card = document.createElement('article');
       card.className = 'wifi-plan-card';
 
-      const badge = document.createElement('span');
-      badge.className = 'wifi-plan-reference-badge';
-      badge.textContent = 'Reference sample';
-
       const name = document.createElement('h3');
-      name.textContent = plan.name;
+      name.textContent = offer.name;
 
       const duration = document.createElement('p');
       duration.className = 'wifi-plan-duration';
-      duration.textContent = `Unlimited access · ${plan.duration}`;
+      duration.textContent = `Unlimited access · ${offer.duration}`;
 
       const price = document.createElement('strong');
       price.className = 'wifi-plan-price';
-      price.textContent = `KSh ${plan.price}`;
+      price.textContent = `KSh ${offer.price}`;
 
-      card.append(badge, name, duration, price);
+      const buyButton = document.createElement('button');
+      buyButton.type = 'button';
+      buyButton.className = 'wifi-bundle-buy-button';
+      buyButton.textContent = 'Choose bundle';
+      buyButton.addEventListener('click', () => {
+        selectedOffer = offer;
+        document.getElementById('wifiSelectedBundle').textContent = `${offer.name} · ${offer.duration}`;
+        document.getElementById('wifiSelectedPrice').textContent = `Amount to pay: KSh ${offer.price}`;
+        checkoutForm.hidden = false;
+        activationContact.hidden = true;
+        setCheckoutStatus('', '');
+        checkoutForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        checkoutPhone.focus({ preventScroll: true });
+      });
+
+      card.append(name, duration, price, buyButton);
       return card;
     });
     packageList.replaceChildren(...cards);
   }
+
+  async function pollWifiPayment(checkoutRequestId, offer, phone) {
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      await new Promise(resolve => window.setTimeout(resolve, 5000));
+      try {
+        const response = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
+        const payment = await response.json();
+        if (payment.status === 'SUCCESS') {
+          const receiptText = payment.receipt ? ` M-Pesa receipt: ${payment.receipt}.` : '';
+          setCheckoutStatus(`Payment confirmed for ${offer.name}.${receiptText} WiFi activation is manual.`, 'success');
+          buildActivationLink(offer, phone, payment.receipt);
+          checkoutButton.disabled = false;
+          checkoutButton.removeAttribute('aria-busy');
+          return;
+        }
+        if (payment.status === 'FAILED') {
+          setCheckoutStatus(payment.resultDescription || 'Payment was not completed.', 'error');
+          checkoutButton.disabled = false;
+          checkoutButton.removeAttribute('aria-busy');
+          return;
+        }
+      } catch (error) {
+        console.error('Could not check the WiFi payment status:', error);
+      }
+    }
+    setCheckoutStatus('Payment is still pending. Check your phone before trying again.', 'pending');
+    checkoutButton.disabled = false;
+    checkoutButton.removeAttribute('aria-busy');
+  }
+
+  checkoutForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!selectedOffer) {
+      setCheckoutStatus('Choose a WiFi bundle first.', 'error');
+      return;
+    }
+
+    const phone = checkoutPhone.value.trim();
+    checkoutButton.disabled = true;
+    checkoutButton.setAttribute('aria-busy', 'true');
+    activationContact.hidden = true;
+    setCheckoutStatus('Sending the M-Pesa payment prompt...', 'pending');
+
+    try {
+      const response = await fetch('/api/mpesa/stk-push', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productType: 'wifi', offerId: selectedOffer.id, phone })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        setCheckoutStatus(result.message || 'Could not start the M-Pesa payment.', 'error');
+        checkoutButton.disabled = false;
+        checkoutButton.removeAttribute('aria-busy');
+        return;
+      }
+
+      setCheckoutStatus(result.message || 'Check your phone and enter your M-Pesa PIN.', 'pending');
+      if (result.checkoutRequestId) {
+        pollWifiPayment(result.checkoutRequestId, selectedOffer, phone);
+      } else {
+        setCheckoutStatus('Prompt sent. Check your phone for the payment request.', 'pending');
+        checkoutButton.disabled = false;
+        checkoutButton.removeAttribute('aria-busy');
+      }
+    } catch (error) {
+      console.error('Could not submit the WiFi payment:', error);
+      setCheckoutStatus('Could not connect to the payment service.', 'error');
+      checkoutButton.disabled = false;
+      checkoutButton.removeAttribute('aria-busy');
+    }
+  });
 
   menuToggle.addEventListener('click', () => setMenuOpen(menu.hidden));
   document.getElementById('wifiMenuPlansButton').addEventListener('click', () => {
@@ -198,9 +297,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     const user = sessionData.session.user;
-    document.getElementById('wifiDashboardEmail').textContent = user.email || 'Email unavailable';
+    accountEmail = user.email || 'Email unavailable';
+    document.getElementById('wifiDashboardEmail').textContent = accountEmail;
     passwordResetButton.disabled = !user.email;
-    renderReferencePackages();
     passwordResetButton.addEventListener('click', async () => {
       if (!user.email) {
         showStatus('A registered email address is required to reset your password.', 'error');
@@ -243,6 +342,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     document.getElementById('wifiProfilePhone').textContent = profileResult.data.phone || 'Not provided';
+    checkoutPhone.value = profileResult.data.phone || '';
+    try {
+      const offersResponse = await fetch('/wifi-offers.json', { cache: 'no-store' });
+      if (!offersResponse.ok) throw new Error('WiFi offers could not be loaded.');
+      const offers = await offersResponse.json();
+      renderWifiOffers(offers);
+    } catch (error) {
+      console.error('Could not load the RynCorp WiFi offers:', error);
+      showStatus('WiFi bundle offers could not be loaded. Please reload or contact support.', 'error');
+      return;
+    }
     document.getElementById('wifiProfileCreated').textContent = formatDate(profileResult.data.created_at);
     document.getElementById('wifiProfileLastLogin').textContent = formatDate(profileResult.data.last_login_at);
 

@@ -93,10 +93,24 @@
         <section class="wifi-dashboard-card wifi-dashboard-card-wide" id="wifiPlans" hidden
           aria-labelledby="wifiDashboardPlansTitle">
           <h2 id="wifiDashboardPlansTitle">Choose an internet bundle</h2>
-          <p class="wifi-reference-note">
-            Temporary reference examples based on publicly listed Truth WiFi packages. These are not confirmed RynCorp offers or prices, and online checkout is not connected.
-          </p>
-          <div class="wifi-plan-cards" id="wifiReferencePackages" aria-label="Temporary WiFi package reference examples"></div>
+          <p class="wifi-reference-note">Choose a bundle, enter the M-Pesa number to charge, and approve the STK prompt on that phone. WiFi access is activated manually after payment confirmation.</p>
+          <div class="wifi-plan-cards" id="wifiBundleOffers" aria-label="Available RynCorp WiFi bundles"></div>
+          <form class="wifi-purchase-form" id="wifiBundleCheckoutForm" hidden>
+            <h3 id="wifiSelectedBundle">Selected WiFi bundle</h3>
+            <p class="wifi-purchase-total" id="wifiSelectedPrice"></p>
+            <label for="wifiMpesaPhone">M-Pesa phone number</label>
+            <input id="wifiMpesaPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="0712 345 678" maxlength="16" required>
+            <button class="wifi-bundle-pay-button" id="wifiBundlePayButton" type="submit">
+              <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+              Send M-Pesa prompt
+            </button>
+            <p class="wifi-purchase-status" id="wifiPurchaseStatus" role="status" aria-live="polite"></p>
+            <a class="wifi-contact-button wifi-install-button" id="wifiActivationContact" hidden
+              href="https://wa.me/254715990127" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send receipt &amp; request activation
+            </a>
+          </form>
           <div class="wifi-dashboard-actions">
             <a class="wifi-contact-button wifi-install-button"
               href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20to%20ask%20about%20WiFi%20bundle%20availability."

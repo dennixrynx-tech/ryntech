@@ -34,7 +34,7 @@ Customer accounts use Supabase Auth and Postgres. To activate them:
 
 Passwords are handled by Supabase Auth. After signing in or confirming an account, customers land on `wifi-account.html`. The dashboard menu groups WiFi Home, Internet plans, My Profile, and Log Out; the Buy Internet Bundle, My Profile, and My Devices buttons reveal their respective sections. WiFi packages, coverage, and pricing remain off the public landing page. Each customer can only read their own profile and sign-in timestamps through row-level security. The phone number is stored as profile contact information; it is not used for SMS login.
 
-The customer dashboard shows WiFi usage and package status as unavailable until a WiFi billing/service API is connected. Its package cards are temporary reference examples from public Truth WiFi listings, clearly marked as unconfirmed RynCorp offers; no package purchase is processed.
+The customer dashboard shows WiFi usage and package activation as manual until a WiFi billing/service API is connected. Customers can pay for the confirmed bundles in `wifi-offers.json` using M-Pesa STK Push. After payment confirmation, they can send the receipt to RynCorp on WhatsApp for manual activation.
 
 ## M-Pesa STK Push
 

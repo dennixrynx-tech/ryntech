@@ -1,0 +1,9 @@
+[
+  { "id": "wifi-5-minute", "name": "5-Minute Unlimited", "duration": "5 minutes", "price": 1 },
+  { "id": "wifi-1-hour", "name": "1-Hour Unlimited", "duration": "1 hour", "price": 5 },
+  { "id": "wifi-5-hour", "name": "5-Hour Unlimited", "duration": "5 hours", "price": 10 },
+  { "id": "wifi-12-hour", "name": "12-Hour Unlimited", "duration": "12 hours", "price": 20 },
+  { "id": "wifi-daily-saver", "name": "Daily Saver Unlimited", "duration": "24 hours", "price": 30 },
+  { "id": "wifi-daily-plus", "name": "Daily Plus Unlimited", "duration": "24 hours", "price": 50 },
+  { "id": "wifi-weekly", "name": "Weekly Unlimited", "duration": "7 days", "price": 200 }
+]

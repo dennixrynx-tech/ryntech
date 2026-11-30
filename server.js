@@ -1,6 +1,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const wifiOffers = require('./wifi-offers.json');
 
 const root = __dirname;
 const port = Number(process.env.PORT || 5000);
@@ -114,8 +115,18 @@ async function handleStkPush(request, response) {
   try {
     const body = await readJson(request);
     const phone = normalizePhone(body.phone);
-    const amount = Number(body.amount);
-    const bundle = String(body.bundle || 'RynCorp Internet Bundle').slice(0, 80);
+    const isWifiPurchase = body.productType === 'wifi';
+    const wifiOffer = isWifiPurchase
+      ? wifiOffers.find(offer => offer.id === body.offerId)
+      : null;
+    if (isWifiPurchase && !wifiOffer) {
+      sendJson(response, 400, { success: false, message: 'Choose a valid RynCorp WiFi bundle.' });
+      return;
+    }
+    const amount = isWifiPurchase ? wifiOffer.price : Number(body.amount);
+    const bundle = isWifiPurchase
+      ? `RynCorp WiFi ${wifiOffer.name} (${wifiOffer.duration})`
+      : String(body.bundle || 'RynCorp Internet Bundle').slice(0, 80);
 
     if (!phone) {
       sendJson(response, 400, { success: false, message: 'Enter a valid Kenyan M-Pesa phone number.' });
@@ -166,7 +177,7 @@ async function handleStkPush(request, response) {
         PartyB: partyB,
         PhoneNumber: phone,
         CallBackURL: callbackUrl,
-        AccountReference: process.env.MPESA_ACCOUNT_REFERENCE || 'RYNCORP',
+        AccountReference: isWifiPurchase ? 'RYNWIFI' : (process.env.MPESA_ACCOUNT_REFERENCE || 'RYNCORP'),
         TransactionDesc: bundle
       })
     });
@@ -186,6 +197,8 @@ async function handleStkPush(request, response) {
         status: 'PENDING',
         receipt: null,
         bundle,
+        productType: isWifiPurchase ? 'wifi' : 'network',
+        offerId: wifiOffer ? wifiOffer.id : null,
         amount,
         phone
       });
