@@ -2,6 +2,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const status = document.getElementById('wifiDashboardStatus');
   const logoutButton = document.getElementById('wifiDashboardLogout');
   const passwordResetButton = document.getElementById('wifiDashboardPasswordReset');
+  const passwordPanel = document.getElementById('wifiPasswordPanel');
+  const passwordForm = document.getElementById('wifiPasswordForm');
+  const passwordStatus = document.getElementById('wifiPasswordStatus');
+  const passwordSubmitButton = document.getElementById('wifiPasswordSubmit');
+  const editProfilePanel = document.getElementById('wifiEditProfilePanel');
+  const editProfileButton = document.getElementById('wifiEditProfileButton');
+  const editProfileForm = document.getElementById('wifiEditProfileForm');
+  const editProfileStatus = document.getElementById('wifiEditProfileStatus');
+  const editProfileSubmitButton = document.getElementById('wifiEditProfileSubmit');
   const checkoutDialog = document.getElementById('wifiPurchaseDialog');
   const checkoutForm = document.getElementById('wifiBundleCheckoutForm');
   const checkoutPhone = document.getElementById('wifiMpesaPhone');
@@ -202,6 +211,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   devicesButton.addEventListener('click', () => togglePanel(devicesPanel, [devicesButton], true));
   purchasedPlansButton.addEventListener('click', () => togglePanel(purchasedPlansPanel, [purchasedPlansButton], true));
+  passwordResetButton.addEventListener('click', () => togglePanel(passwordPanel, [passwordResetButton], true));
+  editProfileButton.addEventListener('click', () => togglePanel(editProfilePanel, [editProfileButton], true));
   reloadDashboardButton.addEventListener('click', () => window.location.reload());
   buyBundleButton.addEventListener('click', () => window.location.assign('wifi-offers.html'));
 
@@ -281,30 +292,73 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const user = sessionData.session.user;
     accountEmail = user.email || 'Email unavailable';
-    document.getElementById('wifiDashboardEmail').textContent = accountEmail;
+    document.getElementById('wifiProfileUsername').textContent = accountEmail;
+    document.getElementById('wifiProfileEmail').textContent = accountEmail;
+    document.getElementById('wifiProfileName').textContent = user.user_metadata?.full_name || 'Not provided';
+    document.getElementById('wifiEditFullName').value = user.user_metadata?.full_name || '';
     passwordResetButton.disabled = !user.email;
-    passwordResetButton.addEventListener('click', async () => {
-      if (!user.email) {
-        showStatus('A registered email address is required to reset your password.', 'error');
+
+    passwordForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const oldPassword = document.getElementById('wifiOldPassword').value;
+      const newPassword = document.getElementById('wifiNewPassword').value;
+      const confirmPassword = document.getElementById('wifiConfirmPassword').value;
+      if (newPassword !== confirmPassword) {
+        passwordStatus.textContent = 'The new passwords do not match.';
+        passwordStatus.dataset.state = 'error';
         return;
       }
 
-      passwordResetButton.disabled = true;
+      passwordSubmitButton.disabled = true;
+      passwordStatus.textContent = 'Verifying your current password...';
+      passwordStatus.dataset.state = 'pending';
       try {
-        const { error } = await client.auth.resetPasswordForEmail(user.email, {
-          redirectTo: new URL('ryncorp-wifi.html', window.location.href).href
-        });
-        if (error) {
-          console.error('Could not send a WiFi password reset email:', error);
-          showStatus('Could not send the password reset email. Please try again later.', 'error');
-          passwordResetButton.disabled = false;
+        const verification = await client.auth.signInWithPassword({ email: user.email, password: oldPassword });
+        if (verification.error) {
+          passwordStatus.textContent = 'The old password is incorrect.';
+          passwordStatus.dataset.state = 'error';
           return;
         }
-        showStatus('Password reset link sent. Check your email inbox.', 'success');
+        const update = await client.auth.updateUser({ password: newPassword });
+        if (update.error) {
+          passwordStatus.textContent = update.error.message || 'Could not update your password.';
+          passwordStatus.dataset.state = 'error';
+          return;
+        }
+        passwordForm.reset();
+        passwordStatus.textContent = 'Your password has been changed.';
+        passwordStatus.dataset.state = 'success';
       } catch (error) {
-        console.error('Could not request a WiFi password reset:', error);
-        showStatus('Could not send the password reset email. Please try again later.', 'error');
-        passwordResetButton.disabled = false;
+        console.error('Could not change the WiFi account password:', error);
+        passwordStatus.textContent = 'Could not change your password. Please try again.';
+        passwordStatus.dataset.state = 'error';
+      } finally {
+        passwordSubmitButton.disabled = false;
+      }
+    });
+
+    editProfileForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const fullName = document.getElementById('wifiEditFullName').value.trim();
+      editProfileSubmitButton.disabled = true;
+      editProfileStatus.textContent = 'Saving your name...';
+      editProfileStatus.dataset.state = 'pending';
+      try {
+        const { error } = await client.auth.updateUser({ data: { full_name: fullName } });
+        if (error) {
+          editProfileStatus.textContent = error.message || 'Could not save your name.';
+          editProfileStatus.dataset.state = 'error';
+          return;
+        }
+        document.getElementById('wifiProfileName').textContent = fullName || 'Not provided';
+        editProfileStatus.textContent = 'Your name has been updated.';
+        editProfileStatus.dataset.state = 'success';
+      } catch (error) {
+        console.error('Could not update the WiFi account name:', error);
+        editProfileStatus.textContent = 'Could not save your name. Please try again.';
+        editProfileStatus.dataset.state = 'error';
+      } finally {
+        editProfileSubmitButton.disabled = false;
       }
     });
 
@@ -338,7 +392,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     document.getElementById('wifiProfileCreated').textContent = formatDate(profileResult.data.created_at);
-    document.getElementById('wifiProfileLastLogin').textContent = formatDate(profileResult.data.last_login_at);
 
     const historyResult = await client
       .from('wifi_login_history')

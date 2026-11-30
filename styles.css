@@ -3524,6 +3524,8 @@ input[type="range"] {
 .network-offers-page :not(i):not(i *),
 .wifi-landing-page,
 .wifi-landing-page :not(i):not(i *),
+.wifi-offers-page,
+.wifi-offers-page :not(i):not(i *),
 .exchange-page,
 .exchange-page :not(i):not(i *),
 .network-checkout-page,
@@ -5027,8 +5029,8 @@ input[type="range"] {
 }
 
 .wifi-offers-logo {
-  width: 108px;
-  height: 108px;
+  width: 128px;
+  height: 128px;
   object-fit: contain;
   border-radius: 12px;
   background: #FFFFFF;
@@ -5036,9 +5038,9 @@ input[type="range"] {
 }
 
 .wifi-offers-brand-name {
-  margin: 0.45rem 0 0.9rem;
+  margin: 0.55rem 0 1rem;
   color: #FFFFFF;
-  font-size: 0.85rem;
+  font-size: 1.02rem;
   font-weight: 800;
   letter-spacing: 0.14em;
 }
@@ -5050,7 +5052,7 @@ input[type="range"] {
 .wifi-offers-heading h1 {
   margin: 0;
   color: #FFFFFF;
-  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
   font-weight: 800;
 }
 
@@ -5150,6 +5152,98 @@ input[type="range"] {
   color: #FFFFFF;
   font-size: 0.75rem;
   font-weight: 700;
+}
+
+.wifi-offer-confirm-dialog {
+  width: min(500px, calc(100% - 1.25rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  background: transparent;
+  color: #171717;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.wifi-offer-confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.wifi-offer-confirm-card {
+  overflow: hidden;
+  background: linear-gradient(115deg, rgba(255, 115, 235, 0.94), rgba(255, 126, 87, 0.94));
+}
+
+.wifi-offer-confirm-header {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.wifi-offer-confirm-header h2 {
+  margin: 0;
+  color: #151515;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.wifi-offer-confirm-header button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #454545;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.5rem;
+}
+
+.wifi-offer-confirm-message {
+  min-height: 78px;
+  margin: 0;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(110deg, rgba(255, 111, 222, 0.48), rgba(255, 118, 61, 0.56));
+  color: #8C008E;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.wifi-offer-confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+  background: rgba(205, 207, 186, 0.88);
+}
+
+.wifi-offer-confirm-actions button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.wifi-offer-confirm-no {
+  background: #737E84;
+}
+
+.wifi-offer-confirm-yes {
+  background: #16A34A;
 }
 
 .wifi-dashboard-card {
@@ -5723,17 +5817,137 @@ input[type="range"] {
   margin-top: 1rem;
 }
 
+.wifi-profile-details-card,
+.wifi-password-panel,
+.wifi-edit-profile-panel,
+.wifi-purchased-plans-panel {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.97);
+  color: #111827;
+}
+
+.wifi-profile-details-card h2,
+.wifi-password-panel h2,
+.wifi-edit-profile-panel h2,
+.wifi-purchased-plans-panel h2 {
+  color: #9700A8;
+}
+
+.wifi-profile-details-card .wifi-account-details dt,
+.wifi-profile-details-card .wifi-account-details dd {
+  color: #171717;
+}
+
+.wifi-profile-details-card .wifi-account-details dt {
+  color: #9700A8;
+  font-weight: 800;
+}
+
+.wifi-password-panel form,
+.wifi-edit-profile-panel form {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+}
+
+.wifi-password-panel label,
+.wifi-edit-profile-panel label {
+  color: #9700A8;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.wifi-password-panel input,
+.wifi-edit-profile-panel input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #111827;
+  font: inherit;
+}
+
+.wifi-password-panel form>p,
+.wifi-edit-profile-panel form>p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.wifi-password-panel form>button,
+.wifi-edit-profile-panel form>button {
+  grid-column: 1 / -1;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: #3B82F6;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.wifi-password-panel form>button:disabled,
+.wifi-edit-profile-panel form>button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.wifi-password-panel #wifiPasswordStatus[data-state="error"],
+.wifi-edit-profile-panel #wifiEditProfileStatus[data-state="error"] {
+  color: #B91C1C;
+}
+
+.wifi-password-panel #wifiPasswordStatus[data-state="success"],
+.wifi-edit-profile-panel #wifiEditProfileStatus[data-state="success"] {
+  color: #047857;
+}
+
+.wifi-edit-profile-panel form>a {
+  grid-column: 1 / -1;
+  color: #6B21A8;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .wifi-purchased-plans-panel p {
-  color: rgba(255, 255, 255, 0.82);
+  color: #374151;
   font-size: 0.85rem;
 }
 
 .wifi-purchased-plans-panel a {
   display: inline-flex;
   margin-top: 0.45rem;
-  color: #F6D98B;
+  color: #6B21A8;
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.wifi-purchased-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.wifi-purchased-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #111827;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.wifi-purchased-table th,
+.wifi-purchased-table td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid #D1D5DB;
+}
+
+.wifi-purchased-table th {
+  font-weight: 800;
 }
 
 .wifi-dashboard-section-button {

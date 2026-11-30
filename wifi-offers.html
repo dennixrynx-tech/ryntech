@@ -29,6 +29,22 @@
     <footer class="wifi-offers-footer">Copyright &copy; Ryncorp Innovatives</footer>
   </main>
 
+  <dialog class="wifi-offer-confirm-dialog" id="wifiOfferConfirmDialog" aria-labelledby="wifiOfferConfirmTitle">
+    <section class="wifi-offer-confirm-card">
+      <header class="wifi-offer-confirm-header">
+        <h2 id="wifiOfferConfirmTitle">Complete purchase</h2>
+        <button type="button" id="wifiOfferConfirmClose" aria-label="Close purchase confirmation">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+      <p class="wifi-offer-confirm-message" id="wifiOfferConfirmMessage"></p>
+      <footer class="wifi-offer-confirm-actions">
+        <button type="button" class="wifi-offer-confirm-no" id="wifiOfferConfirmNo">No</button>
+        <button type="button" class="wifi-offer-confirm-yes" id="wifiOfferConfirmYes">Yes</button>
+      </footer>
+    </section>
+  </dialog>
+
   <script src="wifi-offers.js"></script>
 </body>
 
