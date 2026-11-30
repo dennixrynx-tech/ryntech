@@ -3709,6 +3709,24 @@ input[type="range"] {
   -webkit-backdrop-filter: blur(12px);
 }
 
+.network-offer-panel:nth-child(1),
+.network-offer-panel:nth-child(4) {
+  background: linear-gradient(125deg,
+      rgba(224, 177, 53, 0.48),
+      rgba(160, 111, 48, 0.42) 42%,
+      rgba(13, 12, 10, 0.48) 72%,
+      rgba(255, 248, 225, 0.26));
+}
+
+.network-offer-panel:nth-child(2),
+.network-offer-panel:nth-child(3) {
+  background: linear-gradient(125deg,
+      rgba(137, 83, 42, 0.48),
+      rgba(91, 55, 33, 0.48) 42%,
+      rgba(13, 12, 11, 0.5) 72%,
+      rgba(225, 201, 165, 0.2));
+}
+
 .network-offer-toggle {
   display: grid;
   width: 100%;
