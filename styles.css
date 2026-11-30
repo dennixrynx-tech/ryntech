@@ -6119,6 +6119,66 @@ input[type="range"] {
   font-weight: 800;
 }
 
+.wifi-installation-page-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem 2rem;
+}
+
+.wifi-installation-page-shell {
+  width: min(100%, 620px);
+  margin: auto;
+}
+
+.wifi-installation-page-back {
+  position: absolute;
+  z-index: 3;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(10, 34, 60, 0.55);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.wifi-installation-page-header {
+  margin-bottom: 1rem;
+  color: #FFFFFF;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.wifi-installation-page-header p {
+  margin: 0 0 0.3rem;
+  color: #F3D27A;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.wifi-installation-page-header h1 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+}
+
+.wifi-installation-page-footer {
+  margin-top: 1rem;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
 .wifi-dashboard-section-button {
   min-height: 46px;
   padding: 0.65rem 1rem;
