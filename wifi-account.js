@@ -31,6 +31,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   const purchasedPlansPanel = document.getElementById('wifiPurchasedPlans');
   const purchasedPlansButton = document.getElementById('wifiPurchasedPlansButton');
   const reloadDashboardButton = document.getElementById('wifiReloadDashboard');
+  const installationButton = document.getElementById('wifiRequestInstallationButton');
+  const installationPanel = document.getElementById('wifiInstallationPanel');
+  const installationBackButton = document.getElementById('wifiInstallationBack');
+  const installationLocationButton = document.getElementById('wifiInstallLocationButton');
+  const installationCoordinates = document.getElementById('wifiInstallCoordinates');
+  const installationLocationStatus = document.getElementById('wifiInstallLocationStatus');
+  const installationForm = document.getElementById('wifiInstallationForm');
+  const installationStatus = document.getElementById('wifiInstallationStatus');
+  const installationWhatsappLink = document.getElementById('wifiInstallationWhatsapp');
+  const installationSubmitButton = document.getElementById('wifiInstallationSubmit');
   const config = window.RYNCORP_SUPABASE_CONFIG;
   const sdk = window.supabase;
   const projectUrl = config && typeof config.url === 'string' ? config.url.trim() : '';
@@ -213,8 +223,68 @@ document.addEventListener('DOMContentLoaded', async () => {
   purchasedPlansButton.addEventListener('click', () => togglePanel(purchasedPlansPanel, [purchasedPlansButton], true));
   passwordResetButton.addEventListener('click', () => togglePanel(passwordPanel, [passwordResetButton], true));
   editProfileButton.addEventListener('click', () => togglePanel(editProfilePanel, [editProfileButton], true));
+  installationButton.addEventListener('click', () => togglePanel(installationPanel, [installationButton], true));
+  installationBackButton.addEventListener('click', () => {
+    setPanelOpen(installationPanel, [installationButton], false, false);
+    installationButton.focus();
+  });
   reloadDashboardButton.addEventListener('click', () => window.location.reload());
   buyBundleButton.addEventListener('click', () => window.location.assign('wifi-offers.html'));
+
+  installationLocationButton.addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      installationLocationStatus.textContent = 'Location is unavailable in this browser. Please contact RynCorp for help.';
+      installationLocationStatus.dataset.state = 'error';
+      return;
+    }
+
+    installationLocationButton.disabled = true;
+    installationLocationStatus.textContent = 'Getting your current location...';
+    delete installationLocationStatus.dataset.state;
+    navigator.geolocation.getCurrentPosition(position => {
+      const latitude = position.coords.latitude.toFixed(6);
+      const longitude = position.coords.longitude.toFixed(6);
+      installationCoordinates.value = `${latitude}, ${longitude}`;
+      installationLocationStatus.textContent = `Location captured: ${latitude}, ${longitude}`;
+      installationLocationStatus.dataset.state = 'success';
+      installationLocationButton.disabled = false;
+    }, error => {
+      console.error('Could not get the WiFi installation location:', error);
+      installationLocationStatus.textContent = 'Could not get your location. Allow location access and try again.';
+      installationLocationStatus.dataset.state = 'error';
+      installationLocationButton.disabled = false;
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  });
+
+  installationForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!installationCoordinates.value) {
+      installationLocationStatus.textContent = 'Please add your current location before submitting.';
+      installationLocationStatus.dataset.state = 'error';
+      installationLocationButton.focus();
+      return;
+    }
+
+    const formData = new FormData(installationForm);
+    const location = installationCoordinates.value;
+    const mapsLink = `https://maps.google.com/?q=${encodeURIComponent(location)}`;
+    const message = [
+      'Hello RynCorp, I would like to request WiFi installation.',
+      `Name: ${formData.get('name')}`,
+      `Phone number: ${formData.get('phone')}`,
+      `Number of rooms: ${formData.get('rooms')}`,
+      `Building name: ${formData.get('building') || 'Not provided'}`,
+      'Landlord or caretaker approval: Yes',
+      `Location: ${mapsLink}`
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/254715990127?text=${encodeURIComponent(message)}`;
+    installationWhatsappLink.href = whatsappUrl;
+    installationWhatsappLink.hidden = false;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    installationStatus.textContent = 'Your request is ready in WhatsApp. Send it there to complete your request; if it did not open, use the link below.';
+    installationStatus.dataset.state = 'success';
+    installationSubmitButton.disabled = false;
+  });
 
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) && !menuToggle.contains(event.target)) {

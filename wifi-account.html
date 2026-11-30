@@ -94,11 +94,10 @@
           target="_blank" rel="noopener noreferrer">
           Explore Rewards
         </a>
-        <a class="wifi-dashboard-action wifi-install-action"
-          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20to%20request%20WiFi%20installation."
-          target="_blank" rel="noopener noreferrer">
+        <button type="button" class="wifi-dashboard-action wifi-install-action"
+          id="wifiRequestInstallationButton" aria-controls="wifiInstallationPanel" aria-expanded="false">
           Request Installation
-        </a>
+        </button>
         <a class="wifi-dashboard-action wifi-call-action" href="tel:+254715990127">Call Us</a>
         <button type="button" class="wifi-dashboard-section-button wifi-devices-section-button"
           id="wifiDevicesButton" aria-controls="wifiDevices" aria-expanded="false">
@@ -201,6 +200,45 @@
             <p>Device management will be available when RynCorp WiFi service management is connected.</p>
           </div>
           <span class="wifi-coming-soon-badge">Coming soon</span>
+        </section>
+
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-installation-panel" id="wifiInstallationPanel" hidden
+          aria-labelledby="wifiInstallationTitle">
+          <h2 id="wifiInstallationTitle">Request WiFi Installation</h2>
+          <p class="wifi-installation-intro">All fields are mandatory except building name.</p>
+          <form id="wifiInstallationForm">
+            <label for="wifiInstallName">Name</label>
+            <input id="wifiInstallName" name="name" type="text" autocomplete="name" required>
+
+            <label for="wifiInstallPhone">Phone number</label>
+            <input id="wifiInstallPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="07xx xxx xxx" required>
+
+            <label for="wifiInstallRooms">Number of rooms</label>
+            <input id="wifiInstallRooms" name="rooms" type="number" min="1" max="100" step="1" required>
+
+            <label for="wifiInstallBuilding">Building name (if any)</label>
+            <input id="wifiInstallBuilding" name="building" type="text" autocomplete="organization">
+
+            <label class="wifi-install-consent" for="wifiInstallConsent">
+              <input id="wifiInstallConsent" name="landlordConsent" type="checkbox" required>
+              <span>The landlord or caretaker has given an okay</span>
+            </label>
+
+            <div class="wifi-install-location">
+              <label>Location</label>
+              <input id="wifiInstallCoordinates" name="coordinates" type="hidden">
+              <p id="wifiInstallLocationStatus">Use your current location so a technician can find you.</p>
+              <button type="button" id="wifiInstallLocationButton">Use My Current Location</button>
+              <small>Needed so a technician can find you. Use a phone outdoors for the best result.</small>
+            </div>
+
+            <p class="wifi-installation-status" id="wifiInstallationStatus" role="status" aria-live="polite"></p>
+            <a class="wifi-installation-whatsapp" id="wifiInstallationWhatsapp" hidden
+              target="_blank" rel="noopener noreferrer">Continue to WhatsApp to send request</a>
+            <button class="wifi-installation-submit" id="wifiInstallationSubmit" type="submit">Submit Request</button>
+            <button class="wifi-installation-back" id="wifiInstallationBack" type="button">Back to My Account</button>
+          </form>
         </section>
       </div>
 

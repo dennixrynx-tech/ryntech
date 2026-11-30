@@ -5763,6 +5763,7 @@ input[type="range"] {
   align-items: center;
   justify-content: center;
   padding: 0.55rem 0.8rem;
+  border: 0;
   border-radius: 999px;
   color: #FFFFFF;
   cursor: pointer;
@@ -5776,6 +5777,11 @@ input[type="range"] {
 .wifi-dashboard-action:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
+}
+
+.wifi-dashboard-action:focus-visible {
+  outline: 3px solid #F6D98B;
+  outline-offset: 3px;
 }
 
 .wifi-rewards-action {
@@ -5965,6 +5971,151 @@ input[type="range"] {
 }
 
 .wifi-purchased-table th {
+  font-weight: 800;
+}
+
+#wifiInstallationPanel {
+  grid-column: 1 / -1;
+  width: min(100%, 600px);
+  justify-self: center;
+  border-color: rgba(217, 168, 63, 0.9);
+  background: linear-gradient(135deg, rgba(237, 245, 255, 0.97), rgba(255, 248, 225, 0.97));
+  color: #17243A;
+}
+
+#wifiInstallationPanel h2 {
+  color: #173B68;
+  font-size: 1.2rem;
+}
+
+.wifi-installation-intro {
+  margin: 0 0 0.8rem;
+  color: #374151;
+  font-size: 0.82rem;
+}
+
+.wifi-installation-panel form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wifi-installation-panel form>label:not(.wifi-install-consent),
+.wifi-install-location>label {
+  color: #173B68;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.wifi-installation-panel input:not([type="checkbox"]):not([type="hidden"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #93B4DC;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #111827;
+  font: inherit;
+}
+
+.wifi-installation-panel input:focus-visible {
+  border-color: #2563EB;
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 1px;
+}
+
+.wifi-install-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.25rem 0;
+  color: #26364B;
+  font-size: 0.84rem;
+}
+
+.wifi-install-consent input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: #2563EB;
+}
+
+.wifi-install-location {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wifi-install-location p,
+.wifi-install-location small {
+  margin: 0;
+  color: #374151;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.wifi-install-location button,
+.wifi-installation-submit {
+  min-height: 42px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #2563EB, #174A9B);
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.wifi-install-location button:hover,
+.wifi-installation-submit:hover {
+  filter: brightness(1.08);
+}
+
+.wifi-installation-submit {
+  background: linear-gradient(105deg, #E9B949, #C58A1D);
+  color: #17243A;
+}
+
+.wifi-installation-submit:disabled,
+.wifi-install-location button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.wifi-installation-back {
+  justify-self: start;
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
+  color: #174A9B;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.wifi-installation-status {
+  margin: 0;
+  color: #374151;
+  font-size: 0.8rem;
+}
+
+.wifi-installation-status[data-state="error"] {
+  color: #B91C1C;
+}
+
+.wifi-install-location p[data-state="error"] {
+  color: #B91C1C;
+}
+
+.wifi-installation-status[data-state="success"] {
+  color: #047857;
+}
+
+.wifi-installation-whatsapp {
+  color: #174A9B;
+  font-size: 0.82rem;
   font-weight: 800;
 }
 
