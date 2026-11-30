@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const status = document.getElementById('wifiDashboardStatus');
   const logoutButton = document.getElementById('wifiDashboardLogout');
   const passwordResetButton = document.getElementById('wifiDashboardPasswordReset');
-  const packageList = document.getElementById('wifiBundleOffers');
   const checkoutDialog = document.getElementById('wifiPurchaseDialog');
   const checkoutForm = document.getElementById('wifiBundleCheckoutForm');
   const checkoutPhone = document.getElementById('wifiMpesaPhone');
@@ -11,8 +10,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const activationContact = document.getElementById('wifiActivationContact');
   const menuToggle = document.getElementById('wifiDashboardMenuToggle');
   const menu = document.getElementById('wifiDashboardMenu');
-  const plansPanel = document.getElementById('wifiPlans');
   const buyBundleButton = document.getElementById('wifiBuyBundleButton');
+  const requestedOfferId = new URLSearchParams(window.location.search).get('offer');
   const profilePanel = document.getElementById('wifiProfile');
   const profileButtons = [
     document.getElementById('wifiProfileButton'),
@@ -56,7 +55,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function signInUrl() {
-    return new URL('ryncorp-wifi.html?signin=1', window.location.href).href;
+    const url = new URL('ryncorp-wifi.html', window.location.href);
+    url.searchParams.set('signin', '1');
+    if (requestedOfferId) url.searchParams.set('offer', requestedOfferId);
+    return url.href;
   }
 
   function formatDate(value) {
@@ -101,39 +103,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     activationContact.hidden = false;
   }
 
-  function renderWifiOffers(offers) {
-    const cards = offers.map(offer => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'wifi-plan-card';
-      card.setAttribute('aria-label', `Choose ${offer.name}, ${offer.duration}, for KSh ${offer.price}`);
-
-      const name = document.createElement('span');
-      name.className = 'wifi-plan-name';
-      name.textContent = offer.name;
-
-      const duration = document.createElement('span');
-      duration.className = 'wifi-plan-duration';
-      duration.textContent = `Unlimited access · ${offer.duration}`;
-
-      const price = document.createElement('strong');
-      price.className = 'wifi-plan-price';
-      price.textContent = `KSh ${offer.price}`;
-
-      card.addEventListener('click', () => {
-        selectedOffer = offer;
-        document.getElementById('wifiSelectedBundle').textContent = `${offer.name} · ${offer.duration}`;
-        document.getElementById('wifiSelectedPrice').textContent = `Amount to pay: KSh ${offer.price}`;
-        activationContact.hidden = true;
-        setCheckoutStatus('', '');
-        if (!checkoutDialog.open) checkoutDialog.showModal();
-        checkoutPhone.focus({ preventScroll: true });
-      });
-
-      card.append(name, duration, price);
-      return card;
-    });
-    packageList.replaceChildren(...cards);
+  function openWifiCheckout(offer) {
+    if (!offer) return;
+    selectedOffer = offer;
+    document.getElementById('wifiSelectedBundle').textContent = `${offer.name} · ${offer.duration}`;
+    document.getElementById('wifiSelectedPrice').textContent = `Amount to pay: KSh ${offer.price}`;
+    activationContact.hidden = true;
+    setCheckoutStatus('', '');
+    if (!checkoutDialog.open) checkoutDialog.showModal();
+    checkoutPhone.focus({ preventScroll: true });
   }
 
   async function pollWifiPayment(checkoutRequestId, offer, phone) {
@@ -214,17 +192,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   menuToggle.addEventListener('click', () => setMenuOpen(menu.hidden));
-  document.getElementById('wifiMenuPlansButton').addEventListener('click', () => {
-    setPanelOpen(plansPanel, [buyBundleButton], true, true);
-    setMenuOpen(false);
-  });
   profileButtons[0].addEventListener('click', () => togglePanel(profilePanel, profileButtons, true));
   profileButtons[1].addEventListener('click', () => {
     setPanelOpen(profilePanel, profileButtons, true, true);
     setMenuOpen(false);
   });
   devicesButton.addEventListener('click', () => togglePanel(devicesPanel, [devicesButton], true));
-  buyBundleButton.addEventListener('click', () => togglePanel(plansPanel, [buyBundleButton], true));
+  buyBundleButton.addEventListener('click', () => window.location.assign('wifi-offers.html'));
 
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) && !menuToggle.contains(event.target)) {
@@ -351,7 +325,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const offersResponse = await fetch('/wifi-offers.json', { cache: 'no-store' });
       if (!offersResponse.ok) throw new Error('WiFi offers could not be loaded.');
       const offers = await offersResponse.json();
-      renderWifiOffers(offers);
+      const requestedOffer = offers.find(offer => offer.id === requestedOfferId);
+      if (requestedOffer) openWifiCheckout(requestedOffer);
     } catch (error) {
       console.error('Could not load the RynCorp WiFi offers:', error);
       showStatus('WiFi bundle offers could not be loaded. Please reload or contact support.', 'error');

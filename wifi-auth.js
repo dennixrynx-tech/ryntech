@@ -169,7 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function navigateToDashboard() {
     if (navigatingToDashboard) return;
     navigatingToDashboard = true;
-    window.location.assign(new URL('wifi-account.html', window.location.href).href);
+    const dashboardUrl = new URL('wifi-account.html', window.location.href);
+    const selectedOffer = new URLSearchParams(window.location.search).get('offer');
+    if (selectedOffer) dashboardUrl.searchParams.set('offer', selectedOffer);
+    window.location.assign(dashboardUrl.href);
   }
 
   signInButton.addEventListener('click', () => openDialog('login', signInButton));
