@@ -3821,34 +3821,42 @@ input[type="range"] {
 
 .network-offer-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.15rem 0.5rem;
-  align-items: baseline;
-  padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  background: rgba(18, 18, 20, 0.42);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.35rem 0.65rem;
+  align-items: center;
+  padding: 0.72rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(105deg, #A000B5, #7600A1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.32);
+}
+
+.network-offer-list li:nth-child(4n + 3),
+.network-offer-list li:nth-child(4n) {
+  background: linear-gradient(105deg, #C77A00, #A75D00);
 }
 
 .network-offer-list span {
-  color: var(--text-main);
+  min-width: 0;
+  color: #FFFFFF;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
 .network-offer-list strong {
-  color: #d8bd68;
+  color: #FFFFFF;
   font-size: 0.88rem;
   white-space: nowrap;
 }
 
 .network-offer-list small {
-  grid-column: 1 / -1;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.68rem;
+  white-space: nowrap;
 }
 
 .network-purchase-panel {
@@ -3893,8 +3901,8 @@ input[type="range"] {
 
 .network-offer-selectable:hover,
 .network-offer-selectable:focus-visible {
-  border-color: rgba(245, 196, 94, 0.48);
-  background: rgba(245, 196, 94, 0.08);
+  border-color: rgba(255, 255, 255, 0.7);
+  filter: brightness(1.12);
   transform: translateY(-1px);
   outline: none;
 }
@@ -4271,10 +4279,19 @@ input[type="range"] {
   }
 
   .network-offers-accordion {
-    grid-template-columns: repeat(3, minmax(260px, 1fr));
+    grid-template-columns: 1fr;
     width: 100%;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
+    overflow: visible;
+  }
+
+  .network-offer-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 0.5rem;
+    border-radius: 18px;
+  }
+
+  .network-offer-list small {
+    grid-column: 1 / -1;
   }
 }
 
