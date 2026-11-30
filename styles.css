@@ -4168,7 +4168,7 @@ input[type="range"] {
 
 .wifi-brand>p {
   margin-top: 0.65rem;
-  color: #FFFFFF;
+  color: #C9B2FF;
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -4177,6 +4177,16 @@ input[type="range"] {
 .wifi-brand>p span {
   color: #147253;
   font-weight: 500;
+}
+
+.wifi-brand>p .wifi-brand-name {
+  color: #C9B2FF;
+  font-weight: 800;
+}
+
+.wifi-brand>p .wifi-brand-service {
+  color: #C58B62;
+  font-weight: 700;
 }
 
 .wifi-account-actions {
@@ -4370,6 +4380,10 @@ input[type="range"] {
   font-size: clamp(1.35rem, 3vw, 1.8rem);
   font-weight: 800;
   line-height: 1.25;
+}
+
+.wifi-landing-content h1 .wifi-welcome {
+  color: #F2C96D;
 }
 
 .wifi-landing-lead {

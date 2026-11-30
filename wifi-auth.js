@@ -28,6 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastTrigger = null;
   let navigatingToDashboard = false;
 
+  function isEmailConfirmationReturn() {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    return searchParams.get('type') === 'signup'
+      || hashParams.get('type') === 'signup'
+      || (searchParams.has('code') && window.localStorage.getItem('ryncorpWifiPendingEmailConfirmation') === '1');
+  }
+
+  let emailConfirmationReturn = isEmailConfirmationReturn();
+
   if (!isHttpPage) {
     accountNotice.textContent = 'Account access requires opening the site through localhost or its HTTPS address.';
   } else if (!hasConfig) {
@@ -122,6 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (session && session.user) {
       showLoggedIn(session.user);
+      if (emailConfirmationReturn) {
+        emailConfirmationReturn = false;
+        window.localStorage.removeItem('ryncorpWifiPendingEmailConfirmation');
+        accountNotice.textContent = 'Your email has been verified.';
+        return;
+      }
       if (event === 'SIGNED_IN') {
         navigateToDashboard();
       }
@@ -279,6 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (data.session && data.user) {
       navigateToDashboard();
     } else {
+      window.localStorage.setItem('ryncorpWifiPendingEmailConfirmation', '1');
       setView('login');
       setMessage('Account request received. Check your email for the confirmation link before signing in.', 'success');
     }
