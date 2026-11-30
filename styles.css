@@ -5058,6 +5058,11 @@ input[type="range"] {
   grid-column: 1 / -1;
 }
 
+#wifiPlans {
+  border-color: transparent;
+  background: transparent;
+}
+
 .wifi-dashboard-card h2 {
   margin: 0 0 0.8rem;
   color: #FFFFFF;
@@ -5159,17 +5164,12 @@ input[type="range"] {
     grid-column: 2;
     grid-row: 1 / span 2;
   }
-
-  .wifi-plan-card .wifi-bundle-buy-button {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    width: 100%;
-  }
 }
 
 .wifi-plan-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto auto;
   align-items: center;
   gap: 0.1rem 0.7rem;
@@ -5180,11 +5180,33 @@ input[type="range"] {
   border-radius: 999px;
   background: linear-gradient(105deg, #A000B5, #7600A1);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
 }
 
 .wifi-plan-card:nth-child(4n + 3),
 .wifi-plan-card:nth-child(4n) {
   background: linear-gradient(105deg, #C77A00, #A75D00);
+}
+
+.wifi-plan-card:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter: brightness(1.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.wifi-plan-card:active {
+  transform: scale(0.99);
+}
+
+.wifi-plan-card:focus-visible {
+  outline: 3px solid #F6D98B;
+  outline-offset: 3px;
 }
 
 .wifi-plan-reference-badge {
@@ -5196,9 +5218,8 @@ input[type="range"] {
   font-weight: 800;
 }
 
-.wifi-plan-card h3 {
+.wifi-plan-name {
   min-width: 0;
-  margin: 0;
   color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 800;
@@ -5242,21 +5263,6 @@ input[type="range"] {
 .wifi-bundle-pay-button:hover {
   border-color: #FFE9AC;
   background: linear-gradient(135deg, #FFE9AC, #F0C85E);
-}
-
-.wifi-plan-card .wifi-bundle-buy-button {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  min-height: 38px;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  white-space: nowrap;
-}
-
-.wifi-plan-card .wifi-bundle-buy-button:hover {
-  background: rgba(255, 255, 255, 0.24);
 }
 
 .wifi-bundle-pay-button:disabled {

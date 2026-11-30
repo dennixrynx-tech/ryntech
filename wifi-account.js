@@ -103,13 +103,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function renderWifiOffers(offers) {
     const cards = offers.map(offer => {
-      const card = document.createElement('article');
+      const card = document.createElement('button');
+      card.type = 'button';
       card.className = 'wifi-plan-card';
+      card.setAttribute('aria-label', `Choose ${offer.name}, ${offer.duration}, for KSh ${offer.price}`);
 
-      const name = document.createElement('h3');
+      const name = document.createElement('span');
+      name.className = 'wifi-plan-name';
       name.textContent = offer.name;
 
-      const duration = document.createElement('p');
+      const duration = document.createElement('span');
       duration.className = 'wifi-plan-duration';
       duration.textContent = `Unlimited access · ${offer.duration}`;
 
@@ -117,11 +120,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       price.className = 'wifi-plan-price';
       price.textContent = `KSh ${offer.price}`;
 
-      const buyButton = document.createElement('button');
-      buyButton.type = 'button';
-      buyButton.className = 'wifi-bundle-buy-button';
-      buyButton.textContent = 'Choose bundle';
-      buyButton.addEventListener('click', () => {
+      card.addEventListener('click', () => {
         selectedOffer = offer;
         document.getElementById('wifiSelectedBundle').textContent = `${offer.name} · ${offer.duration}`;
         document.getElementById('wifiSelectedPrice').textContent = `Amount to pay: KSh ${offer.price}`;
@@ -131,7 +130,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         checkoutPhone.focus({ preventScroll: true });
       });
 
-      card.append(name, duration, price, buyButton);
+      card.append(name, duration, price);
       return card;
     });
     packageList.replaceChildren(...cards);

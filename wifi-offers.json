@@ -5,5 +5,6 @@
   { "id": "wifi-12-hour", "name": "12-Hour Unlimited", "duration": "12 hours", "price": 20 },
   { "id": "wifi-daily-saver", "name": "Daily Saver Unlimited", "duration": "24 hours", "price": 30 },
   { "id": "wifi-daily-plus", "name": "Daily Plus Unlimited", "duration": "24 hours", "price": 50 },
-  { "id": "wifi-weekly", "name": "Weekly Unlimited", "duration": "7 days", "price": 200 }
+  { "id": "wifi-weekly", "name": "Weekly Unlimited", "duration": "7 days", "price": 200 },
+  { "id": "wifi-monthly-900", "name": "Monthly Unlimited", "duration": "30 days", "price": 900 }
 ]
