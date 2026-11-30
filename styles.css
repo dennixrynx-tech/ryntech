@@ -3697,9 +3697,13 @@ input[type="range"] {
 
 .network-offer-panel {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 236, 193, 0.28);
   border-radius: 16px;
-  background: rgba(18, 18, 20, 0.36);
+  background: linear-gradient(125deg,
+      rgba(218, 165, 32, 0.34),
+      rgba(111, 67, 34, 0.38) 38%,
+      rgba(8, 8, 8, 0.5) 68%,
+      rgba(255, 250, 240, 0.22));
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
