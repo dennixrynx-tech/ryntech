@@ -84,12 +84,32 @@
               aria-label="Browse WiFi bundles">
               <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Buy Internet Bundle
             </button>
-            <a class="wifi-contact-button wifi-call-button" href="tel:+254715990127">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Us
-            </a>
           </div>
         </section>
 
+      </div>
+
+      <div class="wifi-dashboard-quick-actions" aria-label="WiFi service actions">
+        <a class="wifi-dashboard-action wifi-rewards-action"
+          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20to%20learn%20about%20WiFi%20rewards."
+          target="_blank" rel="noopener noreferrer">
+          Explore Rewards
+        </a>
+        <a class="wifi-dashboard-action wifi-install-action"
+          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20to%20request%20WiFi%20installation."
+          target="_blank" rel="noopener noreferrer">
+          Request Installation
+        </a>
+        <a class="wifi-dashboard-action wifi-call-action" href="tel:+254715990127">Call Us</a>
+        <button type="button" class="wifi-dashboard-section-button wifi-devices-section-button"
+          id="wifiDevicesButton" aria-controls="wifiDevices" aria-expanded="false">
+          My Devices
+        </button>
+      </div>
+
+      <div class="wifi-device-status-banner" role="status">
+        <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Service usage is not linked to this account yet.</span>
+        <button type="button" id="wifiReloadDashboard">Reload page</button>
       </div>
 
       <div class="wifi-dashboard-shortcuts" aria-label="Account sections">
@@ -97,9 +117,18 @@
           id="wifiProfileButton" aria-controls="wifiProfile" aria-expanded="false">
           My Profile
         </button>
-        <button type="button" class="wifi-dashboard-section-button wifi-devices-section-button"
-          id="wifiDevicesButton" aria-controls="wifiDevices" aria-expanded="false">
-          My Devices
+        <button type="button" class="wifi-dashboard-section-button wifi-password-section-button"
+          id="wifiDashboardPasswordReset" disabled>
+          Change Your Password
+        </button>
+        <a class="wifi-dashboard-section-button wifi-edit-profile-button"
+          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20updating%20my%20WiFi%20profile."
+          target="_blank" rel="noopener noreferrer">
+          Edit Profile
+        </a>
+        <button type="button" class="wifi-dashboard-section-button wifi-purchased-plans-button"
+          id="wifiPurchasedPlansButton" aria-controls="wifiPurchasedPlans" aria-expanded="false">
+          My Purchased Plans
         </button>
       </div>
 
@@ -108,9 +137,6 @@
         <section class="wifi-dashboard-card" aria-labelledby="wifiDashboardDetailsTitle">
           <div class="wifi-dashboard-card-heading">
             <h2 id="wifiDashboardDetailsTitle">My profile</h2>
-            <button type="button" class="wifi-dashboard-text-button" id="wifiDashboardPasswordReset" disabled>
-              Change password
-            </button>
           </div>
           <dl class="wifi-account-details">
             <div><dt>Phone</dt><dd id="wifiProfilePhone">Loading...</dd></div>
@@ -123,6 +149,16 @@
           <h2 id="wifiDashboardLoginsTitle">Recent logins</h2>
           <ul class="wifi-login-history" id="wifiLoginHistory" aria-label="Recent account login times"></ul>
         </section>
+      </section>
+
+      <section class="wifi-dashboard-card wifi-purchased-plans-panel" id="wifiPurchasedPlans" hidden
+        aria-labelledby="wifiPurchasedPlansTitle">
+        <h2 id="wifiPurchasedPlansTitle">My Purchased Plans</h2>
+        <p>Purchase history is not connected to this account yet. WiFi access is activated manually after payment confirmation.</p>
+        <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20checking%20a%20WiFi%20purchase."
+          target="_blank" rel="noopener noreferrer">
+          Contact RynCorp about a purchase
+        </a>
       </section>
 
       <section class="wifi-dashboard-card wifi-dashboard-card-wide wifi-device-card wifi-dashboard-panel"

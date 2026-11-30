@@ -19,6 +19,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   ];
   const devicesPanel = document.getElementById('wifiDevices');
   const devicesButton = document.getElementById('wifiDevicesButton');
+  const purchasedPlansPanel = document.getElementById('wifiPurchasedPlans');
+  const purchasedPlansButton = document.getElementById('wifiPurchasedPlansButton');
+  const reloadDashboardButton = document.getElementById('wifiReloadDashboard');
   const config = window.RYNCORP_SUPABASE_CONFIG;
   const sdk = window.supabase;
   const projectUrl = config && typeof config.url === 'string' ? config.url.trim() : '';
@@ -198,6 +201,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     setMenuOpen(false);
   });
   devicesButton.addEventListener('click', () => togglePanel(devicesPanel, [devicesButton], true));
+  purchasedPlansButton.addEventListener('click', () => togglePanel(purchasedPlansPanel, [purchasedPlansButton], true));
+  reloadDashboardButton.addEventListener('click', () => window.location.reload());
   buyBundleButton.addEventListener('click', () => window.location.assign('wifi-offers.html'));
 
   document.addEventListener('click', event => {
