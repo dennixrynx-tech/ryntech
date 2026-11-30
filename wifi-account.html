@@ -151,19 +151,14 @@
           aria-labelledby="wifiPasswordTitle">
           <h2 id="wifiPasswordTitle">Change Your Password</h2>
           <form id="wifiPasswordForm">
-            <label id="wifiOldPasswordLabel" for="wifiOldPassword">Old password</label>
+            <label for="wifiOldPassword">Old password</label>
             <input id="wifiOldPassword" name="oldPassword" type="password" autocomplete="current-password" required>
-            <div id="wifiPasswordOtpFields" hidden>
-              <label for="wifiPasswordOtp">SMS verification code</label>
-              <input id="wifiPasswordOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
-              <button type="button" class="wifi-password-resend" id="wifiResendPasswordOtp">Resend code</button>
-              <label for="wifiNewPassword">New password</label>
-              <input id="wifiNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8">
-              <label for="wifiConfirmPassword">Confirm password</label>
-              <input id="wifiConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8">
-            </div>
+            <label for="wifiNewPassword">New password</label>
+            <input id="wifiNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="wifiConfirmPassword">Confirm password</label>
+            <input id="wifiConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
             <p id="wifiPasswordStatus" role="status" aria-live="polite"></p>
-            <button type="submit" id="wifiPasswordSubmit">Verify current password</button>
+            <button type="submit" id="wifiPasswordSubmit">Change password</button>
           </form>
         </section>
 

@@ -5903,23 +5903,6 @@ input[type="range"] {
   font: inherit;
 }
 
-.wifi-password-panel #wifiPasswordOtpFields {
-  display: contents;
-}
-
-.wifi-password-panel .wifi-password-resend {
-  grid-column: 2;
-  justify-self: start;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #2563EB;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.76rem;
-  text-decoration: underline;
-}
-
 .wifi-password-panel form>p,
 .wifi-edit-profile-panel form>p {
   grid-column: 1 / -1;

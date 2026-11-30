@@ -34,8 +34,6 @@ Customer accounts use Supabase Auth and Postgres. To activate them:
 
 Passwords are handled by Supabase Auth. New sign-ups use Supabase's existing email confirmation link. After sign-in or confirmation, customers land on `wifi-account.html`. Each customer can only read their own profile and sign-in timestamps through row-level security. The phone number is stored as profile contact information, not as a verified Supabase phone identity.
 
-Changing a password in the signed-in dashboard verifies the current password, sends an OTP to the registered WiFi profile phone, then changes the password only after that code is accepted. This server-side flow uses Twilio Verify and Supabase Admin. Add these private environment variables to the Node/Render service before enabling it: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_VERIFY_SERVICE_SID`. Never expose the service-role key or Twilio credentials in browser code. SMS OTP remains unavailable until these values and a Twilio Verify service are configured.
-
 The customer dashboard shows WiFi usage and package activation as manual until a WiFi billing/service API is connected. Customers can pay for the confirmed bundles in `wifi-offers.json` using M-Pesa STK Push. After payment confirmation, they can send the receipt to RynCorp on WhatsApp for manual activation.
 
 ## M-Pesa STK Push
