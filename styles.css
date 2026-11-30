@@ -646,6 +646,11 @@ body {
 }
 
 /* Hero Section - Centered Layout */
+.home-page #hero,
+.home-page #hero :not(i):not(i *) {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
 .hero {
   min-height: 100vh;
   padding-top: 8.5rem;
