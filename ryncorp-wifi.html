@@ -23,7 +23,24 @@
 </head>
 
 <body class="wifi-landing-page">
-  <header class="navbar wifi-hidden-navbar" aria-hidden="true"></header>
+  <header class="navbar service-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" aria-label="Ryncorp Innovatives home">
+        <img src="images/RYNCORPLOGO.png" alt="" class="logo-img" loading="lazy">
+        <span>Ryncorp Innovatives</span>
+      </a>
+      <nav class="service-nav" aria-label="Service pages">
+        <a href="network-offers.html">Network</a>
+        <a href="ryncorp-wifi.html" aria-current="page">WiFi</a>
+        <a href="exchange.html">Exchange</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle light and dark theme">
+          <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
   <div class="wifi-background-slideshow" aria-hidden="true">
     <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
@@ -35,10 +52,6 @@
     <img class="wifi-background-slide" src="images/wifi-background-bmw-winter.jpg" alt="" loading="lazy">
     <img class="wifi-background-slide" src="images/wifi-background-music-studio.jpeg" alt="" loading="lazy">
   </div>
-
-  <a href="index.html" class="wifi-back-link">
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Portfolio
-  </a>
 
   <main class="wifi-landing-main">
     <section class="wifi-landing-content" aria-labelledby="wifiTitle">
