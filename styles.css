@@ -3687,8 +3687,8 @@ input[type="range"] {
 
 .network-offers-accordion {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(960px, 100%);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1240px, 100%);
   align-items: start;
   gap: 0.85rem;
   margin: 0 auto;
@@ -4254,6 +4254,13 @@ input[type="range"] {
   .network-purchase-button,
   .network-help-button {
     width: 100%;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .network-offers-accordion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 700px);
   }
 }
 
