@@ -6304,6 +6304,112 @@ input[type="range"] {
   background: #624126;
 }
 
+.wifi-help-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0B0A08 0%, #241B10 38%, #F1E4C8 72%, #C9922E 100%);
+}
+
+.wifi-help-main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  padding: 5rem clamp(1rem, 3vw, 2rem) 2rem;
+}
+
+.wifi-help-header {
+  margin: 0 auto 1.2rem;
+  color: #FFF8E8;
+  text-align: center;
+  text-shadow: 0 2px 8px #000;
+}
+
+.wifi-help-header p {
+  margin: 0 0 0.3rem;
+  color: #F1C66E;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.wifi-help-header h1 {
+  margin: 0;
+  color: #FFF8E8;
+  font-size: clamp(1.45rem, 4vw, 2rem);
+}
+
+.wifi-help-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.wifi-help-item {
+  overflow: hidden;
+  border: 1px solid rgba(255, 232, 185, 0.62);
+  border-radius: 6px;
+  background: linear-gradient(110deg, rgba(255, 239, 204, 0.96), rgba(212, 161, 75, 0.91) 50%, rgba(28, 27, 24, 0.95));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.wifi-help-item summary {
+  padding: 0.95rem 1.1rem;
+  color: #1459A6;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.wifi-help-item summary::marker {
+  color: #1459A6;
+}
+
+.wifi-help-item p {
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  border-top: 1px solid rgba(44, 32, 14, 0.2);
+  color: #70451F;
+  font-size: clamp(0.98rem, 2.4vw, 1.16rem);
+  line-height: 1.55;
+}
+
+.wifi-help-item p a {
+  color: #70451F;
+  font-weight: 800;
+}
+
+.wifi-help-back-link {
+  border-color: rgba(255, 232, 185, 0.55);
+  background: #79502F;
+}
+
+.wifi-help-back-link:hover {
+  background: #624126;
+}
+
+.wifi-help-footer {
+  margin: 1.8rem 0 0;
+  color: #FFF8E8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 5px #000;
+}
+
+@media (max-width: 600px) {
+  .wifi-help-main {
+    padding: 4.5rem 0.7rem 1.5rem;
+  }
+
+  .wifi-help-item summary {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .wifi-help-item p {
+    padding: 0.8rem;
+  }
+}
+
 .wifi-rewards-availability {
   min-height: 2.4em;
   margin: 0.9rem 0 0;
