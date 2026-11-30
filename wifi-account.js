@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const passwordForm = document.getElementById('wifiPasswordForm');
   const passwordStatus = document.getElementById('wifiPasswordStatus');
   const passwordSubmitButton = document.getElementById('wifiPasswordSubmit');
+  const passwordOtpFields = document.getElementById('wifiPasswordOtpFields');
+  const oldPasswordLabel = document.getElementById('wifiOldPasswordLabel');
+  const resendPasswordOtpButton = document.getElementById('wifiResendPasswordOtp');
   const editProfilePanel = document.getElementById('wifiEditProfilePanel');
   const editProfileButton = document.getElementById('wifiEditProfileButton');
   const editProfileForm = document.getElementById('wifiEditProfileForm');
@@ -97,6 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   let selectedOffer = null;
   let accountEmail = '';
+  let passwordOtpStage = 'current-password';
 
   function setCheckoutStatus(text, state) {
     checkoutStatus.textContent = text;
@@ -302,40 +306,101 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     passwordForm.addEventListener('submit', async event => {
       event.preventDefault();
-      const oldPassword = document.getElementById('wifiOldPassword').value;
-      const newPassword = document.getElementById('wifiNewPassword').value;
-      const confirmPassword = document.getElementById('wifiConfirmPassword').value;
-      if (newPassword !== confirmPassword) {
-        passwordStatus.textContent = 'The new passwords do not match.';
-        passwordStatus.dataset.state = 'error';
-        return;
-      }
-
       passwordSubmitButton.disabled = true;
-      passwordStatus.textContent = 'Verifying your current password...';
+      passwordStatus.textContent = passwordOtpStage === 'current-password'
+        ? 'Verifying your current password...'
+        : 'Verifying the code and updating your password...';
       passwordStatus.dataset.state = 'pending';
       try {
-        const verification = await client.auth.signInWithPassword({ email: user.email, password: oldPassword });
-        if (verification.error) {
-          passwordStatus.textContent = 'The old password is incorrect.';
-          passwordStatus.dataset.state = 'error';
+        const sessionResult = await client.auth.getSession();
+        let accessToken = sessionResult.data.session?.access_token;
+        if (!accessToken) throw new Error('Your session expired. Sign in again and retry.');
+
+        if (passwordOtpStage === 'current-password') {
+          const verification = await client.auth.signInWithPassword({
+            email: user.email,
+            password: document.getElementById('wifiOldPassword').value
+          });
+          if (verification.error) throw new Error('The old password is incorrect.');
+          const refreshedSession = await client.auth.getSession();
+          accessToken = refreshedSession.data.session?.access_token || accessToken;
+          const response = await fetch('/api/wifi/password-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+            body: JSON.stringify({ action: 'send' })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.message || 'Could not send an SMS code.');
+          passwordOtpStage = 'verify-code';
+          passwordOtpFields.hidden = false;
+          oldPasswordLabel.hidden = true;
+          document.getElementById('wifiOldPassword').hidden = true;
+          document.getElementById('wifiOldPassword').required = false;
+          document.getElementById('wifiPasswordOtp').required = true;
+          document.getElementById('wifiNewPassword').required = true;
+          document.getElementById('wifiConfirmPassword').required = true;
+          passwordSubmitButton.textContent = 'Verify code & change password';
+          passwordStatus.textContent = `A verification code was sent to ${result.phone || 'your registered phone number'}.`;
+          passwordStatus.dataset.state = 'success';
           return;
         }
-        const update = await client.auth.updateUser({ password: newPassword });
-        if (update.error) {
-          passwordStatus.textContent = update.error.message || 'Could not update your password.';
-          passwordStatus.dataset.state = 'error';
-          return;
-        }
+
+        const newPassword = document.getElementById('wifiNewPassword').value;
+        const confirmPassword = document.getElementById('wifiConfirmPassword').value;
+        if (newPassword !== confirmPassword) throw new Error('The new passwords do not match.');
+        if (newPassword.length < 8) throw new Error('Use at least 8 characters for your new password.');
+        const response = await fetch('/api/wifi/password-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+          body: JSON.stringify({
+            action: 'verify',
+            code: document.getElementById('wifiPasswordOtp').value.trim(),
+            password: newPassword
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Could not verify the code.');
         passwordForm.reset();
+        passwordOtpStage = 'current-password';
+        passwordOtpFields.hidden = true;
+        oldPasswordLabel.hidden = false;
+        document.getElementById('wifiOldPassword').hidden = false;
+        document.getElementById('wifiOldPassword').required = true;
+        document.getElementById('wifiPasswordOtp').required = false;
+        document.getElementById('wifiNewPassword').required = false;
+        document.getElementById('wifiConfirmPassword').required = false;
+        passwordSubmitButton.textContent = 'Verify current password';
         passwordStatus.textContent = 'Your password has been changed.';
         passwordStatus.dataset.state = 'success';
       } catch (error) {
         console.error('Could not change the WiFi account password:', error);
-        passwordStatus.textContent = 'Could not change your password. Please try again.';
+        passwordStatus.textContent = error.message || 'Could not change your password. Please try again.';
         passwordStatus.dataset.state = 'error';
       } finally {
         passwordSubmitButton.disabled = false;
+      }
+    });
+
+    resendPasswordOtpButton.addEventListener('click', async () => {
+      resendPasswordOtpButton.disabled = true;
+      try {
+        const session = await client.auth.getSession();
+        const accessToken = session.data.session?.access_token;
+        if (!accessToken) throw new Error('Your session expired. Sign in again.');
+        const response = await fetch('/api/wifi/password-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
+          body: JSON.stringify({ action: 'send' })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Could not resend the SMS code.');
+        passwordStatus.textContent = `A new code was sent to ${result.phone || 'your registered phone number'}.`;
+        passwordStatus.dataset.state = 'success';
+      } catch (error) {
+        passwordStatus.textContent = error.message || 'Could not resend the SMS code.';
+        passwordStatus.dataset.state = 'error';
+      } finally {
+        resendPasswordOtpButton.disabled = false;
       }
     });
 
