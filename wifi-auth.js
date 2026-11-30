@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
     login: document.getElementById('wifiLoginPanel'),
     register: document.getElementById('wifiRegisterPanel'),
     recovery: document.getElementById('wifiRecoveryPanel'),
-    emailVerification: document.getElementById('wifiEmailOtpPanel'),
     newPassword: document.getElementById('wifiNewPasswordPanel')
   };
   const config = window.RYNCORP_SUPABASE_CONFIG;
@@ -28,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let client = null;
   let lastTrigger = null;
   let navigatingToDashboard = false;
-  let pendingSignupEmail = window.sessionStorage.getItem('ryncorpWifiPendingEmailOtp') || '';
 
   function isEmailConfirmationReturn() {
     const searchParams = new URLSearchParams(window.location.search);
@@ -71,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     Object.keys(panels).forEach(name => {
       panels[name].classList.toggle('active', name === view);
     });
-    tabs.hidden = view === 'account' || view === 'recovery' || view === 'newPassword' || view === 'emailVerification';
+    tabs.hidden = view === 'account' || view === 'recovery' || view === 'newPassword';
     tabs.querySelectorAll('[data-wifi-auth-view]').forEach(tab => {
       tab.classList.toggle('active', tab.dataset.wifiAuthView === view);
     });
@@ -80,14 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openDialog(view, trigger) {
     lastTrigger = trigger || document.activeElement;
-    const resumeEmailOtp = pendingSignupEmail && (view === 'login' || view === 'register');
-    setView(resumeEmailOtp ? 'emailVerification' : view);
+    setView(view);
     if (!dialog.open) dialog.showModal();
     const isReady = Boolean(client && schemaReady);
     if (!isReady) {
       setMessage(getSetupMessage(), 'error');
-    } else if (resumeEmailOtp) {
-      setMessage(`Enter the verification code sent to ${pendingSignupEmail}.`, 'success');
     } else {
       setMessage('');
     }
@@ -263,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         || errorMessage.includes('email not confirmed');
       setMessage(
         confirmationRequired
-          ? 'Please verify your email using the code we sent before signing in.'
+          ? 'Please confirm your email using the link we sent before signing in.'
           : 'The email or password was not accepted. Check your details and try again.',
         'error'
       );
@@ -308,72 +303,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (data.session && data.user) {
       navigateToDashboard();
     } else {
-      pendingSignupEmail = registrationEmail;
-      window.sessionStorage.setItem('ryncorpWifiPendingEmailOtp', pendingSignupEmail);
-      setView('emailVerification');
-      setMessage(`A verification code was sent to ${pendingSignupEmail}. Enter it to finish creating your account.`, 'success');
-    }
-  });
-
-  document.getElementById('wifiEmailOtpForm').addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!requireClient()) return;
-    const form = event.currentTarget;
-    if (!pendingSignupEmail) {
-      setMessage('Start registration again to request a new verification code.', 'error');
-      setView('register');
-      return;
-    }
-    setFormBusy(form, true);
-    try {
-      const { data, error } = await client.auth.verifyOtp({
-        email: pendingSignupEmail,
-        token: document.getElementById('wifiEmailOtpCode').value.trim(),
-        type: 'signup'
-      });
-      if (error) {
-        setMessage('That verification code is invalid or expired. Check the code or request a new one.', 'error');
-        return;
-      }
-      if (data.session) {
-        pendingSignupEmail = '';
-        window.sessionStorage.removeItem('ryncorpWifiPendingEmailOtp');
-        navigateToDashboard();
-      } else {
-        pendingSignupEmail = '';
-        window.sessionStorage.removeItem('ryncorpWifiPendingEmailOtp');
-        setView('login');
-        setMessage('Email verified. You can now sign in to your account.', 'success');
-      }
-    } catch (error) {
-      console.error('WiFi email OTP verification failed:', error);
-      setMessage('Could not verify the code. Please try again.', 'error');
-    } finally {
-      setFormBusy(form, false);
-    }
-  });
-
-  document.getElementById('wifiResendEmailOtp').addEventListener('click', async event => {
-    if (!requireClient()) return;
-    if (!pendingSignupEmail) {
-      setMessage('Start registration again to request a new verification code.', 'error');
-      setView('register');
-      return;
-    }
-    const button = event.currentTarget;
-    button.disabled = true;
-    try {
-      const { error } = await client.auth.resend({
-        type: 'signup',
-        email: pendingSignupEmail,
-        options: { emailRedirectTo: redirectUrl() }
-      });
-      setMessage(error ? 'Could not resend the code. Please wait a moment and try again.' : 'A new verification code has been sent.', error ? 'error' : 'success');
-    } catch (error) {
-      console.error('Could not resend the WiFi email OTP:', error);
-      setMessage('Could not resend the code. Please try again.', 'error');
-    } finally {
-      button.disabled = false;
+      window.localStorage.setItem('ryncorpWifiPendingEmailConfirmation', '1');
+      setView('login');
+      setMessage('Account request received. Check your email for the confirmation link before signing in.', 'success');
     }
   });
 
