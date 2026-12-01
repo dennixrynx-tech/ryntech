@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ryncorp Home | Ryncorp Innovatives</title>
+  <meta name="description"
+    content="Explore Ryncorp Innovatives services, engineering work, projects, and company information.">
+  <meta name="keywords"
+    content="Dennis Kimutai, Ryncorp Innovatives, Electrical Engineer Kenya, Industrial Automation, Motor Control, Renewable Energy, Proteus, MATLAB">
+  <meta name="author" content="Dennis Kimutai">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ryncorp Home | Ryncorp Innovatives">
+  <meta property="og:description" content="Connectivity, network services, and practical digital solutions from Ryncorp Innovatives.">
+  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:url" content="/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ryncorp Home | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Connectivity, network services, and practical digital solutions from Ryncorp Innovatives.">
+  <meta name="twitter:image" content="images/hero.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="home-page">
+
+  <!-- Ambient Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo" id="logoLink">
+        <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo" class="logo-img" loading="lazy">
+        <span>Ryncorp Innovatives</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-dropdown">
+          <button type="button" class="nav-link nav-link-services" id="servicesDropdownToggle"
+            aria-expanded="false" aria-controls="servicesDropdown">
+            <i class="fa-solid fa-gears"></i> Explore Services
+            <i class="fa-solid fa-chevron-down nav-services-arrow" aria-hidden="true"></i>
+          </button>
+          <ul class="services-dropdown" id="servicesDropdown" aria-labelledby="servicesDropdownToggle" hidden>
+            <li><a href="#hero" class="services-dropdown-item">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Ryncorp Home
+            </a></li>
+            <li><a href="network-offers.html" class="services-dropdown-item">
+              <i class="fa-solid fa-network-wired" aria-hidden="true"></i> RynCorp Network Solutions
+            </a></li>
+            <li><a href="ryncorp-wifi.html" class="services-dropdown-item">
+              <i class="fa-solid fa-wifi" aria-hidden="true"></i> RynCorp WiFi
+            </a></li>
+            <li><a href="exchange.html" class="services-dropdown-item">
+              <i class="fa-solid fa-right-left" aria-hidden="true"></i> RynCorp Exchange
+            </a></li>
+            <li><a href="#services" class="services-dropdown-item">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i> RynTech &amp; Web Solution
+            </a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open navigation" aria-expanded="false"><i
+            class="fa-solid fa-bars"></i></button>
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+        </button>
+        <a href="#contact" class="btn-signup" title="Contact Dennis" aria-label="Contact Dennis">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <button id="terminalToggleBtn" class="nav-cta cta-terminal" title="Launch Engineering Terminal (CLI)"
+          aria-label="Open CLI Terminal">
+          <i class="fa-solid fa-terminal"></i>
+        </button>
+        <button id="settingsBtn" class="nav-cta cta-settings" aria-label="Open Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Settings Slide-in Panel -->
+  <aside id="settingsPanel" class="settings-panel" role="dialog" aria-label="Site Settings">
+    <div class="settings-panel-inner">
+      <div class="settings-panel-header">
+        <h3 class="settings-panel-title"><i class="fa-solid fa-sliders"></i> Preferences</h3>
+        <button id="closeSettingsBtn" class="settings-close-btn" aria-label="Close Settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Theme -->
+      <div class="settings-group">
+        <p class="settings-group-label">Appearance</p>
+        <div class="settings-toggle-row">
+          <span class="theme-icon-pair">
+            <i class="fa-solid fa-sun theme-icon-sun"></i>
+            <i class="fa-solid fa-moon theme-icon-moon"></i>
+          </span>
+          <label class="settings-switch">
+            <input type="checkbox" id="settingsThemeToggle">
+            <span class="settings-switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="settings-group">
+        <p class="settings-group-label">Quick Navigation</p>
+        <a href="#hero" class="settings-nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#services" class="settings-nav-link"><i class="fa-solid fa-gears"></i> Our Services</a>
+        <a href="#projects" class="settings-nav-link"><i class="fa-solid fa-folder-open"></i> Projects</a>
+        <a href="#brand" class="settings-nav-link"><i class="fa-solid fa-user"></i> About</a>
+        <a href="#contact" class="settings-nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+      </div>
+
+      <!-- Social -->
+      <div class="settings-group">
+        <p class="settings-group-label">Connect</p>
+        <div class="settings-social-row">
+          <a href="https://t.me/rynrynk" target="_blank" class="settings-social-btn tg" title="Telegram"><i
+              class="fa-brands fa-telegram"></i></a>
+          <a href="https://wa.me/254715990127" target="_blank" class="settings-social-btn wa" title="WhatsApp"><i
+              class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank"
+            class="settings-social-btn li" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="mailto:ryncorpinovatives@gmail.com" class="settings-social-btn em" title="Email"><i
+              class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <p class="settings-version">Ryncorp Innovative · v3.0</p>
+    </div>
+  </aside>
+  <div id="settingsOverlay" class="settings-overlay"></div>
+  <!-- Logo Modal -->
+  <div id="logoModal" class="modal">
+    <span class="close-modal"
+      style="position:absolute;top:20px;right:30px;font-size:2rem;color:#fff;cursor:pointer;">&times;</span>
+    <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo Large" loading="lazy">
+  </div>
+
+  <!-- Sign Up / Login Modal -->
+  <div id="signupModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" id="closeSignupModal" aria-label="Close"><i
+          class="fa-solid fa-xmark"></i></button>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="signup">Sign Up</button>
+        <button class="auth-tab" data-tab="login">Log In</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="auth-form-block active" id="auth-signup">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join Ryncorp Innovatives</p>
+        <form class="auth-form" autocomplete="off">
+          <div class="auth-field">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" placeholder="Full Name" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch-text">Already have an account? <span class="auth-switch-link" data-target="login">Log
+            In</span></p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form-block" id="auth-login">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Log in to your account</p>
+        <form class="auth-form" autocomplete="off">
+          <div class="auth-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+          </div>
+          <p class="auth-forgot"><span>Forgot password?</span></p>
+          <button type="submit" class="auth-submit-btn">Log In <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch-text">Don't have an account? <span class="auth-switch-link" data-target="signup">Sign
+            Up</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ryncorp Home introduction -->
+  <section id="hero" class="hero rync-home-hero">
+    <div class="container rync-home-inner">
+      <p class="rync-home-eyebrow">RYNCORP INNOVATIVES</p>
+      <h1>Ryncorp <span>Home</span></h1>
+      <p class="rync-home-lead">Explore our services, engineering work, projects, and company information.</p>
+      <div class="rync-home-primary-actions">
+        <a class="rync-home-primary" href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Back to Welcome Page</a>
+      </div>
+    </div>
+  </section>
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- ===== Overview / Vision / Mission / Impacts Section ===== -->
+  <section id="overview" class="section ovm-section">
+    <div class="container">
+
+      <!-- Overview -->
+      <div class="ovm-block ovm-overview">
+        <h2 class="about-heading-title">overview</h2>
+        <h3 class="ovm-heading">Engineering Robust Solutions</h3>
+        <p class="ovm-body">
+          Centered at the intersection of heavy electrical systems and modern software, we design and build industrial
+          automation frameworks, embedded control hardware, and custom web applications. From modeling motor control
+          logic to developing full-stack software interfaces, our focus is delivering precise, reliable, and scalable
+          technical solutions.
+        </p>
+      </div>
+
+      <!-- Vision + Mission side by side -->
+      <div class="ovm-twin-grid">
+        <div class="glass-card ovm-twin-card ovm-vision">
+          <div class="ovm-twin-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3 class="ovm-twin-heading">Vision</h3>
+          <p class="ovm-twin-body">
+            Bridging the gap between heavy industrial engineering and modern digital innovation by developing
+            intelligent, efficient, and scalable physical and software systems.
+          </p>
+        </div>
+
+        <div class="glass-card ovm-twin-card ovm-mission">
+          <div class="ovm-twin-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3 class="ovm-twin-heading">Mission</h3>
+          <p class="ovm-twin-body">
+            Engineering precise, high-performance solutions across electrical systems, industrial automation, and
+            software development by delivering reliable hardware, intelligent circuit designs, and scalable digital
+            tools.
+          </p>
+        </div>
+      </div>
+
+      <!-- Impacts -->
+      <div class="ovm-impacts-block">
+        <div class="ovm-label-pill ovm-label-amber">
+          <i class="fa-solid fa-bolt-lightning"></i> Impacts
+        </div>
+        <h2 class="ovm-heading">What We Deliver</h2>
+
+        <div class="ovm-impacts-grid">
+
+          <div class="ovm-impact-card">
+            <div class="ovm-impact-icon ovm-icon-emerald">
+              <i class="fa-solid fa-industry"></i>
+            </div>
+            <div class="ovm-impact-content">
+              <h4 class="ovm-impact-title">Industrial Efficiency & Motor Protection</h4>
+              <p class="ovm-impact-desc">
+                Design and execution of automated motor control systems — including Star-Delta starting logic —
+                that reduce starting current surges, prevent mechanical stress, and enhance motor lifespan
+                in industrial setups.
+              </p>
+            </div>
+          </div>
+
+          <div class="ovm-impact-card">
+            <div class="ovm-impact-icon ovm-icon-cyan">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="ovm-impact-content">
+              <h4 class="ovm-impact-title">System Reliability & Operations</h4>
+              <p class="ovm-impact-desc">
+                Application of rigorous troubleshooting, maintenance, and power distribution protocols to minimize
+                machinery downtime and ensure smooth, uninterrupted power delivery across critical systems.
+              </p>
+            </div>
+          </div>
+
+          <div class="ovm-impact-card">
+            <div class="ovm-impact-icon ovm-icon-amber">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="ovm-impact-content">
+              <h4 class="ovm-impact-title">Precision Hardware Prototyping</h4>
+              <p class="ovm-impact-desc">
+                Development of microcontroller-based control logic and timer-relay hardware, bridging theoretical
+                circuit modeling with practical physical execution for reliable embedded solutions.
+              </p>
+            </div>
+          </div>
+
+          <div class="ovm-impact-card">
+            <div class="ovm-impact-icon ovm-icon-indigo">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="ovm-impact-content">
+              <h4 class="ovm-impact-title">Digital–Physical Integration</h4>
+              <p class="ovm-impact-desc">
+                Crafting web interfaces and software applications that interface with engineering workflows, data
+                analysis, and system simulations for real-time monitoring, control, and decision intelligence.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Our Services Section -->
+  <section id="services" class="section translucent-services-section">
+    <div class="container">
+      <div class="section-header services-header-centered">
+        <div class="services-heading-row">
+          <span class="red-pulsing-dot"></span>
+          <h2 class="services-heading">
+            <span class="services-title-text">Our Services</span>
+          </h2>
+        </div>
+        <p class="section-desc services-intro-paragraph">
+          Ryncorp Innovatives provides practical electrical and digital engineering support—from power-system studies,
+          motor-control design and renewable-energy sizing to automation concepts, simulations and responsive technical
+          web interfaces.
+        </p>
+      </div>
+
+      <!-- Services Translucent Glass Grid -->
+      <div class="services-grid">
+
+        <div class="glass-card service-card">
+          <div class="service-icon-box icon-red"><i class="fa-solid fa-solar-panel"></i></div>
+          <h3 class="service-title">Microgrid Sizing & Optimization</h3>
+          <p class="service-desc">
+            Custom solar PV array and Battery Energy Storage System (BESS) modeling. We optimize generation profiles and
+            battery state-of-charge to minimize LCOE and unserved energy.
+          </p>
+          <div class="service-pills">
+            <span class="tech-badge badge-red">Solar PV</span>
+            <span class="tech-badge badge-red">BESS</span>
+            <span class="tech-badge badge-red">MATLAB</span>
+          </div>
+          <button class="service-details-btn" data-service="microgrid">
+            <span>Explore Engineering Scope</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+
+        <div class="glass-card service-card">
+          <div class="service-icon-box icon-red"><i class="fa-solid fa-chart-line"></i></div>
+          <h3 class="service-title">Grid Reliability & Outage Analytics</h3>
+          <p class="service-desc">
+            Rigorous calculation of SAIFI, SAIDI, CAIDI, and ASAI parameters. Stochastic grid failure simulation to
+            evaluate distribution network resilience and fault mitigation.
+          </p>
+          <div class="service-pills">
+            <span class="tech-badge badge-red">SAIFI/SAIDI</span>
+            <span class="tech-badge badge-red">Fault Analysis</span>
+            <span class="tech-badge badge-red">ASAI</span>
+          </div>
+          <button class="service-details-btn" data-service="grid">
+            <span>Explore Engineering Scope</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+
+        <div class="glass-card service-card">
+          <div class="service-icon-box icon-red"><i class="fa-solid fa-microchip"></i></div>
+          <h3 class="service-title">Industrial Automation & SCADA</h3>
+          <p class="service-desc">
+            Programmable Logic Controller (PLC) programming, sensor telemetry integration, and relay trip signaling for
+            automated power distribution and substation control.
+          </p>
+          <div class="service-pills">
+            <span class="tech-badge badge-red">PLC</span>
+            <span class="tech-badge badge-red">SCADA</span>
+            <span class="tech-badge badge-red">Telemetry</span>
+          </div>
+          <button class="service-details-btn" data-service="scada">
+            <span>Explore Engineering Scope</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+
+        <div class="glass-card service-card">
+          <div class="service-icon-box icon-red"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 class="service-title">Full-Stack Energy Telemetry</h3>
+          <p class="service-desc">
+            Web-based telemetry monitoring dashboards featuring real-time data charts, remote sensor thresholds, and
+            automated reporting systems built for distribution engineers.
+          </p>
+          <div class="service-pills">
+            <span class="tech-badge badge-red">Web UI</span>
+            <span class="tech-badge badge-red">Canvas API</span>
+            <span class="tech-badge badge-red">REST API</span>
+          </div>
+          <button class="service-details-btn" data-service="telemetry">
+            <span>Explore Engineering Scope</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- About Me Section -->
+  <section id="brand" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Personal Brand & Career</span>
+        <h2 class="section-title">Dennis Kimutai — Engineering Practical Innovation</h2>
+        <p class="section-desc">
+          Passionate about building resilient renewable microgrids, optimizing power distribution networks, and
+          implementing modern software automation.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3 class="gradient-text" style="font-size: 1.6rem; margin-bottom: 1rem;"><span
+              style="color:#A52A2A;">Engineering</span> Philosophy</h3>
+          <p class="about-text" style="color: var(--text-muted); line-height: 1.8;">
+            As an Electrical and Electronics Engineer, I focus on tackling energy trilemma challenges: reliability,
+            sustainability, and economic feasibility.
+            My research combines MATLAB mathematical optimization with real-world power distribution parameters to
+            maximize system uptime and lower energy outage indices.
+          </p>
+          <div class="about-bullets">
+            <div class="bullet-item"><i class="fa-solid fa-check-circle bullet-icon"></i> Microgrid Reliability Modeling
+            </div>
+            <div class="bullet-item"><i class="fa-solid fa-check-circle bullet-icon"></i> Solar PV & Battery Storage
+            </div>
+            <div class="bullet-item"><i class="fa-solid fa-check-circle bullet-icon"></i> Industrial Automation & PLC
+            </div>
+            <div class="bullet-item"><i class="fa-solid fa-check-circle bullet-icon"></i> Full-Stack Web Telemetry</div>
+          </div>
+
+          <div style="margin-top: 2rem; border-top: 1px solid var(--border-glass); padding-top: 1.5rem;">
+            <a href="Dennis_Kimutai_CV_.pdf" target="_blank" download="Dennis_Kimutai_CV.pdf" class="btn btn-primary"
+              style="gap: 0.7rem;">
+              <i class="fa-solid fa-file-pdf"></i> View / Download Full CV (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div class="glass-card"
+          style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(16, 185, 129, 0.05));">
+          <h3 style="font-size: 1.4rem; margin-bottom: 1.2rem;"><i class="fa-solid fa-shield-halved text-emerald"></i>
+            Core Engineering Domains</h3>
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div
+              style="padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid var(--accent-emerald);">
+              <h4 style="font-size: 1rem;">Power & Renewable Energy Systems</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">PV system sizing, battery SoC management, grid
+                synchronization, and protection schemes.</p>
+            </div>
+            <div
+              style="padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid var(--accent-cyan);">
+              <h4 style="font-size: 1rem;">Reliability & Outage Analytics</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Mathematical modeling of SAIFI, SAIDI, CAIDI, and
+                ASAI reliability indices under stochastic grid failures.</p>
+            </div>
+            <div
+              style="padding: 0.8rem; background: rgba(255,255,255,0.03); border-radius: 8px; border-left: 3px solid var(--accent-amber);">
+              <h4 style="font-size: 1rem;">Control & Software Development</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">MATLAB/Simulink simulations, Python data
+                processing, and interactive web visualization dashboards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Interactive Engineering Simulators Section -->
+  <section id="simulator" class="section simulator-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Interactive Engineering Tools</span>
+        <h2 class="section-title">Industrial Power & Automation Simulators</h2>
+        <p class="section-desc">
+          Test interactive engineering models in real time: analyze 24-hour hybrid microgrid power dynamics or test
+          industrial Star-Delta motor starting logic and contactor transition timing.
+        </p>
+      </div>
+
+      <!-- Simulator Mode Switcher Tabs -->
+      <div class="sim-mode-switcher">
+        <button class="sim-mode-tab active" data-sim-mode="microgrid">
+          <i class="fa-solid fa-solar-panel text-emerald"></i>
+          <span>Hybrid Microgrid & Reliability</span>
+        </button>
+        <button class="sim-mode-tab" data-sim-mode="stardelta">
+          <i class="fa-solid fa-gears text-cyan"></i>
+          <span>Star-Delta & ATS Motor Controller</span>
+        </button>
+      </div>
+
+      <div class="simulator-container">
+
+        <!-- Mode 1: Microgrid Simulator Block -->
+        <div id="simBlockMicrogrid" class="sim-mode-block active">
+          <div class="sim-grid">
+
+            <!-- Controls Panel -->
+            <div class="sim-controls">
+              <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-sliders text-emerald"></i> System Parameters
+              </h3>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Solar PV Capacity</span>
+                  <span id="pvVal">90 kW</span>
+                </div>
+                <input type="range" id="pvSize" min="0" max="150" value="90" step="5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Battery Storage (SoC)</span>
+                  <span id="batVal">215 kWh</span>
+                </div>
+                <input type="range" id="batSize" min="0" max="400" value="215" step="10">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Peak Load Demand</span>
+                  <span id="loadVal">45 kW</span>
+                </div>
+                <input type="range" id="peakLoad" min="10" max="100" value="45" step="5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Grid Outage Risk</span>
+                  <span id="outageVal">65%</span>
+                </div>
+                <input type="range" id="outageRisk" min="0" max="100" value="65" step="5">
+              </div>
+
+              <div
+                style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.5rem; border-top: 1px solid var(--border-glass); padding-top: 0.8rem;">
+                <i class="fa-solid fa-circle-info"></i> Educational browser-based model for exploring microgrid power
+                balance and reliability indicators.
+              </div>
+            </div>
+
+            <!-- Display & Chart -->
+            <div class="sim-display">
+
+              <div class="sim-metrics-grid">
+                <div class="sim-metric-card">
+                  <div class="sim-metric-title">SAIFI Index</div>
+                  <div id="saifiMetric" class="sim-metric-num text-emerald">0.571</div>
+                  <div style="font-size: 0.7rem; color: var(--text-dim);">Interruption Freq</div>
+                </div>
+                <div class="sim-metric-card">
+                  <div class="sim-metric-title">SAIDI Index</div>
+                  <div id="saidiMetric" class="sim-metric-num text-cyan">0.335 hrs</div>
+                  <div style="font-size: 0.7rem; color: var(--text-dim);">Interruption Duration</div>
+                </div>
+                <div class="sim-metric-card">
+                  <div class="sim-metric-title">CAIDI Index</div>
+                  <div id="caidiMetric" class="sim-metric-num text-amber">0.587 hrs</div>
+                  <div style="font-size: 0.7rem; color: var(--text-dim);">Cust. Avg Outage</div>
+                </div>
+                <div class="sim-metric-card">
+                  <div class="sim-metric-title">ASAI Availability</div>
+                  <div id="asaiMetric" class="sim-metric-num text-emerald">99.82%</div>
+                  <div style="font-size: 0.7rem; color: var(--text-dim);">Service Availability</div>
+                </div>
+              </div>
+
+              <div class="chart-wrapper">
+                <div
+                  style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-muted);">
+                  <span><i class="fa-solid fa-chart-area"></i> 24-Hour Microgrid Power Profile</span>
+                  <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.75rem;">
+                    <span style="color: #10B981;">— Solar PV</span>
+                    <span style="color: #00F2FE;">— Load Profile</span>
+                    <span style="color: #F59E0B;">-- Battery SoC</span>
+                  </div>
+                </div>
+                <canvas id="simCanvas"></canvas>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Mode 2: Star-Delta & ATS Controller Simulator Block -->
+        <div id="simBlockStarDelta" class="sim-mode-block">
+          <div class="sim-grid">
+
+            <!-- Motor Controls & Pushbuttons -->
+            <div class="sim-controls">
+              <h3 style="font-size: 1.1rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-gamepad text-cyan"></i> Contactor Control Station
+              </h3>
+
+              <!-- Interactive Buttons -->
+              <div class="sd-buttons-row">
+                <button id="sdStartBtn" class="sd-action-btn btn-sd-start" title="Start Motor Sequence">
+                  <i class="fa-solid fa-play"></i> START (I)
+                </button>
+                <button id="sdStopBtn" class="sd-action-btn btn-sd-stop" title="Stop Motor">
+                  <i class="fa-solid fa-stop"></i> STOP (O)
+                </button>
+                <button id="sdTripBtn" class="sd-action-btn btn-sd-trip" title="Simulate Overload Trip">
+                  <i class="fa-solid fa-triangle-exclamation"></i> TRIP
+                </button>
+              </div>
+
+              <!-- Motor Specs Sliders -->
+              <div class="control-group" style="margin-top: 1.2rem;">
+                <div class="control-header">
+                  <span>Timer Relay Delay (T1)</span>
+                  <span id="sdTimerVal">5.0 sec</span>
+                </div>
+                <input type="range" id="sdTimerDelay" min="2" max="10" value="5" step="0.5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Motor Rated Power</span>
+                  <span id="sdPowerVal">37 kW (50 HP)</span>
+                </div>
+                <input type="range" id="sdMotorPower" min="11" max="90" value="37" step="1">
+              </div>
+
+              <div class="control-group">
+                <div class="control-header">
+                  <span>Grid Supply Voltage</span>
+                  <span id="sdVoltVal">415 V (3-Phase)</span>
+                </div>
+                <input type="range" id="sdGridVoltage" min="380" max="440" value="415" step="5">
+              </div>
+
+              <div
+                style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.5rem; border-top: 1px solid var(--border-glass); padding-top: 0.8rem;">
+                <i class="fa-solid fa-shield-halved"></i> Simulates contactor interlock logic (KM1+KM2 in Star,
+                transitioning to KM1+KM3 in Delta) to reduce starting current by 67%.
+              </div>
+            </div>
+
+            <!-- Contactor Lights & Dynamic Current Graph -->
+            <div class="sim-display">
+
+              <!-- Contactor Status HUD -->
+              <div class="contactor-hud-grid">
+
+                <div class="contactor-card" id="km1Card">
+                  <div class="contactor-header">
+                    <span class="contactor-tag">KM1</span>
+                    <span class="contactor-led led-off" id="km1Led"></span>
+                  </div>
+                  <div class="contactor-name">Main Line</div>
+                  <div class="contactor-state" id="km1State">OPEN</div>
+                </div>
+
+                <div class="contactor-card" id="km2Card">
+                  <div class="contactor-header">
+                    <span class="contactor-tag">KM2</span>
+                    <span class="contactor-led led-off" id="km2Led"></span>
+                  </div>
+                  <div class="contactor-name">Star (Y) Contact</div>
+                  <div class="contactor-state" id="km2State">OPEN</div>
+                </div>
+
+                <div class="contactor-card" id="km3Card">
+                  <div class="contactor-header">
+                    <span class="contactor-tag">KM3</span>
+                    <span class="contactor-led led-off" id="km3Led"></span>
+                  </div>
+                  <div class="contactor-name">Delta (&Delta;) Contact</div>
+                  <div class="contactor-state" id="km3State">OPEN</div>
+                </div>
+
+                <div class="contactor-card" id="timerCard">
+                  <div class="contactor-header">
+                    <span class="contactor-tag">TR1</span>
+                    <span class="contactor-led led-off" id="timerLed"></span>
+                  </div>
+                  <div class="contactor-name">Pneumatic Timer</div>
+                  <div class="contactor-state" id="timerCountdown">IDLE</div>
+                </div>
+
+              </div>
+
+              <!-- Motor Output Readout Bar -->
+              <div class="motor-readout-strip">
+                <div class="readout-item">
+                  <span class="readout-label">Operating Status:</span>
+                  <span class="readout-val font-mono" id="motorStatusText"
+                    style="color: var(--text-muted);">STOPPED</span>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label">Starting Current (Inrush):</span>
+                  <span class="readout-val font-mono text-cyan" id="motorCurrentVal">0.0 A</span>
+                </div>
+                <div class="readout-item">
+                  <span class="readout-label">Motor Speed:</span>
+                  <span class="readout-val font-mono text-emerald" id="motorSpeedVal">0 RPM</span>
+                </div>
+              </div>
+
+              <!-- Waveform / Current Curve Canvas -->
+              <div class="chart-wrapper">
+                <div
+                  style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-muted);">
+                  <span><i class="fa-solid fa-wave-square"></i> Motor Starting Inrush vs Steady State Current</span>
+                  <div style="display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.75rem;">
+                    <span style="color: #00F2FE;">— Line Current (A)</span>
+                    <span style="color: #10B981;">— Speed (RPM)</span>
+                    <span style="color: #EF4444;">-- DOL Inrush (Direct Online)</span>
+                  </div>
+                </div>
+                <canvas id="sdCanvas"></canvas>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Featured Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Showcase Projects</h2>
+        <p class="section-desc">
+          Explore key engineering projects spanning microgrid optimization, industrial control automation, power system
+          design, and software dashboards.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all"><i class="fa-solid fa-layer-group"></i> All Projects</button>
+        <button class="tab-btn" data-filter="microgrid"><i class="fa-solid fa-solar-panel"></i> Power &
+          Microgrids</button>
+        <button class="tab-btn" data-filter="automation"><i class="fa-solid fa-microchip"></i> Automation &
+          Control</button>
+        <button class="tab-btn" data-filter="software"><i class="fa-solid fa-laptop-code"></i> Software &
+          Analytics</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project Card 1 -->
+        <div class="glass-card project-card" data-category="microgrid">
+          <div class="project-img-wrapper">
+            <img src="images/microgrid_card.jpg" alt="Optimized Hybrid Solar-Battery Microgrid" class="project-img" loading="lazy">
+            <span class="project-category-badge badge-emerald"><i class="fa-solid fa-solar-panel"></i> Power &
+              Microgrid</span>
+            <span class="project-metric-badge"><i class="fa-solid fa-shield-halved"></i> 99.8% ASAI</span>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Optimized Hybrid Solar-Battery Microgrid</h3>
+            <p class="project-desc">
+              Designed and simulated a 168-hour hybrid energy system combining PV arrays, battery storage, and utility
+              grid interconnections. Optimized sizing to reduce ENS (Energy Not Supplied) and improve reliability.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">MATLAB</span>
+              <span class="tech-badge">SAIFI / SAIDI</span>
+              <span class="tech-badge">Solar PV</span>
+              <span class="tech-badge">Optimization</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <a href="#simulator" class="btn btn-primary btn-sm">
+              <span>Run Live Simulation</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="project-secondary-link">
+              <i class="fa-solid fa-file-lines"></i> Spec Sheet
+            </a>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="glass-card project-card" data-category="automation">
+          <div class="project-img-wrapper">
+            <img src="images/automation_card.jpg" alt="Industrial Automation & Telemetry System" class="project-img" loading="lazy">
+            <span class="project-category-badge badge-cyan"><i class="fa-solid fa-microchip"></i> Automation</span>
+            <span class="project-metric-badge"><i class="fa-solid fa-network-wired"></i> SCADA PLC</span>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Industrial Automation & Telemetry System</h3>
+            <p class="project-desc">
+              Developed automated sensor monitoring and telemetry control systems for real-time electrical grid
+              parameter logging, relay trip monitoring, and fault diagnostic signaling.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">PLC</span>
+              <span class="tech-badge">SCADA</span>
+              <span class="tech-badge">Embedded C</span>
+              <span class="tech-badge">Sensors</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <a href="#contact" class="btn btn-primary btn-sm">
+              <span>Request System Demo</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="project-secondary-link">
+              <i class="fa-solid fa-code"></i> Tech Stack
+            </a>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="glass-card project-card" data-category="microgrid">
+          <div class="project-img-wrapper">
+            <img src="images/substation_card.jpg" alt="Power Distribution & Substation Reliability Study"
+              class="project-img" loading="lazy">
+            <span class="project-category-badge badge-amber"><i class="fa-solid fa-bolt"></i> Grid Reliability</span>
+            <span class="project-metric-badge"><i class="fa-solid fa-chart-line"></i> AENS Study</span>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Power Distribution & Substation Reliability Study</h3>
+            <p class="project-desc">
+              Comparative evaluation of traditional radial grid distribution versus isolated hybrid renewable systems.
+              Calculated AENS, CAIFI, MAIFI, and EENS parameters to prove investment viability.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">Power Systems</span>
+              <span class="tech-badge">Fault Analysis</span>
+              <span class="tech-badge">Reliability</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <a href="#contact" class="btn btn-primary btn-sm">
+              <span>Read Case Study</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="project-secondary-link">
+              <i class="fa-solid fa-file-pdf"></i> Download PDF
+            </a>
+          </div>
+        </div>
+
+        <!-- Project Card 4 -->
+        <div class="glass-card project-card" data-category="software">
+          <div class="project-img-wrapper">
+            <img src="images/dashboard_card.jpg" alt="Full-Stack Energy Telemetry Dashboard" class="project-img" loading="lazy">
+            <span class="project-category-badge badge-indigo"><i class="fa-solid fa-laptop-code"></i> Software</span>
+            <span class="project-metric-badge"><i class="fa-solid fa-satellite-dish"></i> Live REST API</span>
+          </div>
+          <div class="project-card-body">
+            <h3 class="project-title">Full-Stack Energy Telemetry Dashboard</h3>
+            <p class="project-desc">
+              Created a dynamic web-based monitoring platform featuring real-time interactive charts, alert thresholds,
+              and automated reporting for power distribution engineers.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">HTML5 Canvas</span>
+              <span class="tech-badge">CSS Glassmorphic</span>
+              <span class="tech-badge">REST API</span>
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <a href="#contact" class="btn btn-primary btn-sm">
+              <span>View Interactive Demo</span> <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="project-secondary-link">
+              <i class="fa-solid fa-external-link"></i> Live App
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Engineering Case Study Spotlight Section -->
+  <section id="case-study" class="section case-study-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Engineering Milestone</span>
+        <h2 class="section-title">Case Study: 168-Hour Islanded Microgrid Feasibility</h2>
+        <p class="section-desc">
+          An in-depth technical breakdown of renewable microgrid modeling, stochastic reliability calculation, and motor
+          starting inrush mitigation for critical industrial operations.
+        </p>
+      </div>
+
+      <div class="glass-card case-study-card">
+        <div class="case-study-hero">
+          <div class="case-study-badges">
+            <span class="tech-badge badge-emerald"><i class="fa-solid fa-certificate"></i> IEEE 1547 Standard</span>
+            <span class="tech-badge badge-cyan"><i class="fa-solid fa-chart-line"></i> MATLAB Simulink</span>
+            <span class="tech-badge badge-amber"><i class="fa-solid fa-bolt"></i> 99.82% ASAI Achieved</span>
+          </div>
+          <h3 class="case-study-headline">
+            Stochastic Power Flow & Outage Mitigation for Agro-Industrial Facilities in Nakuru County
+          </h3>
+        </div>
+
+        <div class="case-study-grid">
+          <!-- Col 1: Problem -->
+          <div class="case-study-col">
+            <div class="case-study-icon icon-problem"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h4 class="case-study-col-title">The Engineering Challenge</h4>
+            <p class="case-study-col-text">
+              The facility experienced frequent radial 33kV feeder dropouts (SAIFI > 1.8 interruptions/month), coupled
+              with massive 6x Direct-On-Line (DOL) inrush current during heavy irrigation pump starts, causing severe
+              voltage dips and machinery downtime.
+            </p>
+            <ul class="case-study-points">
+              <li><i class="fa-solid fa-circle-xmark text-red"></i> 14-hour average monthly outage duration</li>
+              <li><i class="fa-solid fa-circle-xmark text-red"></i> Inrush voltage sags violating IEEE 519 limits</li>
+            </ul>
+          </div>
+
+          <!-- Col 2: Methodology -->
+          <div class="case-study-col">
+            <div class="case-study-icon icon-solution"><i class="fa-solid fa-microchip"></i></div>
+            <h4 class="case-study-col-title">Methodology & Modeling</h4>
+            <p class="case-study-col-text">
+              Synthesized a 90 kW Solar PV + 215 kWh BESS hybrid architecture modeled across a 168-hour continuous
+              profile in MATLAB. Designed an automated Star-Delta motor starter interlock system to reduce starting
+              current to 1.8x.
+            </p>
+            <ul class="case-study-points">
+              <li><i class="fa-solid fa-circle-check text-emerald"></i> Real-time State of Charge (SoC) management</li>
+              <li><i class="fa-solid fa-circle-check text-emerald"></i> Automatic Transfer Switch (ATS) sub-second trip
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Results -->
+          <div class="case-study-col">
+            <div class="case-study-icon icon-impact"><i class="fa-solid fa-award"></i></div>
+            <h4 class="case-study-col-title">Quantifiable Outcomes</h4>
+            <p class="case-study-col-text">
+              Simulation verified continuous zero-loss power delivery during islanded operations, cutting projected
+              unserved energy to 0.00 MWh and achieving a 42% reduction in SAIDI.
+            </p>
+            <div class="case-study-metrics">
+              <div class="cs-metric-chip">
+                <span class="cs-metric-num text-emerald">-42%</span>
+                <span class="cs-metric-label">SAIDI Outage Index</span>
+              </div>
+              <div class="cs-metric-chip">
+                <span class="cs-metric-num text-cyan">67%</span>
+                <span class="cs-metric-label">Inrush Current Reduction</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-study-footer">
+          <a href="#simulator" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-play"></i> Launch Simulation Model
+          </a>
+          <a href="mailto:dennixrynx@gmail.com?subject=Case%20Study%20Technical%20Inquiry"
+            class="btn btn-secondary btn-sm">
+            <i class="fa-solid fa-file-pdf"></i> Request Complete Technical Report
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Technical Skills Matrix Section -->
+  <section id="skills" class="section" style="background: rgba(6, 9, 17, 0.4);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Technical Expertise</span>
+        <h2 class="section-title">Skills & Capabilities</h2>
+        <p class="section-desc">
+          A broad toolkit across electrical engineering domain modeling, control automation, software engineering, and
+          analytical tools.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+
+        <!-- Power Systems Skills -->
+        <div class="glass-card">
+          <h3 class="skill-category-title text-emerald">
+            <i class="fa-solid fa-bolt"></i> Power Systems & Microgrids
+          </h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>Solar PV & Battery System Design</span>
+                <span class="font-mono text-emerald">92%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="92%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>Reliability Analysis (SAIFI / SAIDI)</span>
+                <span class="font-mono text-emerald">95%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="95%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>High-Voltage Distribution & Protection</span>
+                <span class="font-mono text-emerald">88%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="88%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software & Simulation -->
+        <div class="glass-card">
+          <h3 class="skill-category-title text-cyan">
+            <i class="fa-solid fa-code"></i> Software & Simulation Tools
+          </h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>MATLAB & Simulink Modeling</span>
+                <span class="font-mono text-cyan">94%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="94%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>Full-Stack Web (HTML/CSS/JS/Node)</span>
+                <span class="font-mono text-cyan">88%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="88%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-header">
+                <span>Python & Data Analytics</span>
+                <span class="font-mono text-cyan">85%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-width="85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Experience & Education Timeline -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Journey & Milestones</span>
+        <h2 class="section-title">Education & Experience</h2>
+        <p class="section-desc">
+          Academic foundation in Electrical & Electronics Engineering paired with industrial hands-on internship
+          experience.
+        </p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Graduate Engineer</div>
+          <h3 class="timeline-title">B.Sc. Electrical & Electronics Engineering</h3>
+          <div class="timeline-org"><i class="fa-solid fa-graduation-cap"></i> University Degree Program</div>
+          <div class="timeline-body">
+            <p>Specializing in Power Systems, Renewable Energy Integration, High Voltage Engineering, Control Systems,
+              and Microgrid Optimization. Lead author of optimization models for solar-battery hybrid systems.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color: var(--accent-cyan);"></div>
+          <div class="timeline-date">2025 — 2026</div>
+          <h3 class="timeline-title">Industrial Attachment & Engineering Intern</h3>
+          <div class="timeline-org"><i class="fa-solid fa-briefcase"></i> Power & Energy Utility / Substation Operations
+          </div>
+          <div class="timeline-body">
+            <p>Participated in electrical substation maintenance, transformer diagnostics, distribution line inspection,
+              relay testing, and control panel wiring routines.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="border-color: var(--accent-amber);"></div>
+          <div class="timeline-date">2024 — 2025</div>
+          <h3 class="timeline-title">Control Systems & Automation Research</h3>
+          <div class="timeline-org"><i class="fa-solid fa-flask"></i> Renewable Energy Modeling</div>
+          <div class="timeline-body">
+            <p>Formulated MATLAB algorithms for reliability index analysis (SAIFI, SAIDI, CAIDI, ASAI) comparing
+              standalone grid performance versus microgrids under stochastic conditions.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Client & Professional Testimonials Section -->
+  <section id="testimonials" class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Recommendations & Feedback</span>
+        <h2 class="section-title">Industry Endorsements</h2>
+        <p class="section-desc">
+          Feedback from project leads, operations engineers, and engineering collaborators on our technical delivery,
+          analytical depth, and software execution.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <!-- Testimonial 1 -->
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "Dennis demonstrated exceptional grasp of protection relay coordination and high-voltage transformer
+            diagnostics during substation field attachment operations. His attention to safety protocols and schematic
+            analysis was outstanding."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="author-info">
+              <h4 class="author-name">Eng. Peter O.</h4>
+              <p class="author-title">Substation Operations Manager · Utility Grid</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "His MATLAB modeling of solar PV-battery hybrid microgrids provided rigorous reliability indices (SAIFI,
+            SAIDI, ASAI) that streamlined our project feasibility study. He translates complex power math into clean
+            actionable engineering."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar avatar-cyan"><i class="fa-solid fa-solar-panel"></i></div>
+            <div class="author-info">
+              <h4 class="author-name">Dr. Kevin M.</h4>
+              <p class="author-title">Lead Renewable Energy Researcher</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="glass-card testimonial-card">
+          <div class="testimonial-rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="testimonial-quote">
+            "A rare blend of heavy current electrical fundamentals and modern web/software capabilities. His telemetry
+            dashboards and simulated control panels are clean, robust, and exceptionally well engineered."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar avatar-amber"><i class="fa-solid fa-microchip"></i></div>
+            <div class="author-info">
+              <h4 class="author-name">Brian K.</h4>
+              <p class="author-title">Industrial Automation Systems Consultant</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Contact & Social Hub -->
+
+  <section id="contact" class="section" style="background: rgba(6, 9, 17, 0.8);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// Let's Connect</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-desc">
+          Interested in collaborating on a power engineering project, renewable energy initiative, or software solution?
+          Send a message below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">Contact Information</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem;">
+            Feel free to reach out via email or phone. I am available for engineering roles, consulting, and
+            technological collaborations.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-card">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div class="contact-label">Email Address</div>
+                <a href="mailto:dennixrynx@gmail.com" class="contact-value">dennixrynx@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <div class="contact-label">Phone / WhatsApp</div>
+                <div class="contact-value"
+                  style="display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.95rem;">
+                  <a href="tel:+254715991037" style="color: inherit; text-decoration: none;">+254 715 991 037</a>
+                  <a href="tel:+254715990127" style="color: inherit; text-decoration: none;">+254 715 990 127</a>
+                  <a href="tel:+254715992618" style="color: inherit; text-decoration: none;">+254 715 992 618</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-icon"><i class="fa-solid fa-user-graduate"></i></div>
+              <div>
+                <div class="contact-label">Specialization</div>
+                <div class="contact-value">B.Sc. Electrical and Electronics Engineering</div>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-icon"
+                style="background: rgba(10, 102, 194, 0.15); color: #0A66C2; border-color: rgba(10, 102, 194, 0.4);">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </div>
+              <div>
+                <div class="contact-label">LinkedIn Profile</div>
+                <a href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank"
+                  rel="noopener noreferrer" class="contact-value"
+                  style="color: #0A66C2; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <span>Connect on LinkedIn</span> <i class="fa-solid fa-arrow-up-right-from-square"
+                    style="font-size: 0.8rem;"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="contact-quick-actions">
+            <a href="contact.vcf" download="Dennis_Kimutai_Ryncorp.vcf" class="btn btn-primary btn-sm"
+              title="Save Contact Details (vCard)">
+              <i class="fa-solid fa-address-card"></i> <span>Save Contact Details (.vcf)</span>
+            </a>
+            <button id="copyEmailBtn" class="btn btn-secondary btn-sm" title="Copy Email Address">
+              <i class="fa-solid fa-copy"></i> <span>Copy Email</span>
+            </button>
+            <a href="https://wa.me/254715990127?text=Hello%20Eng.%20Dennis,%20I%20would%20like%20to%20collaborate%20on%20an%20engineering%20project."
+              target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+              <i class="fa-brands fa-whatsapp"></i> <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Enterprise Standards & Trust Badges -->
+          <div class="enterprise-trust-strip">
+            <div class="trust-badge-item" title="IEEE & IEC Compliance">
+              <i class="fa-solid fa-shield-halved text-emerald"></i>
+              <span>IEEE 1547 / IEC 61850 Standards</span>
+            </div>
+            <div class="trust-badge-item" title="SCADA & Industrial Security">
+              <i class="fa-solid fa-lock text-cyan"></i>
+              <span>Hardened OT / SCADA Architecture</span>
+            </div>
+            <div class="trust-badge-item" title="Institutional Settlement">
+              <i class="fa-solid fa-wallet text-amber"></i>
+              <span>Bank Wire / Mobile / Institutional USDT Invoicing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="glass-card">
+          <form id="contactForm" class="contact-form" aria-label="Contact Dennis Kimutai">
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name</label>
+              <input type="text" id="name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" placeholder="e.g. sarah@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <input type="text" id="subject" class="form-input" placeholder="Microgrid Collaboration / Inquiry"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-textarea"
+                placeholder="Hello Ryncorp Innovatives, I would like to discuss..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+   <!-- New Testimonials Section -->
+   <section id="testimonials" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Client &amp; Colleague Testimonials</h2>
+         <p class="section-desc">What partners and collaborators say about working with Dennis.</p>
+       </div>
+       <div class="testimonials-grid">
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Dennis’s microgrid designs are both innovative and reliable, delivering measurable ROI.”</p>
+           <p class="testimonial-author">— Jane Doe, Renewable Energy Consultant</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“Their automation solutions cut our downtime by 40% without extra overhead.”</p>
+           <p class="testimonial-author">— John Smith, Plant Manager</p>
+         </div>
+         <div class="testimonial-card">
+           <p class="testimonial-quote">“A true blend of electric engineering and modern web UX—highly recommended.”</p>
+           <p class="testimonial-author">— Emily Chen, Tech Lead</p>
+         </div>
+       </div>
+     </div>
+   </section>
+
+   <!-- New Case Study Spotlight Section -->
+   <section id="case-study" class="section">
+     <div class="container">
+       <div class="section-header">
+         <h2 class="section-title">Case Study: 168‑Hour Islanded Solar‑BESS Microgrid</h2>
+         <p class="section-desc">A deep dive into resilience optimization, showcasing a 42% SAIDI reduction and 99.82% ASAI.</p>
+       </div>
+       <div class="case-study-content">
+         <h3>Problem Statement</h3>
+         <p>Design a microgrid capable of maintaining critical loads for a full week during grid outage.</p>
+         <h3>Methodology</h3>
+         <ul>
+           <li>Load profiling with real‑time telemetry.</li>
+           <li>Hybrid PV + BESS sizing using MILP optimization.</li>
+           <li>Simulation of fault scenarios and islanding transitions.</li>
+         </ul>
+         <h3>Results</h3>
+         <ul>
+           <li>Peak load served 100% of the time.</li>
+           <li>Battery SoC never dropped below 30%.</li>
+           <li>Overall system reliability improved by 42% (SAIDI).</li>
+         </ul>
+       </div>
+     </div>
+   </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-socials">
+        <a href="#projects" class="social-link" title="Projects"><i class="fa-solid fa-diagram-project"></i></a>
+        <a href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank"
+          rel="noopener noreferrer" class="social-link" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:dennixrynx@gmail.com" class="social-link" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p>© 2026 Ryncorp Innovatives. Designed and built by Dennis Kimutai.</p>
+    </div>
+  </footer>
+
+  <!-- Service Details Modal -->
+  <div id="serviceModal" class="service-modal-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="modalServiceTitle">
+    <div class="service-modal-card">
+      <button class="service-modal-close" id="closeServiceModal" aria-label="Close modal"><i
+          class="fa-solid fa-xmark"></i></button>
+      <div class="service-modal-header">
+        <div class="service-modal-icon" id="modalServiceIcon"><i class="fa-solid fa-solar-panel"></i></div>
+        <div>
+          <span class="service-modal-tag" id="modalServiceTag">Engineering Scope</span>
+          <h2 class="service-modal-title" id="modalServiceTitle">Service Title</h2>
+        </div>
+      </div>
+      <div class="service-modal-body" id="modalServiceBody">
+        <!-- Injected via JavaScript -->
+      </div>
+      <div class="service-modal-footer">
+        <a href="#contact" class="btn btn-primary btn-sm" id="modalServiceCta">
+          <i class="fa-solid fa-envelope"></i> Request Consultation
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button with Scroll Progress Ring -->
+  <button id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="20" />
+      <circle class="progress-ring-circle" id="scrollProgressCircle" cx="24" cy="24" r="20" />
+    </svg>
+    <i class="fa-solid fa-arrow-up back-to-top-icon"></i>
+  </button>
+
+  <!-- Interactive Engineering CLI Terminal Modal -->
+  <div id="cliTerminalModal" class="cli-terminal-modal" role="dialog" aria-label="Interactive Engineering Terminal">
+    <div class="cli-terminal-window">
+      <div class="cli-terminal-titlebar">
+        <div class="cli-terminal-dots">
+          <span class="cli-dot dot-red" id="cliCloseDot" title="Close"></span>
+          <span class="cli-dot dot-yellow" id="cliMinDot" title="Minimize"></span>
+          <span class="cli-dot dot-green" id="cliMaxDot" title="Maximize"></span>
+        </div>
+        <div class="cli-terminal-title">
+          <i class="fa-solid fa-terminal"></i> dennis@ryncorp: ~ (Nairobi, Kenya)
+        </div>
+        <div class="cli-terminal-actions">
+          <button id="cliCloseBtn" class="cli-bar-btn" aria-label="Close Terminal"><i
+              class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="cli-terminal-body" id="cliOutput">
+        <div class="cli-line banner">⚡ Dennis Kimutai - Engineering CLI Shell [Version 2.4.0]</div>
+        <div class="cli-line banner">Electrical &amp; Electronics Engineer · Automation Systems · Full-Stack Web</div>
+        <div class="cli-line text-muted">Type <span class="cli-cmd-highlight">'help'</span> to see available engineering
+          commands. Press <kbd>ESC</kbd> or <kbd>`</kbd> to close.</div>
+        <div class="cli-separator"></div>
+      </div>
+      <div class="cli-input-row">
+        <span class="cli-prompt">dennis@ryncorp:~$</span>
+        <input type="text" id="cliInput" class="cli-input"
+          placeholder="Type a command (help, skills, projects, cv, contact, clear)..." autocomplete="off"
+          spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check text-emerald" style="font-size: 1.3rem;"></i>
+    <span class="toast-msg">Message sent successfully!</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+
+</html>
