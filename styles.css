@@ -8079,3 +8079,261 @@ input[type="range"] {
   color: #475569;
   font-size: 0.82rem;
 }
+
+/* Ryncorp customer-first homepage */
+.rync-home-hero {
+  min-height: 100svh;
+  align-items: center;
+  padding: 7.5rem 0 3.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(218, 174, 92, 0.2), transparent 42%),
+    linear-gradient(180deg, rgba(8, 12, 17, 0.45), rgba(8, 12, 17, 0.76));
+}
+
+.rync-home-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 2rem, 1060px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rync-home-brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+  color: #FFF8E8;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.rync-home-brandmark img {
+  width: 46px;
+  height: 46px;
+  padding: 0.2rem;
+  border-radius: 10px;
+  background: rgba(255, 250, 239, 0.94);
+  object-fit: contain;
+}
+
+.rync-home-brandmark strong {
+  color: #E7BD61;
+}
+
+.rync-home-eyebrow {
+  margin: 0 0 0.45rem;
+  color: #E7BD61;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.rync-home-inner>h1 {
+  margin: 0;
+  color: #FFF9ED;
+  font-size: clamp(2.2rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.52);
+}
+
+.rync-home-inner>h1 span {
+  color: #E5B957;
+}
+
+.rync-home-lead {
+  max-width: 620px;
+  margin: 0.9rem 0 1.45rem;
+  color: rgba(255, 249, 237, 0.9);
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+  line-height: 1.55;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.62);
+}
+
+.rync-home-primary-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.rync-home-primary-actions a,
+.rync-home-card-actions a,
+.rync-home-service-card>a,
+.rync-home-footer-actions>a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(255, 244, 216, 0.42);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.rync-home-primary-actions a:hover,
+.rync-home-card-actions a:hover,
+.rync-home-service-card>a:hover,
+.rync-home-footer-actions>a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.rync-home-primary {
+  background: linear-gradient(110deg, #D5A53E, #F7E8BD);
+  color: #2A1D0D;
+}
+
+.rync-home-secondary {
+  background: linear-gradient(110deg, rgba(33, 29, 24, 0.96), rgba(111, 72, 43, 0.95));
+  color: #FFF8E8;
+}
+
+.rync-home-services {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.rync-home-service-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.1rem 1rem;
+  border: 1px solid rgba(229, 189, 105, 0.38);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(18, 17, 15, 0.72), rgba(105, 73, 44, 0.58), rgba(255, 250, 239, 0.13));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+  color: #FFF8E8;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.rync-home-service-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(232, 191, 105, 0.5);
+  border-radius: 13px;
+  background: rgba(213, 165, 62, 0.16);
+  color: #F0C665;
+}
+
+.rync-home-service-card h2 {
+  margin: 0.65rem 0 0.25rem;
+  color: #FFF8E8;
+  font-size: 1.15rem;
+}
+
+.rync-home-service-card p {
+  min-height: 2.8em;
+  margin: 0 0 0.65rem;
+  color: rgba(255, 248, 232, 0.84);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rync-home-service-card>a,
+.rync-home-card-actions a {
+  min-height: 36px;
+  padding: 0.5rem 0.8rem;
+  border-color: rgba(232, 191, 105, 0.45);
+  background: rgba(25, 21, 17, 0.56);
+  color: #F8D989;
+  font-size: 0.78rem;
+}
+
+.rync-home-card-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.rync-home-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+  color: rgba(255, 248, 232, 0.9);
+  font-size: 0.86rem;
+}
+
+.rync-home-footer-actions>a {
+  min-height: 34px;
+  padding: 0.45rem 0.75rem;
+  border-color: transparent;
+  background: transparent;
+  color: #F6D585;
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.rync-home-action-divider {
+  color: #D5A53E;
+}
+
+.rync-home-portfolio-link {
+  margin-top: 0.75rem;
+  color: rgba(255, 248, 232, 0.72);
+  font-size: 0.76rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.services-dropdown .services-dropdown-item:first-child {
+  border-bottom: 1px solid rgba(229, 189, 105, 0.2);
+}
+
+@media (max-width: 760px) {
+  .rync-home-hero {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding: max(6.5rem, calc(env(safe-area-inset-top) + 5.5rem)) 0 2rem;
+  }
+
+  .rync-home-inner {
+    width: min(100% - 1.25rem, 560px);
+  }
+
+  .rync-home-services {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .rync-home-service-card {
+    padding: 0.9rem;
+  }
+
+  .rync-home-service-card p {
+    min-height: 0;
+  }
+
+  .rync-home-primary-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .rync-home-primary-actions a {
+    width: 100%;
+  }
+
+  .rync-home-footer-actions {
+    gap: 0.25rem 0.45rem;
+  }
+}
