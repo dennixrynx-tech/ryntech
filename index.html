@@ -85,10 +85,7 @@
         <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
           <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
         </button>
-        <a href="ryncorp-home.html#contact" class="btn-signup" title="Contact Dennis" aria-label="Contact Dennis">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
-        <button id="terminalToggleBtn" class="nav-cta cta-terminal" title="Launch Engineering Terminal (CLI)"
+<button id="terminalToggleBtn" class="nav-cta cta-terminal" title="Launch Engineering Terminal (CLI)"
           aria-label="Open CLI Terminal">
           <i class="fa-solid fa-terminal"></i>
         </button>
@@ -108,32 +105,11 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-
-      <!-- Theme -->
-      <div class="settings-group">
-        <p class="settings-group-label">Appearance</p>
-        <div class="settings-toggle-row">
-          <span class="theme-icon-pair">
-            <i class="fa-solid fa-sun theme-icon-sun"></i>
-            <i class="fa-solid fa-moon theme-icon-moon"></i>
-          </span>
-          <label class="settings-switch">
-            <input type="checkbox" id="settingsThemeToggle">
-            <span class="settings-switch-slider"></span>
-          </label>
-        </div>
-      </div>
-
       <!-- Quick Links -->
       <div class="settings-group">
         <p class="settings-group-label">Quick Navigation</p>
-        <a href="#hero" class="settings-nav-link"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="ryncorp-home.html#services" class="settings-nav-link"><i class="fa-solid fa-gears"></i> Our Services</a>
-        <a href="ryncorp-home.html#projects" class="settings-nav-link"><i class="fa-solid fa-folder-open"></i> Projects</a>
-        <a href="ryncorp-home.html#brand" class="settings-nav-link"><i class="fa-solid fa-user"></i> About</a>
-        <a href="ryncorp-home.html#contact" class="settings-nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+        <a href="ryncorp-home.html" class="settings-nav-link"><i class="fa-solid fa-house"></i> Ryncorp Home</a>
       </div>
-
       <!-- Social -->
       <div class="settings-group">
         <p class="settings-group-label">Connect</p>
@@ -144,8 +120,6 @@
               class="fa-brands fa-whatsapp"></i></a>
           <a href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank"
             class="settings-social-btn li" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="mailto:ryncorpinovatives@gmail.com" class="settings-social-btn em" title="Email"><i
-              class="fa-solid fa-envelope"></i></a>
         </div>
       </div>
 
@@ -259,22 +233,53 @@
           <span class="rync-home-service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
           <h2>Custom Web Development</h2>
           <p>Get a tailored website or web application built for your business.</p>
-          <a href="ryncorp-home.html#contact">Request Web Development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="web-development-request.html">Request Web Development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </article>
       </div>
 
       <div class="rync-home-footer-actions">
-        <span>Need WiFi at your place?</span>
-        <a href="wifi-installation.html">Request Installation</a>
-        <span class="rync-home-action-divider" aria-hidden="true">·</span>
-        <a href="ryncorp-home.html#contact">Contact Us</a>
+        <a class="rync-home-install-button" href="wifi-installation.html">Request Installation</a>
+        <a class="rync-home-contact-button" href="ryncorp-home.html#contact">Contact Us</a>
       </div>
       <a class="rync-home-portfolio-link" href="ryncorp-home.html#brand">View the engineering portfolio</a>
     </div>
   </section>
 
 
-  <!-- JavaScript -->
+  <!-- Interactive Engineering CLI Terminal Modal -->
+  <div id="cliTerminalModal" class="cli-terminal-modal" role="dialog" aria-label="Interactive Engineering Terminal">
+    <div class="cli-terminal-window">
+      <div class="cli-terminal-titlebar">
+        <div class="cli-terminal-dots">
+          <span class="cli-dot dot-red" id="cliCloseDot" title="Close"></span>
+          <span class="cli-dot dot-yellow" id="cliMinDot" title="Minimize"></span>
+          <span class="cli-dot dot-green" id="cliMaxDot" title="Maximize"></span>
+        </div>
+        <div class="cli-terminal-title">
+          <i class="fa-solid fa-terminal"></i> dennis@ryncorp: ~ (Nairobi, Kenya)
+        </div>
+        <div class="cli-terminal-actions">
+          <button id="cliCloseBtn" class="cli-bar-btn" aria-label="Close Terminal"><i
+              class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="cli-terminal-body" id="cliOutput">
+        <div class="cli-line banner">⚡ Dennis Kimutai - Engineering CLI Shell [Version 2.4.0]</div>
+        <div class="cli-line banner">Electrical &amp; Electronics Engineer · Automation Systems · Full-Stack Web</div>
+        <div class="cli-line text-muted">Type <span class="cli-cmd-highlight">'help'</span> to see available engineering
+          commands. Press <kbd>ESC</kbd> or <kbd>`</kbd> to close.</div>
+        <div class="cli-separator"></div>
+      </div>
+      <div class="cli-input-row">
+        <span class="cli-prompt">dennis@ryncorp:~$</span>
+        <input type="text" id="cliInput" class="cli-input"
+          placeholder="Type a command (help, skills, projects, cv, contact, clear)..." autocomplete="off"
+          spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+    <!-- JavaScript -->
   <script src="app.js"></script>
 </body>
 

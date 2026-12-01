@@ -8355,3 +8355,66 @@ input[type="range"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Ryncorp landing page refinements */
+.home-page .logo-img {
+  width: 56px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.home-page .logo > span {
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+.home-page .rync-home-footer-actions > a.rync-home-install-button,
+.home-page .rync-home-footer-actions > a.rync-home-contact-button {
+  min-height: 50px;
+  padding: 0.8rem 1.35rem;
+  border: 1px solid rgba(225, 187, 119, 0.72);
+  border-radius: 999px;
+  color: #fff8e9;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+.home-page .rync-home-install-button {
+  background: linear-gradient(115deg, #17120e, #68472e);
+}
+
+.home-page .rync-home-contact-button {
+  background: linear-gradient(115deg, #3b291d, #100e0d);
+}
+
+.home-page .rync-home-footer-actions > a.rync-home-install-button:hover,
+.home-page .rync-home-footer-actions > a.rync-home-contact-button:hover {
+  filter: brightness(1.18);
+  transform: translateY(-2px);
+}
+
+.web-development-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #93B4DC;
+  border-radius: 9px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+  resize: vertical;
+}
+
+.web-development-panel textarea:focus-visible {
+  border-color: #2563EB;
+  outline: 3px solid rgba(37, 99, 235, 0.22);
+  outline-offset: 1px;
+}
+
+@media (max-width: 760px) {
+  .home-page .logo-img {
+    width: 48px;
+    height: 50px;
+  }
+}
