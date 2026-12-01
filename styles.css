@@ -4302,10 +4302,43 @@ input[type="range"] {
   }
 
   .network-offers-accordion {
-    grid-template-columns: repeat(3, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    overflow-x: auto;
+    overflow: visible;
     padding-bottom: 0.5rem;
+    gap: 0.55rem;
+  }
+
+  .network-offer-panel {
+    min-width: 0;
+  }
+
+  .network-offer-toggle {
+    min-height: 72px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.35rem;
+    padding: 0.65rem 0.55rem;
+  }
+
+  .network-offer-toggle small {
+    font-size: 0.59rem;
+    letter-spacing: 0.04em;
+  }
+
+  .network-offer-toggle strong {
+    font-size: clamp(0.72rem, 3.5vw, 0.98rem);
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .network-offer-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+  }
+
+  .network-offer-chevron {
+    font-size: 0.72rem;
   }
 }
 
