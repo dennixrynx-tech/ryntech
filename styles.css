@@ -8369,9 +8369,21 @@ input[type="range"] {
 }
 
 .home-page .settings-panel {
+  top: 1rem;
+  right: 1rem;
+  width: min(340px, calc(100vw - 2rem));
   height: auto;
-  max-height: calc(100vh - 1rem);
+  max-height: calc(100vh - 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
   overflow-y: auto;
+  transform: translateX(calc(100% + 2rem));
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page .settings-panel.open {
+  right: 1rem;
+  transform: translateX(0);
 }
 
 .home-page .settings-panel-inner {
