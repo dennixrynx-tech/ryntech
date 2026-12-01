@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let navigatingToDashboard = false;
   let idleDashboardRedirectEnabled = false;
   let idleDashboardRedirectTimer = null;
-  const idleDashboardRedirectMs = 2 * 60 * 1000;
+  const idleDashboardRedirectMs = 15 * 1000;
 
   function scheduleIdleDashboardRedirect() {
     if (!idleDashboardRedirectEnabled) return;
