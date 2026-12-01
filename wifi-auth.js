@@ -27,6 +27,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let client = null;
   let lastTrigger = null;
   let navigatingToDashboard = false;
+  let idleDashboardRedirectEnabled = false;
+  let idleDashboardRedirectTimer = null;
+  const idleDashboardRedirectMs = 2 * 60 * 1000;
+
+  function scheduleIdleDashboardRedirect() {
+    if (!idleDashboardRedirectEnabled) return;
+    window.clearTimeout(idleDashboardRedirectTimer);
+    idleDashboardRedirectTimer = window.setTimeout(() => {
+      window.location.assign('wifi-account.html');
+    }, idleDashboardRedirectMs);
+  }
+
+  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(eventName => {
+    window.addEventListener(eventName, scheduleIdleDashboardRedirect, { passive: true });
+  });
 
   function isEmailConfirmationReturn() {
     const searchParams = new URLSearchParams(window.location.search);
@@ -144,11 +159,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (event === 'SIGNED_IN') {
         navigateToDashboard();
+      } else if (event === 'INITIAL_SESSION') {
+        idleDashboardRedirectEnabled = true;
+        scheduleIdleDashboardRedirect();
       }
       return;
     }
 
     if (event === 'SIGNED_OUT') {
+      idleDashboardRedirectEnabled = false;
+      window.clearTimeout(idleDashboardRedirectTimer);
       showLoggedOut();
       if (dialog.open) setView('login');
     }
