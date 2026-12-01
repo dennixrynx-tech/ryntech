@@ -5810,9 +5810,9 @@ input[type="range"] {
   padding: 0.8rem 1.25rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(105deg, #18A34A, #07813A);
-  box-shadow: 0 9px 22px rgba(12, 132, 60, 0.25);
-  color: #FFFFFF;
+  background: linear-gradient(105deg, #D9AA42, #F5E4B2 72%, #FFFDF7);
+  box-shadow: 0 9px 22px rgba(111, 76, 24, 0.27);
+  color: #382510;
   cursor: pointer;
   font: inherit;
   font-size: 1rem;
@@ -5821,7 +5821,8 @@ input[type="range"] {
 }
 
 .wifi-buy-bundle-button:hover {
-  background: linear-gradient(105deg, #20B653, #098C40);
+  background: linear-gradient(105deg, #E6B94F, #FAEBC5 72%, #FFFFFF);
+  filter: brightness(1.04);
 }
 
 .wifi-buy-bundle-button:focus-visible,
@@ -5878,15 +5879,16 @@ input[type="range"] {
 }
 
 .wifi-rewards-action {
-  background: #F97316;
+  background: linear-gradient(105deg, #704528, #A85E31 66%, #E8873D);
 }
 
 .wifi-install-action {
-  background: #EF4444;
+  background: linear-gradient(105deg, #8C5D37, #493122 62%, #171514);
 }
 
 .wifi-call-action {
-  background: #3B82F6;
+  background: linear-gradient(105deg, #A9DEFF, #72BFF3);
+  color: #15364D;
 }
 
 .wifi-dashboard-quick-actions .wifi-devices-section-button {
@@ -5894,6 +5896,9 @@ input[type="range"] {
   width: min(100%, 184px);
   justify-self: center;
   border-radius: 999px;
+  background: linear-gradient(110deg, #D7AA4A, #FFF9E9 54%, #282522);
+  color: #281D10;
+  text-align: center;
 }
 
 .wifi-device-status-banner {
@@ -6638,18 +6643,21 @@ input[type="range"] {
 }
 
 .wifi-dashboard-section-button:hover {
-  background: #AF00C1;
+  filter: brightness(1.08);
 }
 
 .wifi-profile-section-button {
   width: 100%;
+  background: linear-gradient(105deg, #E9C76C, #D3A239);
+  color: #382510;
   border-radius: 8px;
   text-align: left;
 }
 
 .wifi-password-section-button {
   width: 100%;
-  background: #3B82F6;
+  background: linear-gradient(105deg, #A77346, #70472B);
+  color: #FFFFFF;
   border-radius: 8px;
 }
 
@@ -6657,13 +6665,15 @@ input[type="range"] {
   display: flex;
   align-items: center;
   width: 100%;
-  background: #EF4444;
+  background: linear-gradient(105deg, #8C5D37, #493122 62%, #171514);
+  color: #FFFFFF;
   border-radius: 8px;
 }
 
 .wifi-purchased-plans-button {
   width: 100%;
-  background: #9700A8;
+  background: linear-gradient(110deg, #171513, #60412D 58%, #C99B45);
+  color: #FFF9EB;
   border-radius: 8px;
 }
 
