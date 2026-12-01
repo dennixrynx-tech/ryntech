@@ -4869,6 +4869,31 @@ input[type="range"] {
   text-decoration: none;
 }
 
+.wifi-dashboard-back-portfolio {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(236, 197, 103, 0.9);
+  border-radius: 9px;
+  background: linear-gradient(115deg, #2368bc, #b7872b);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  color: #fffaf0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wifi-dashboard-back-portfolio:hover,
+.wifi-dashboard-back-portfolio:focus-visible {
+  background: linear-gradient(115deg, #347fd5, #d3a743);
+  color: #ffffff;
+}
+
 .wifi-dashboard-nav-brand img {
   width: 36px;
   height: 36px;
@@ -4938,11 +4963,6 @@ input[type="range"] {
   text-align: left;
   text-decoration: none;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.wifi-dashboard-menu>.wifi-dashboard-menu-right {
-  color: #F4F6F7;
-  text-align: right;
 }
 
 .wifi-dashboard-menu>a:hover,
@@ -6810,6 +6830,7 @@ input[type="range"] {
 
   .wifi-dashboard-nav {
     width: 100%;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
     margin: 0;
