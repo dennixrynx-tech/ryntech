@@ -804,7 +804,7 @@ function initWifiBackgroundSlideshow() {
     slides[activeIndex].classList.add('is-active');
   }
 
-  const rotationIntervalMs = 7000;
+  const rotationIntervalMs = 9000;
   window.setInterval(() => {
     slides[activeIndex].classList.remove('is-active');
     activeIndex = (activeIndex + 1) % slides.length;
