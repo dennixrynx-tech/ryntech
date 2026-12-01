@@ -4791,7 +4791,7 @@ input[type="range"] {
 .wifi-landing-footer {
   margin-top: 2rem;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -5242,7 +5242,7 @@ input[type="range"] {
 .wifi-offers-footer {
   margin-top: 1.5rem;
   color: #FFFFFF;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -6363,7 +6363,7 @@ input[type="range"] {
 .wifi-feature-copyright {
   margin: 2rem 0 0;
   color: #FFFFFF;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 800;
   text-align: center;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
@@ -6508,7 +6508,7 @@ input[type="range"] {
 .wifi-help-footer {
   margin: 1.8rem 0 0;
   color: #FFF8E8;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 800;
   text-align: center;
   text-shadow: 0 2px 5px #000;
@@ -6621,7 +6621,7 @@ input[type="range"] {
 .wifi-installation-page-footer {
   margin-top: 1rem;
   color: #FFFFFF;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-align: center;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
@@ -6772,7 +6772,7 @@ input[type="range"] {
 .wifi-dashboard-footer {
   margin: 1.5rem 0 0;
   color: rgba(255, 255, 255, 0.68);
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   text-align: center;
 }
 
