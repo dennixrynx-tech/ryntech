@@ -610,6 +610,17 @@ a {
     display: none;
   }
 
+  .nav-actions .btn-back-portfolio {
+    display: inline-flex;
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+
+  .back-portfolio-label {
+    display: none;
+  }
+
   .theme-toggle-label {
     display: none;
   }
