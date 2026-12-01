@@ -6070,19 +6070,22 @@ input[type="range"] {
   grid-column: 1 / -1;
   width: min(100%, 600px);
   justify-self: center;
-  border-color: rgba(217, 168, 63, 0.9);
-  background: linear-gradient(135deg, rgba(237, 245, 255, 0.97), rgba(255, 248, 225, 0.97));
-  color: #17243A;
+  border-color: rgba(151, 102, 43, 0.78);
+  background: linear-gradient(125deg,
+      rgba(231, 184, 91, 0.94),
+      rgba(255, 252, 242, 0.96) 52%,
+      rgba(158, 105, 60, 0.92));
+  color: #382718;
 }
 
 #wifiInstallationPanel h2 {
-  color: #173B68;
+  color: #53371F;
   font-size: 1.2rem;
 }
 
-.wifi-installation-intro {
+.wifi-installation-panel .wifi-installation-intro {
   margin: 0 0 0.8rem;
-  color: #374151;
+  color: #624629;
   font-size: 0.82rem;
 }
 
@@ -6093,7 +6096,7 @@ input[type="range"] {
 
 .wifi-installation-panel form>label:not(.wifi-install-consent),
 .wifi-install-location>label {
-  color: #173B68;
+  color: #56391F;
   font-size: 0.84rem;
   font-weight: 700;
 }
@@ -6120,7 +6123,7 @@ input[type="range"] {
   align-items: flex-start;
   gap: 0.55rem;
   margin: 0.25rem 0;
-  color: #26364B;
+  color: #533B27;
   font-size: 0.84rem;
 }
 
@@ -6139,7 +6142,7 @@ input[type="range"] {
 .wifi-install-location p,
 .wifi-install-location small {
   margin: 0;
-  color: #374151;
+  color: #60482E;
   font-size: 0.78rem;
   line-height: 1.45;
 }
