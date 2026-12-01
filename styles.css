@@ -5350,7 +5350,8 @@ input[type="range"] {
   width: min(100%, 730px);
   margin: 0 auto;
   text-align: center;
-  border-color: rgba(255, 255, 255, 0.74);
+  border-color: rgba(224, 190, 123, 0.8);
+  border-radius: 26px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(0.5px);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
