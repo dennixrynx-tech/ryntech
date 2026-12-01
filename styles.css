@@ -4870,6 +4870,10 @@ input[type="range"] {
 }
 
 .wifi-dashboard-back-portfolio {
+  position: absolute;
+  top: 0.5rem;
+  left: clamp(1rem, 4vw, 3rem);
+  z-index: 4;
   display: inline-flex;
   min-height: 38px;
   flex: 0 0 auto;
@@ -4985,7 +4989,7 @@ input[type="range"] {
   min-height: calc(100vh - 4.5rem);
   align-items: flex-start;
   justify-content: center;
-  padding: 1.25rem 1rem 2rem;
+  padding: 3.7rem 1rem 2rem;
 }
 
 .wifi-dashboard-shell {
@@ -6845,7 +6849,7 @@ input[type="range"] {
   .wifi-dashboard-main {
     align-items: flex-start;
     min-height: auto;
-    padding: 0.75rem 0.5rem 1rem;
+    padding: 3.5rem 0.5rem 1rem;
   }
 
   .wifi-dashboard-header {
