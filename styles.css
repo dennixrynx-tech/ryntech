@@ -8499,6 +8499,58 @@ input[type="range"] {
   outline-offset: 1px;
 }
 
+.web-development-request-page .wifi-installation-page-shell {
+  width: min(100%, 500px);
+}
+
+.web-development-request-page .web-development-panel {
+  padding: 0.9rem;
+  border: 1px solid rgba(224, 188, 119, 0.88);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(150, 102, 45, 0.88), rgba(246, 239, 223, 0.94) 42%, rgba(184, 176, 162, 0.9) 72%, rgba(255, 250, 239, 0.93));
+  box-shadow: 0 18px 48px rgba(35, 24, 14, 0.28);
+  color: #302316;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.web-development-request-page .web-development-panel h2 {
+  margin-bottom: 0.35rem;
+  color: #352518;
+  font-size: 1.05rem;
+}
+
+.web-development-request-page .web-development-panel .wifi-installation-intro {
+  margin-bottom: 0.45rem;
+  color: #58432e;
+}
+
+.web-development-request-page .web-development-panel form {
+  gap: 0.3rem;
+}
+
+.web-development-request-page .web-development-panel form > label {
+  font-size: 0.8rem;
+}
+
+.web-development-request-page .web-development-panel input:not([type="checkbox"]):not([type="hidden"]) {
+  min-height: 38px;
+  padding: 0.45rem 0.7rem;
+}
+
+.web-development-request-page .web-development-panel textarea {
+  min-height: 82px;
+  padding: 0.55rem 0.7rem;
+}
+
+.web-development-request-page .web-development-panel .wifi-installation-status:empty {
+  display: none;
+}
+
+.web-development-request-page .wifi-installation-page-footer {
+  margin-top: 0.65rem;
+}
+
 @media (max-width: 760px) {
   .home-page .logo-img {
     width: 48px;
