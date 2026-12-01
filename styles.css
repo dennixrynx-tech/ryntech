@@ -5165,6 +5165,27 @@ input[type="range"] {
   background: linear-gradient(105deg, #C77A00, #A75D00);
 }
 
+.wifi-offer-ribbon.wifi-offer-ribbon--wifi-5-minute {
+  background: linear-gradient(105deg, #F3D27A, #C69A32);
+  color: #21180B;
+}
+
+.wifi-offer-ribbon.wifi-offer-ribbon--wifi-1-hour {
+  background: linear-gradient(105deg, #403A32, #11100F);
+  color: #FFFDF8;
+}
+
+.wifi-offer-ribbon.wifi-offer-ribbon--wifi-daily-saver {
+  background: linear-gradient(105deg, #A77346, #654027);
+  color: #FFFFFF;
+}
+
+.wifi-offer-ribbon.wifi-offer-ribbon--wifi-daily-plus {
+  border-color: rgba(120, 91, 48, 0.58);
+  background: linear-gradient(105deg, #FFFDF6, #E6DDCC);
+  color: #241A0E;
+}
+
 .wifi-offer-ribbon:hover {
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.12);

@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const checkoutUrl = new URL('wifi-account.html', window.location.href);
       checkoutUrl.searchParams.set('offer', offer.id);
       ribbon.className = 'wifi-offer-ribbon';
+      ribbon.classList.add(`wifi-offer-ribbon--${offer.id}`);
       ribbon.href = checkoutUrl.href;
       ribbon.setAttribute('aria-label', `${offer.name}, ${offer.duration}, KSh ${offer.price}. Select package.`);
       ribbon.addEventListener('click', event => {
