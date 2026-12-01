@@ -31,18 +31,19 @@
 
 /* Optional Light Mode Hook for your Appearance Toggle */
 [data-theme="light"] {
-  --bg-carbon: #faf8f7;
-  --bg-espresso: #ffffff;
-  --bg-espresso-elevated: #f3eeeb;
-  --bg-espresso-hover: #e9e1dc;
-  --border-subtle: rgba(22, 17, 14, 0.12);
-  --border-strong: rgba(22, 17, 14, 0.28);
-  --text-primary: #120e0c;
-  --text-secondary: #3f3530;
-  --text-muted: #6e615b;
-  --btn-white-bg: #16110e;
-  --btn-white-text: #ffffff;
-  --btn-white-hover: #2c221d;
+  --bg-carbon: #c4a865;
+  --bg-espresso: #f1e3c3;
+  --bg-espresso-elevated: #e4d0a1;
+  --bg-espresso-hover: #d4bb7e;
+  --border-subtle: rgba(45, 31, 19, 0.2);
+  --border-strong: rgba(45, 31, 19, 0.42);
+  --espresso-glow: rgba(71, 48, 31, 0.32);
+  --text-primary: #17120e;
+  --text-secondary: #33271d;
+  --text-muted: #594733;
+  --btn-white-bg: #34251a;
+  --btn-white-text: #fff8e9;
+  --btn-white-hover: #4b3524;
 }
 
 *,
@@ -76,6 +77,11 @@ a {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 1.25rem;
+}
+
+.navbar .container {
+  max-width: none;
+  padding-inline: clamp(1rem, 3vw, 3rem);
 }
 
 /* =========================================================
@@ -134,6 +140,44 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-espresso-elevated);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-espresso-hover);
+  border-color: var(--text-muted);
+}
+
+.theme-toggle-icon {
+  font-family: Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+[data-theme="light"] body {
+  background-image: linear-gradient(125deg, #a9813e 0%, #ead9ad 38%, #f5ecd7 60%, #4a3525 145%);
+  background-attachment: fixed;
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(241, 227, 195, 0.94);
+  border-bottom-color: rgba(45, 31, 19, 0.28);
 }
 
 .menu-toggle {
@@ -564,6 +608,15 @@ a {
 
   .nav-actions .btn-ghost {
     display: none;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    padding: 0;
   }
 
   .nav-actions .btn-primary {

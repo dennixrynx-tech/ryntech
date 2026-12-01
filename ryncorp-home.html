@@ -25,6 +25,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+          <span class="theme-toggle-label">Light mode</span>
+        </button>
         <a href="ryncorp-wifi.html" class="btn btn-ghost btn-sm">Customer Portal</a>
         <a href="network-offers.html" class="btn btn-primary btn-sm">View Bundles</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
@@ -226,11 +230,34 @@
   </footer>
 
   <script>
-    // Mobile menu toggle
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const themeToggle = document.getElementById('themeToggle');
+
     menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const savedTheme = localStorage.getItem('ryncorp-home-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+
+    const updateThemeToggle = () => {
+      const isLight = document.documentElement.dataset.theme === 'light';
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      themeToggle.querySelector('.theme-toggle-label').textContent = isLight ? 'Dark mode' : 'Light mode';
+      themeToggle.querySelector('.theme-toggle-icon').textContent = isLight ? '☾' : '☼';
+    };
+
+    updateThemeToggle();
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem('ryncorp-home-theme', nextTheme);
+      updateThemeToggle();
     });
   </script>
 </body>
