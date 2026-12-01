@@ -8368,6 +8368,22 @@ input[type="range"] {
   letter-spacing: -0.025em;
 }
 
+.home-page .settings-panel {
+  height: auto;
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
+}
+
+.home-page .settings-panel-inner {
+  gap: 1.15rem;
+  padding: 1.25rem 1.6rem;
+}
+
+.home-page .settings-version {
+  margin-top: 0;
+  padding-top: 0.2rem;
+}
+
 .home-page .rync-home-footer-actions > a.rync-home-install-button,
 .home-page .rync-home-footer-actions > a.rync-home-contact-button {
   min-height: 50px;
