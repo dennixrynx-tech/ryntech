@@ -745,8 +745,8 @@ function initBackgroundCanvas() {
       this.y = Math.random() * height;
       this.vx = (Math.random() - 0.5) * 0.4;
       this.vy = (Math.random() - 0.5) * 0.4;
-      this.radius = Math.random() * 2 + 1;
-      this.alpha = Math.random() * 0.35 + 0.35;
+      this.radius = Math.random() * 2.2 + 2;
+      this.alpha = Math.random() * 0.4 + 0.55;
     }
     update() {
       this.x += this.vx;
@@ -757,12 +757,15 @@ function initBackgroundCanvas() {
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(52, 211, 153, ${this.alpha})`;
+      ctx.fillStyle = `rgba(110, 255, 210, ${this.alpha})`;
+      ctx.shadowColor = 'rgba(72, 255, 202, 0.9)';
+      ctx.shadowBlur = 12;
       ctx.fill();
+      ctx.shadowBlur = 0;
     }
   }
 
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 60; i++) {
     particles.push(new Particle());
   }
 
@@ -779,12 +782,12 @@ function initBackgroundCanvas() {
         const dy = particles[i].y - particles[j].y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 145) {
+        if (dist < 170) {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${0.17 * (1 - dist / 145)})`;
-          ctx.lineWidth = 0.9;
+          ctx.strokeStyle = `rgba(91, 245, 198, ${0.28 * (1 - dist / 170)})`;
+          ctx.lineWidth = 1.15;
           ctx.stroke();
         }
       }
