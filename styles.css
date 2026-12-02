@@ -3897,6 +3897,36 @@ input[type="range"] {
   font-size: 1.25rem;
 }
 
+.network-purchase-panel .network-till-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin: 0 0 0.45rem;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.network-purchase-panel .network-till-display strong {
+  background: linear-gradient(110deg,
+    #62b6ff 0%, #62b6ff 14.28%,
+    #b8794e 14.28%, #b8794e 28.56%,
+    #62c98b 28.56%, #62c98b 42.84%,
+    #62b6ff 42.84%, #62b6ff 57.12%,
+    #b8794e 57.12%, #b8794e 71.4%,
+    #62c98b 71.4%, #62c98b 85.68%,
+    #62b6ff 85.68%, #62b6ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #62b6ff;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-shadow: none;
+}
+
 .network-purchase-panel p:last-child {
   margin: 0;
   color: #f1f5f9;
