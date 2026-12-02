@@ -728,6 +728,11 @@ function initBackgroundCanvas() {
 
   let width, height;
   let particles = [];
+  const particlePalette = [
+    { color: '#FFD166', glow: 'rgba(255, 209, 102, 0.95)' },
+    { color: '#FFF8E7', glow: 'rgba(255, 248, 231, 0.9)' },
+    { color: '#C58B58', glow: 'rgba(222, 162, 102, 0.9)' }
+  ];
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -746,7 +751,10 @@ function initBackgroundCanvas() {
       this.vx = (Math.random() - 0.5) * 0.4;
       this.vy = (Math.random() - 0.5) * 0.4;
       this.radius = Math.random() * 2.2 + 2;
-      this.alpha = Math.random() * 0.4 + 0.55;
+      this.alpha = Math.random() * 0.25 + 0.7;
+      const tone = particlePalette[Math.floor(Math.random() * particlePalette.length)];
+      this.color = tone.color;
+      this.glow = tone.glow;
     }
     update() {
       this.x += this.vx;
@@ -757,11 +765,13 @@ function initBackgroundCanvas() {
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(110, 255, 210, ${this.alpha})`;
-      ctx.shadowColor = 'rgba(72, 255, 202, 0.9)';
-      ctx.shadowBlur = 12;
+      ctx.globalAlpha = this.alpha;
+      ctx.fillStyle = this.color;
+      ctx.shadowColor = this.glow;
+      ctx.shadowBlur = 14;
       ctx.fill();
       ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
     }
   }
 
@@ -786,8 +796,8 @@ function initBackgroundCanvas() {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(91, 245, 198, ${0.28 * (1 - dist / 170)})`;
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = `rgba(247, 205, 125, ${0.34 * (1 - dist / 170)})`;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
         }
       }
