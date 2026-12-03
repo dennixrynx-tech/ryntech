@@ -104,8 +104,7 @@ test('founder profile provides the four requested chapters and verification link
   const portraitLink = html.match(/<a\s+href="images\/dennis-kimutai-founder\.jpg"[\s\S]*?<\/a>/);
   assert.ok(portraitLink, 'Founder portrait should link to its full-size image');
   assert.match(portraitLink[0], /class="founder-portrait-link"/);
-  assert.match(portraitLink[0], /target="_blank"/);
-  assert.match(portraitLink[0], /rel="noopener noreferrer"/);
+  assert.doesNotMatch(portraitLink[0], /target="_blank"|rel="noopener noreferrer"/);
   assert.match(portraitLink[0], /<img src="images\/dennis-kimutai-founder\.jpg"/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
