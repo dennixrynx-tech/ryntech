@@ -16,14 +16,6 @@
         <span class="brand-text">RYNCORP <strong>INNOVATIVES</strong></span>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#pillars">Services</a>
-        <a href="#proof">Engineering &amp; Builds</a>
-        <a href="ryncorp-wifi.html">WiFi Portal</a>
-        <a href="exchange.html">Exchange</a>
-        <a href="#contact">Contact</a>
-      </nav>
-
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">☼</span>
@@ -34,7 +26,6 @@
         </a>
         <a href="ryncorp-wifi.html" class="btn btn-ghost btn-sm">Customer Portal</a>
         <a href="network-offers.html" class="btn btn-primary btn-sm">View Bundles</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
       </div>
     </div>
   </header>
@@ -233,14 +224,7 @@
   </footer>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
     const themeToggle = document.getElementById('themeToggle');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
 
     const savedTheme = localStorage.getItem('ryncorp-home-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') {
