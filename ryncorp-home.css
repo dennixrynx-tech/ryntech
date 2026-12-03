@@ -735,6 +735,16 @@ a {
   background: var(--bg-espresso);
 }
 
+.founder-portrait-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.founder-portrait-link:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: -3px;
+}
+
 .founder-portrait img {
   display: block;
   width: 100%;

@@ -101,6 +101,12 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(contactLinks[1], /href="tel:\+254715990127"/);
   assert.match(contactLinks[1], /fa-envelope[\s\S]*?fa-whatsapp[\s\S]*?fa-linkedin-in[\s\S]*?fa-phone/);
   assert.doesNotMatch(contactLinks[1], /CV \(PDF\)|Dennis_Kimutai_CV_/);
+  const portraitLink = html.match(/<a\s+href="images\/dennis-kimutai-founder\.jpg"[\s\S]*?<\/a>/);
+  assert.ok(portraitLink, 'Founder portrait should link to its full-size image');
+  assert.match(portraitLink[0], /class="founder-portrait-link"/);
+  assert.match(portraitLink[0], /target="_blank"/);
+  assert.match(portraitLink[0], /rel="noopener noreferrer"/);
+  assert.match(portraitLink[0], /<img src="images\/dennis-kimutai-founder\.jpg"/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
   assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'final-year-project-report.pdf')));
