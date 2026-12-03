@@ -83,16 +83,25 @@ test('founder profile provides the four requested chapters and verification link
     'ACADEMIC QUALIFICATIONS &amp; FIELD PROGRESS',
     'AMBITIONS &amp; GOALS',
     'ASPIRATIONS &amp; NEXT STEPS',
-    'Download Proteus Simulation',
+    'Automatic Star-Delta Starter for an Induction Motor Using Relays and an Adjustable Electronic Timer',
+    'Download Project Paper (PDF)',
     'View CV (PDF)',
     'Back to Ryncorp Home'
   ]) {
     assert.ok(html.includes(section), `Missing founder profile content: ${section}`);
   }
 
-  assert.match(html, /href="assets\/technical-projects\/star-delta-motor-starter\.pdsprj"[^>]*download="star-delta-motor-starter\.pdsprj"/);
-  assert.match(html, /Requires Proteus Design Suite to open\./);
+  assert.doesNotMatch(html, /Download Proteus Simulation|Requires Proteus Design Suite to open/);
+  assert.match(html, /href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*download="automatic-star-delta-starter-project-paper\.pdf"/);
+  const contactLinks = html.match(/<div class="founder-contact-links">([\s\S]*?)<\/div>/);
+  assert.ok(contactLinks, 'Missing founder contact links');
+  assert.match(contactLinks[1], /href="mailto:dennixrynx@gmail\.com"/);
+  assert.match(contactLinks[1], /href="https:\/\/wa\.me\/254715990127"/);
+  assert.match(contactLinks[1], /href="https:\/\/www\.linkedin\.com\/in\/eng-dennis-kimutai-korir-48b65b253"/);
+  assert.match(contactLinks[1], /href="tel:\+254715990127"/);
+  assert.match(contactLinks[1], /fa-envelope[\s\S]*?fa-whatsapp[\s\S]*?fa-linkedin-in[\s\S]*?fa-phone/);
+  assert.doesNotMatch(contactLinks[1], /CV \(PDF\)|Dennis_Kimutai_CV_/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
-  assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'star-delta-motor-starter.pdsprj')));
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'final-year-project-report.pdf')));
 });
