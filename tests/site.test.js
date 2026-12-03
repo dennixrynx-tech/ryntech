@@ -42,6 +42,8 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
 
   assert.doesNotMatch(html, /Customer Portal|theme-toggle-label/);
   assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
+  const founderButton = html.indexOf('href="founder.html" class="btn btn-primary btn-sm">View Founder Profile</a>');
+  assert.ok(founderButton !== -1 && founderButton < html.indexOf('About Ryncorp Innovatives'));
   assert.match(html, /href="founder\.html">Founder<\/a>/);
 });
 

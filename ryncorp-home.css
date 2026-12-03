@@ -244,6 +244,13 @@ a {
   padding-bottom: 0.25rem;
 }
 
+.page-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .page-back-button {
   gap: 0.45rem;
 }
