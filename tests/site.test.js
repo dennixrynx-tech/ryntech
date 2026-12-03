@@ -64,6 +64,16 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.page-back-button\s*\{[\s\S]*?linear-gradient/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
+  assert.match(css, /--bg-carbon:\s*#0b0a0a;/i);
+  assert.match(css, /--bg-espresso:\s*#16110e;/i);
+  assert.match(css, /--bg-espresso-elevated:\s*#1f1814;/i);
+  assert.match(css, /--accent-gold:\s*#d4af37;/i);
+  assert.match(css, /--accent-gold-muted:\s*#c6a45e;/i);
+  assert.match(css, /body\s*\{[\s\S]*?background-color:\s*var\(--bg-carbon\)/);
+  assert.match(css, /\.card\s*\{[\s\S]*?background:\s*var\(--bg-espresso\);/);
+  assert.match(css, /\.build-card\s*\{[\s\S]*?background:\s*var\(--bg-espresso\);/);
+  assert.match(css, /\.ecosystem-card\s*\{[\s\S]*?radial-gradient[\s\S]*?var\(--bg-espresso-elevated\)/);
+  assert.match(css, /rgba\(255,\s*255,\s*255,\s*0\.03\)/);
 });
 
 test('founder profile provides the four requested chapters and verification links', () => {

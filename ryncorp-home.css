@@ -13,6 +13,8 @@
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.24);
   --espresso-glow: rgba(92, 61, 46, 0.28);
+  --accent-gold: #D4AF37;
+  --accent-gold-muted: #C6A45E;
 
   /* Crisp White Typography & CTA Tokens */
   --text-primary: #ffffff;
@@ -235,6 +237,7 @@ a {
 .hero-card {
   background: var(--bg-espresso);
   border: 1px solid var(--border-subtle);
+  border-top-color: rgba(212, 175, 55, 0.5);
   border-radius: var(--radius-lg);
   padding: 1.4rem;
 }
@@ -314,6 +317,17 @@ a {
 
 .ecosystem-card {
   width: min(100%, 560px);
+  border-color: rgba(198, 164, 94, 0.3);
+  border-top-color: rgba(212, 175, 55, 0.56);
+  background:
+    radial-gradient(ellipse at 14% 0, rgba(212, 175, 55, 0.12), transparent 52%),
+    linear-gradient(145deg, var(--bg-espresso-elevated), var(--bg-espresso));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.ecosystem-card .quick-routes a {
+  background: var(--bg-espresso);
+  border-color: rgba(198, 164, 94, 0.2);
 }
 
 .card-header {
@@ -356,7 +370,8 @@ a {
 
 .quick-routes a:hover {
   background: var(--bg-espresso-hover);
-  border-color: var(--border-strong);
+  border-color: var(--accent-gold-muted);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.08);
 }
 
 .quick-routes strong {
@@ -397,8 +412,28 @@ a {
 }
 
 .about-vision-section {
+  position: relative;
+  isolation: isolate;
   padding-top: 3rem;
   padding-bottom: 3rem;
+}
+
+/* Faint engineering grid behind the opening statement cards. */
+.about-vision-section::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  content: "";
+  pointer-events: none;
+}
+
+.about-vision-section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .about-vision-grid {
@@ -409,7 +444,8 @@ a {
 
 .about-vision-card {
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid rgba(211, 174, 108, 0.26);
+  border: 1px solid rgba(198, 164, 94, 0.28);
+  border-top-color: rgba(212, 175, 55, 0.56);
   border-radius: var(--radius-lg);
   background:
     radial-gradient(ellipse at 10% 0, rgba(202, 161, 91, 0.12), transparent 46%),
@@ -417,7 +453,7 @@ a {
 }
 
 .about-vision-card .eyebrow {
-  color: #d6b36f;
+  color: var(--accent-gold-muted);
   margin-bottom: 0.8rem;
 }
 
@@ -437,6 +473,18 @@ a {
   line-height: 1.8;
 }
 
+.section-head .eyebrow,
+.card-tag,
+.build-meta {
+  color: var(--accent-gold-muted);
+}
+
+[data-theme="light"] .section-head .eyebrow,
+[data-theme="light"] .card-tag,
+[data-theme="light"] .build-meta {
+  color: #6b4c23;
+}
+
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -448,14 +496,16 @@ a {
   flex-direction: column;
   background: var(--bg-espresso);
   border: 1px solid var(--border-subtle);
+  border-top-color: rgba(212, 175, 55, 0.46);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent-gold-muted);
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(212, 175, 55, 0.08);
 }
 
 .card-tag,
@@ -463,7 +513,6 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--text-muted);
   margin-bottom: 0.65rem;
 }
 
@@ -502,8 +551,9 @@ a {
 }
 
 .cred-item {
-  background: var(--bg-carbon);
+  background: var(--bg-espresso);
   border: 1px solid var(--border-subtle);
+  border-top-color: rgba(212, 175, 55, 0.42);
   border-radius: var(--radius-md);
   padding: 1.15rem 1.25rem;
 }
@@ -529,10 +579,18 @@ a {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: var(--bg-carbon);
+  background: var(--bg-espresso);
   border: 1px solid var(--border-subtle);
+  border-top-color: rgba(212, 175, 55, 0.42);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.build-card:hover {
+  border-color: var(--accent-gold-muted);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(212, 175, 55, 0.08);
+  transform: translateY(-2px);
 }
 
 /* =========================================================
