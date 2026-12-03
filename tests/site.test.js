@@ -47,6 +47,8 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /href="founder\.html">Founder<\/a>/);
 
   const css = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
+  assert.match(css, /\.page-back-button\s*\{[\s\S]*?position:\s*fixed;/);
+  assert.match(css, /\.page-back-button\s*\{[\s\S]*?linear-gradient/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
 });
