@@ -113,6 +113,9 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(portraitLink[0], /class="founder-portrait-link"/);
   assert.doesNotMatch(portraitLink[0], /target="_blank"|rel="noopener noreferrer"/);
   assert.match(portraitLink[0], /<img src="images\/dennis-kimutai-founder\.jpg"/);
+  const founderStyles = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
+  assert.match(founderStyles, /\.founder-portrait img\s*\{[^}]*height:\s*auto;/);
+  assert.doesNotMatch(founderStyles, /\.founder-portrait img\s*\{[^}]*object-fit:\s*cover/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
   assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'final-year-project-report.pdf')));
