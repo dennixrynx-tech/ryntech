@@ -20,6 +20,19 @@ test('main HTML pages contain viewport and stylesheet metadata', () => {
   }
 });
 
+test('Explore Services presents separate animated pills with a warm light palette', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const dropdownStyles = css.slice(css.lastIndexOf('/* Explore Services: independent pills'));
+
+  assert.match(html, /id="servicesDropdownToggle"[\s\S]*aria-controls="servicesDropdown"/);
+  assert.match(dropdownStyles, /\.services-dropdown\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?box-shadow:\s*none;/);
+  assert.match(dropdownStyles, /\.services-dropdown-item\s*\{[\s\S]*?border-radius:\s*999px;/);
+  assert.match(dropdownStyles, /transform:\s*translateY\(3px\)\s*scale\(0\.96\)/);
+  assert.match(dropdownStyles, /@keyframes services-dropdown-enter/);
+  assert.match(dropdownStyles, /\[data-theme="light"\]\s+\.services-dropdown-item\s*\{[\s\S]*#f2e4cd[\s\S]*#e8cb85[\s\S]*#f1eafa/);
+});
+
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
   const sections = [
