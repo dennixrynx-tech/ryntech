@@ -83,13 +83,16 @@ test('founder profile provides the four requested chapters and verification link
     'ACADEMIC QUALIFICATIONS &amp; FIELD PROGRESS',
     'AMBITIONS &amp; GOALS',
     'ASPIRATIONS &amp; NEXT STEPS',
-    'View Technical Projects',
+    'Download Proteus Simulation',
     'View CV (PDF)',
     'Back to Ryncorp Home'
   ]) {
     assert.ok(html.includes(section), `Missing founder profile content: ${section}`);
   }
 
+  assert.match(html, /href="assets\/technical-projects\/star-delta-motor-starter\.pdsprj"[^>]*download="star-delta-motor-starter\.pdsprj"/);
+  assert.match(html, /Requires Proteus Design Suite to open\./);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
+  assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'star-delta-motor-starter.pdsprj')));
 });
