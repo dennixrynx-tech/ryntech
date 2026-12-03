@@ -58,6 +58,8 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
   assert.match(html, /href="founder\.html" class="founder-float-button">View Founder Profile<\/a>/);
   assert.match(html, /href="founder\.html">Founder<\/a>/);
+  assert.match(html, /class="about-vision-card about-intro-card"/);
+  assert.match(html, /<h3>RynCorp P2P Exchange<\/h3>/);
 
   const css = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
   assert.match(css, /\.page-back-button\s*\{[\s\S]*?position:\s*fixed;/);
@@ -73,6 +75,11 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.card\s*\{[\s\S]*?background:\s*var\(--bg-espresso\);/);
   assert.match(css, /\.build-card\s*\{[\s\S]*?background:\s*var\(--bg-espresso\);/);
   assert.match(css, /\.ecosystem-card\s*\{[\s\S]*?radial-gradient[\s\S]*?var\(--bg-espresso-elevated\)/);
+  assert.match(css, /\.about-vision-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.about-intro-card\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+  assert.match(css, /\.ecosystem-container\s*\{[^}]*max-width:\s*1160px/);
+  assert.match(css, /\.ecosystem-card\s*\{[^}]*max-width:\s*1160px/);
+  assert.match(css, /\.quick-routes\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css, /rgba\(255,\s*255,\s*255,\s*0\.03\)/);
 });
 
