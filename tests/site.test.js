@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '..');
 
 test('sitemap lists the main public pages', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-  for (const page of ['index.html', 'network-offers.html', 'ryncorp-wifi.html', 'exchange.html']) {
+  for (const page of ['index.html', 'founder.html', 'network-offers.html', 'ryncorp-wifi.html', 'exchange.html']) {
     assert.match(sitemap, new RegExp(`/${page}</loc>`));
   }
 });
@@ -18,4 +18,47 @@ test('main HTML pages contain viewport and stylesheet metadata', () => {
     assert.match(html, /name="viewport"/);
     assert.match(html, /href="styles\.css"/);
   }
+});
+
+test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
+  const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
+  const sections = [
+    'About Ryncorp Innovatives',
+    'Our Mission',
+    'Our Vision',
+    '<strong>Network Solutions</strong>',
+    '<strong>RynCorp WiFi Portal</strong>',
+    '<strong>Ryncorp Exchange</strong>',
+    'One Hub. Four Integrated Capabilities.'
+  ];
+  let previousIndex = -1;
+
+  for (const section of sections) {
+    const index = html.indexOf(section);
+    assert.notEqual(index, -1, `Missing Ryncorp Home content: ${section}`);
+    assert.ok(index > previousIndex, `Unexpected Ryncorp Home order at: ${section}`);
+    previousIndex = index;
+  }
+
+  assert.doesNotMatch(html, /Customer Portal|theme-toggle-label/);
+  assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
+  assert.match(html, /href="founder\.html">Founder<\/a>/);
+});
+
+test('founder profile provides the four requested chapters and verification links', () => {
+  const html = fs.readFileSync(path.join(root, 'founder.html'), 'utf8');
+  for (const section of [
+    'ENGINEERING IDENTITY &amp; JOURNEY',
+    'ACADEMIC QUALIFICATIONS &amp; FIELD PROGRESS',
+    'AMBITIONS &amp; GOALS',
+    'ASPIRATIONS &amp; NEXT STEPS',
+    'View Technical Projects',
+    'View CV (PDF)',
+    'Back to Ryncorp Home'
+  ]) {
+    assert.ok(html.includes(section), `Missing founder profile content: ${section}`);
+  }
+
+  assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
+  assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
 });

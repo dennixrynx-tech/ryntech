@@ -19,74 +19,20 @@
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
           <span class="theme-toggle-icon" aria-hidden="true">☼</span>
-          <span class="theme-toggle-label">Light mode</span>
         </button>
-        <a href="index.html" class="btn btn-ghost btn-sm btn-back-portfolio">
-          <span aria-hidden="true">&#8592;</span><span class="back-portfolio-label">Back to Portfolio</span>
-        </a>
-        <a href="ryncorp-wifi.html" class="btn btn-ghost btn-sm">Customer Portal</a>
         <a href="network-offers.html" class="btn btn-primary btn-sm">View Bundles</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. Above-the-Fold Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">HEAVY-CURRENT ENGINEERING · NETWORKS · SOFTWARE</span>
-          <h1>Power Systems &amp; Practical Digital Infrastructure.</h1>
-          <p class="hero-sub">
-            Bridging heavy-current electrical engineering with full-stack web platforms,
-            automated M-Pesa billing systems, high-speed local WiFi, and peer-to-peer digital exchange.
-          </p>
-          <div class="hero-ctas">
-            <a href="#proof" class="btn btn-primary">Explore Engineering &amp; Portfolio</a>
-            <a href="#pillars" class="btn btn-outline">Browse Ryncorp Services</a>
-          </div>
-        </div>
+    <div class="container page-back-row">
+      <a href="index.html" class="btn btn-ghost btn-sm page-back-button">
+        <span aria-hidden="true">&#8592;</span>Back to Portfolio
+      </a>
+    </div>
 
-        <!-- Quick Status / Ecosystem Card -->
-        <aside class="hero-card">
-          <div class="card-header">
-            <span class="status-dot"></span>
-            <span>Ryncorp Ecosystem · v3.0</span>
-          </div>
-          <ul class="quick-routes">
-            <li>
-              <a href="ryncorp-wifi.html">
-                <div>
-                  <strong>RynCorp WiFi Portal</strong>
-                  <span>Instant hotspot &amp; home packages via STK Push</span>
-                </div>
-                <span class="arrow">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="network-offers.html">
-                <div>
-                  <strong>Network Solutions</strong>
-                  <span>Data, voice, monthly &amp; SMS bundles</span>
-                </div>
-                <span class="arrow">→</span>
-              </a>
-            </li>
-            <li>
-              <a href="exchange.html">
-                <div>
-                  <strong>Ryncorp Exchange</strong>
-                  <span>Fast P2P digital asset liquidity</span>
-                </div>
-                <span class="arrow">→</span>
-              </a>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section-alt about-vision-section" aria-label="About and vision">
+    <section class="section section-alt about-vision-section" aria-label="About, mission, and vision">
       <div class="container about-vision-grid">
         <article class="about-vision-card" aria-labelledby="aboutRyncorpTitle">
           <span class="eyebrow">INTRODUCTION</span>
@@ -99,9 +45,9 @@
           </p>
         </article>
 
-        <article class="about-vision-card" aria-labelledby="visionTitle">
-          <span class="eyebrow">OUR VISION</span>
-          <h2 id="visionTitle">Our Vision</h2>
+        <article class="about-vision-card" aria-labelledby="missionTitle">
+          <span class="eyebrow">OUR MISSION</span>
+          <h2 id="missionTitle">Our Mission</h2>
           <p>
             At <strong>RyñCorp Innovatives</strong>, we engineer dependable systems where physical power meets digital
             automation. From industrial electrical installations and custom Node.js payment integrations to
@@ -109,6 +55,56 @@
             infrastructure for homes, businesses, and individuals across the World.
           </p>
         </article>
+
+        <article class="about-vision-card" aria-labelledby="visionTitle">
+          <span class="eyebrow">OUR VISION</span>
+          <h2 id="visionTitle">Our Vision</h2>
+          <p>
+            To grow into a benchmark engineering and technology hub where reliable heavy-current power infrastructure
+            and intelligent software automation converge—shaping a future of resilient industries, universally
+            connected communities, and borderless digital commerce across the world.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ecosystem-section" aria-label="Ryncorp ecosystem">
+      <div class="container ecosystem-container">
+        <aside class="hero-card ecosystem-card">
+          <div class="card-header">
+            <span class="status-dot"></span>
+            <span>Ryncorp Ecosystem</span>
+          </div>
+          <ul class="quick-routes">
+            <li>
+              <a href="network-offers.html">
+                <div>
+                  <strong>Network Solutions</strong>
+                  <span>Data, voice, monthly &amp; SMS bundles</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="ryncorp-wifi.html">
+                <div>
+                  <strong>RynCorp WiFi Portal</strong>
+                  <span>Instant hotspot &amp; home packages via STK Push</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a href="exchange.html">
+                <div>
+                  <strong>Ryncorp Exchange</strong>
+                  <span>Fast P2P digital asset liquidity</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
@@ -241,6 +237,7 @@
       </div>
       <div class="footer-links">
         <a href="index.html">About</a>
+        <a href="founder.html">Founder</a>
         <a href="#proof">Projects</a>
         <a href="ryncorp-wifi.html">WiFi Portal</a>
         <a href="exchange.html">Exchange</a>
@@ -261,7 +258,7 @@
       const isLight = document.documentElement.dataset.theme === 'light';
       themeToggle.setAttribute('aria-pressed', String(isLight));
       themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-      themeToggle.querySelector('.theme-toggle-label').textContent = isLight ? 'Dark mode' : 'Light mode';
+      themeToggle.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
       themeToggle.querySelector('.theme-toggle-icon').textContent = isLight ? '☾' : '☼';
     };
 
