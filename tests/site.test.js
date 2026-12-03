@@ -41,10 +41,14 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   }
 
   assert.doesNotMatch(html, /Customer Portal|theme-toggle-label/);
+  assert.doesNotMatch(html, /class="btn btn-primary btn-sm">View Bundles/);
   assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
-  const founderButton = html.indexOf('href="founder.html" class="btn btn-primary btn-sm">View Founder Profile</a>');
-  assert.ok(founderButton !== -1 && founderButton < html.indexOf('About Ryncorp Innovatives'));
+  assert.match(html, /href="founder\.html" class="founder-float-button">View Founder Profile<\/a>/);
   assert.match(html, /href="founder\.html">Founder<\/a>/);
+
+  const css = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
+  assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
+  assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
 });
 
 test('founder profile provides the four requested chapters and verification links', () => {
