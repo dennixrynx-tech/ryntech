@@ -4625,6 +4625,96 @@ input[type="range"] {
   max-width: none;
   max-height: none;
   transform: none;
+  color: #f7f1e7;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 12% 0, rgba(202, 161, 91, 0.2), transparent 48%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 38%),
+    linear-gradient(145deg, #33271d 0%, #1a1510 56%, #090908 100%);
+  border: 1px solid rgba(211, 174, 108, 0.46);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.wifi-auth-dialog .auth-modal-close {
+  color: #eadfc9;
+}
+
+.wifi-auth-dialog .auth-modal-close:hover {
+  background: rgba(211, 174, 108, 0.18);
+  color: #f8e7bf;
+}
+
+.wifi-auth-dialog .auth-tabs {
+  background: rgba(5, 5, 4, 0.38);
+  border: 1px solid rgba(211, 174, 108, 0.2);
+}
+
+.wifi-auth-dialog .auth-tab {
+  color: rgba(248, 242, 231, 0.72);
+}
+
+.wifi-auth-dialog .auth-tab.active {
+  background: linear-gradient(135deg, #d6b36f, #a77a3b);
+  color: #1b140b;
+  box-shadow: 0 4px 16px rgba(202, 161, 91, 0.28);
+}
+
+.wifi-auth-dialog .auth-title {
+  color: #fffaf0;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+.wifi-auth-dialog .auth-subtitle,
+.wifi-auth-dialog .auth-switch-text,
+.wifi-auth-dialog .auth-forgot {
+  color: rgba(248, 242, 231, 0.72);
+}
+
+.wifi-auth-dialog .auth-field {
+  background: rgba(5, 5, 4, 0.42);
+  border-color: rgba(211, 174, 108, 0.28);
+}
+
+.wifi-auth-dialog .auth-field:focus-within {
+  border-color: #d6b36f;
+  box-shadow: 0 0 0 3px rgba(214, 179, 111, 0.16);
+}
+
+.wifi-auth-dialog .auth-field i {
+  color: #d6b36f;
+}
+
+.wifi-auth-dialog .auth-field input {
+  color: #fffaf0;
+}
+
+.wifi-auth-dialog .auth-field input::placeholder {
+  color: rgba(248, 242, 231, 0.52);
+}
+
+.wifi-auth-dialog .auth-submit-btn {
+  background: linear-gradient(120deg, #dfbf7d, #b18445 58%, #8f6734);
+  color: #1b140b;
+  box-shadow: 0 5px 18px rgba(181, 133, 63, 0.26);
+}
+
+.wifi-auth-dialog .auth-submit-btn:hover {
+  box-shadow: 0 8px 24px rgba(211, 174, 108, 0.34);
+}
+
+.wifi-auth-dialog .wifi-auth-link {
+  color: #dfbf7d;
+}
+
+.wifi-auth-dialog .wifi-auth-link:hover {
+  color: #fff4d8;
+}
+
+.wifi-auth-dialog :is(.auth-modal-close, .auth-tab, .auth-submit-btn, .wifi-auth-link):focus-visible {
+  outline: 2px solid #f1d89d;
+  outline-offset: 3px;
 }
 
 .wifi-auth-dialog .auth-tabs[hidden] {
@@ -4662,11 +4752,11 @@ input[type="range"] {
 }
 
 .wifi-auth-message[data-state="error"] {
-  color: #FDA4AF;
+  color: #ffb9ad;
 }
 
 .wifi-auth-message[data-state="success"] {
-  color: #6EE7B7;
+  color: #e5c985;
 }
 
 .wifi-account-details {
