@@ -35,7 +35,7 @@ test('Explore Services presents separate animated pills with a warm light palett
 
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
-  assert.match(html, /href="ryncorp-home\.css\?v=animated-honeycomb-20261204"/);
+  assert.match(html, /href="ryncorp-home\.css\?v=animated-honeycomb-light-20261204"/);
   const sections = [
     'About Ryncorp Innovatives',
     'Our Mission',
@@ -62,6 +62,8 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
   assert.match(html, /drawParticleNetwork[\s\S]*drawHoneycomb/);
   assert.match(html, /drawHoneycomb = \(opacity, timestamp\)/);
+  assert.match(html, /rgba\(56, 38, 23, 0\.82\)/);
+  assert.match(html, /rgba\(241, 207, 103, 0\.62\)/);
   assert.match(html, /const driftX = \(timestamp \* 0\.012\)/);
   assert.match(html, /const pulse = 0\.82 \+ Math\.sin\(timestamp \* 0\.0014\)/);
   assert.match(html, /phaseDuration = 10000/);
@@ -77,6 +79,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
   assert.match(css, /\.home-ambient-canvas\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?pointer-events:\s*none;/);
+  assert.match(css, /\[data-theme="light"\] \.home-ambient-canvas\s*\{[^}]*opacity:\s*0\.92;/);
   assert.doesNotMatch(css, /\.about-vision-section::before/);
   assert.doesNotMatch(css, /background-size:\s*40px 40px/);
   assert.match(css, /\.about-vision-section\s*\{[^}]*background:\s*transparent;[^}]*border-color:\s*transparent;/);

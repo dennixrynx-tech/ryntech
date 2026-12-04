@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryncorp Innovatives | Engineering, Connectivity & Digital Systems</title>
-  <link rel="stylesheet" href="ryncorp-home.css?v=animated-honeycomb-20261204" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=animated-honeycomb-light-20261204" />
 </head>
 <body>
   <canvas id="homeAmbientCanvas" class="home-ambient-canvas" aria-hidden="true"></canvas>
@@ -314,13 +314,13 @@
         }
 
         ambientContext.strokeStyle = isLightTheme()
-          ? 'rgba(77, 58, 41, 0.48)'
+          ? 'rgba(56, 38, 23, 0.82)'
           : 'rgba(241, 207, 103, 0.62)';
-        ambientContext.lineWidth = 1.35;
+        ambientContext.lineWidth = isLightTheme() ? 1.6 : 1.35;
         ambientContext.shadowColor = isLightTheme()
-          ? 'rgba(117, 92, 67, 0.2)'
+          ? 'rgba(56, 38, 23, 0.42)'
           : 'rgba(212, 175, 55, 0.28)';
-        ambientContext.shadowBlur = 5;
+        ambientContext.shadowBlur = isLightTheme() ? 7 : 5;
         ambientContext.stroke();
         ambientContext.restore();
       };
