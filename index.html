@@ -131,10 +131,11 @@
   </aside>
   <div id="settingsOverlay" class="settings-overlay"></div>
   <!-- Logo Modal -->
-  <div id="logoModal" class="modal">
-    <span class="close-modal"
-      style="position:absolute;top:20px;right:30px;font-size:2rem;color:#fff;cursor:pointer;">&times;</span>
-    <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo Large" loading="lazy">
+  <div id="logoModal" class="modal" role="dialog" aria-modal="true" aria-label="Ryncorp logo preview">
+    <button type="button" class="close-modal" aria-label="Close logo preview">&times;</button>
+    <div class="logo-modal-frame">
+      <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo Large" loading="lazy">
+    </div>
   </div>
 
   <!-- Sign Up / Login Modal -->
@@ -259,7 +260,7 @@
           <span class="cli-dot dot-green" id="cliMaxDot" title="Maximize"></span>
         </div>
         <div class="cli-terminal-title">
-          <i class="fa-solid fa-terminal"></i> dennis@ryncorp: ~ (Nairobi, Kenya)
+          <i class="fa-solid fa-terminal"></i> ryncorp@home: ~
         </div>
         <div class="cli-terminal-actions">
           <button id="cliCloseBtn" class="cli-bar-btn" aria-label="Close Terminal"><i
@@ -267,16 +268,16 @@
         </div>
       </div>
       <div class="cli-terminal-body" id="cliOutput">
-        <div class="cli-line banner">⚡ Dennis Kimutai - Engineering CLI Shell [Version 2.4.0]</div>
-        <div class="cli-line banner">Electrical &amp; Electronics Engineer · Automation Systems · Full-Stack Web</div>
+        <div class="cli-line banner">RYNCORP INNOVATIVES · ENGINEERING CLI [Version 2.4.0]</div>
+        <div class="cli-line banner">Electrical Engineering · Connectivity · Digital Systems</div>
         <div class="cli-line text-muted">Type <span class="cli-cmd-highlight">'help'</span> to see available engineering
           commands. Press <kbd>ESC</kbd> or <kbd>`</kbd> to close.</div>
         <div class="cli-separator"></div>
       </div>
       <div class="cli-input-row">
-        <span class="cli-prompt">dennis@ryncorp:~$</span>
+        <span class="cli-prompt">ryncorp@home:~$</span>
         <input type="text" id="cliInput" class="cli-input"
-          placeholder="Type a command (help, skills, projects, cv, contact, clear)..." autocomplete="off"
+          placeholder="Type a command (help, services, projects, wifi, contact, clear)..." autocomplete="off"
           spellcheck="false">
       </div>
     </div>

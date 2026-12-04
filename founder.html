@@ -45,15 +45,24 @@
           </div>
         </div>
         <figure class="founder-portrait">
-          <a
-            href="images/dennis-kimutai-founder.jpg"
+          <button
+            type="button"
             class="founder-portrait-link"
-            aria-label="View full-size portrait of Dennis Kimutai"
+            aria-haspopup="dialog"
+            aria-controls="founderPortraitModal"
+            aria-label="View a larger founder portrait"
           >
-            <img src="images/dennis-kimutai-founder.jpg" alt="Dennis Kimutai, founder of RyñCorp Innovatives" />
-          </a>
+            <img src="images/dennis-kimutai-founder.jpg" alt="" aria-hidden="true" />
+          </button>
           <figcaption>Dennis Kimutai · Founder &amp; Engineer</figcaption>
         </figure>
+        <dialog class="founder-portrait-modal" id="founderPortraitModal" aria-label="Founder portrait">
+          <button type="button" class="founder-portrait-modal-close" aria-label="Close portrait">&times;</button>
+          <img
+            src="images/dennis-kimutai-founder.jpg"
+            alt="Dennis Kimutai, founder of RyñCorp Innovatives"
+          />
+        </dialog>
       </section>
 
       <section class="founder-chapter" aria-labelledby="academicTitle">
@@ -353,6 +362,22 @@
       } catch (error) {
         reportProjectPaperError(error);
       }
+    });
+
+    const founderPortraitLink = document.querySelector('.founder-portrait-link');
+    const founderPortraitModal = document.getElementById('founderPortraitModal');
+    const founderPortraitClose = founderPortraitModal.querySelector('.founder-portrait-modal-close');
+
+    founderPortraitLink.addEventListener('click', () => founderPortraitModal.showModal());
+    founderPortraitClose.addEventListener('click', () => founderPortraitModal.close());
+    founderPortraitModal.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        founderPortraitModal.close();
+      }
+    });
+    founderPortraitModal.addEventListener('click', event => {
+      if (event.target === founderPortraitModal) founderPortraitModal.close();
     });
   </script>
 </body>

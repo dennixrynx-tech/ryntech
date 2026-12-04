@@ -1863,6 +1863,21 @@ function initCliTerminal() {
   const history = [];
   let historyIdx = -1;
 
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[character]);
+  }
+
+  function openLocalPage(path, label) {
+    printLine(`Opening ${label}...`, 'success');
+    window.location.href = path;
+  }
+
   function openTerminal() {
     modal.classList.add('open');
     input.focus();
@@ -1901,7 +1916,7 @@ function initCliTerminal() {
 
   function handleCommand(cmdRaw) {
     const cmd = cmdRaw.trim().toLowerCase();
-    printLine(`<span class="cli-prompt">dennis@ryncorp:~$</span> ${cmdRaw}`, 'cmd-echo');
+    printLine(`<span class="cli-prompt">ryncorp@home:~$</span> ${escapeHtml(cmdRaw)}`, 'cmd-echo');
 
     if (!cmd) return;
 
@@ -1911,58 +1926,82 @@ function initCliTerminal() {
     switch (cmd) {
       case 'help':
       case '?':
-        printLine(`<b>Available Engineering Commands:</b>`);
-        printLine(`  <span class="cli-cmd-highlight">about</span>        - Read Dennis Kimutai's background`);
-        printLine(`  <span class="cli-cmd-highlight">skills</span>       - Inspect engineering & software competencies`);
-        printLine(`  <span class="cli-cmd-highlight">projects</span>     - Browse active engineering projects & simulators`);
-        printLine(`  <span class="cli-cmd-highlight">cv</span>           - Download Dennis Kimutai's official CV (PDF)`);
-        printLine(`  <span class="cli-cmd-highlight">contact</span>      - Direct phone, email, and Nairobi office info`);
-        printLine(`  <span class="cli-cmd-highlight">loan-app</span>     - Open live Tanzanian digital lending web platform`);
-        printLine(`  <span class="cli-cmd-highlight">theme</span>        - Toggle between Dark and Light mode`);
-        printLine(`  <span class="cli-cmd-highlight">date</span>         - Display local Nairobi East Africa Time (EAT)`);
-        printLine(`  <span class="cli-cmd-highlight">whoami</span>       - Display visitor session details`);
-        printLine(`  <span class="cli-cmd-highlight">clear</span>        - Clear the terminal console`);
+        printLine('<b>Ryncorp Site Commands:</b>');
+        printLine('  <span class="cli-cmd-highlight">about</span>     - Learn about Ryncorp Innovatives');
+        printLine('  <span class="cli-cmd-highlight">services</span>  - View engineering and digital service links');
+        printLine('  <span class="cli-cmd-highlight">projects</span>  - View featured engineering projects');
+        printLine('  <span class="cli-cmd-highlight">skills</span>    - Explore engineering and software capabilities');
+        printLine('  <span class="cli-cmd-highlight">home</span>      - Open Ryncorp Home');
+        printLine('  <span class="cli-cmd-highlight">network</span>   - Open Network Solutions');
+        printLine('  <span class="cli-cmd-highlight">wifi</span>      - Open the WiFi customer portal');
+        printLine('  <span class="cli-cmd-highlight">exchange</span>  - Open Ryncorp Exchange');
+        printLine('  <span class="cli-cmd-highlight">founder</span>   - Open the founder profile');
+        printLine('  <span class="cli-cmd-highlight">cv</span>        - View the engineering profile PDF');
+        printLine('  <span class="cli-cmd-highlight">contact</span>   - Show phone and email contact links');
+        printLine('  <span class="cli-cmd-highlight">theme</span>     - Toggle site appearance');
+        printLine('  <span class="cli-cmd-highlight">date</span>      - Display East Africa Time');
+        printLine('  <span class="cli-cmd-highlight">whoami</span>    - Display the visitor session label');
+        printLine('  <span class="cli-cmd-highlight">clear</span>     - Clear the terminal console');
         break;
 
       case 'about':
-        printLine(`<b>Dennis Kimutai</b> — Electrical & Electronics Engineer & Web Systems Architect.`);
-        printLine(`Specializing in industrial automation (PLC, Star-Delta, VFDs), smart renewable microgrid telemetry, and full-stack software development based in Nairobi, Kenya.`);
+        printLine('<b>Ryncorp Innovatives</b> brings together electrical engineering, connectivity, and digital systems.');
+        printLine('Explore practical engineering projects, WiFi services, and software-enabled customer experiences.');
+        break;
+
+      case 'services':
+        printLine('Explore the services and customer areas:');
+        printLine('<a class="cli-output-link" href="network-offers.html">Network Solutions</a> · <a class="cli-output-link" href="ryncorp-wifi.html">Ryncorp WiFi</a> · <a class="cli-output-link" href="exchange.html">Ryncorp Exchange</a>');
+        printLine('<a class="cli-output-link" href="ryncorp-home.html#pillars">Engineering and digital capabilities</a>');
         break;
 
       case 'skills':
-        printLine(`⚡ <b>Electrical & Automation:</b> Industrial Motor Control, Star-Delta Starters, PLC Programming, Proteus, MATLAB/Simulink, Renewable Solar Microgrids.`);
-        printLine(`💻 <b>Software Engineering:</b> Modern HTML5/CSS3, JavaScript (ES6+), TypeScript, Node.js, REST APIs, Microservices, Systems Architecture.`);
+        printLine('<b>Electrical & Automation:</b> Motor control, star-delta starters, relay-timer automation, Proteus simulation, and electrical maintenance.');
+        printLine('<b>Software & Connectivity:</b> Web applications, Node.js, APIs, WiFi portals, and Safaricom Daraja payment integration.');
         break;
 
       case 'projects':
-        printLine(`<b>Featured Portfolio Engineering Projects:</b>`);
-        printLine(`1. <b>Smart Solar Microgrid Telemetry:</b> Interactive solar/battery/grid energy load balancer with live telemetry.`);
-        printLine(`2. <b>Star-Delta Motor Controller:</b> Industrial reduced-voltage motor starter sequence simulator.`);
-        printLine(`3. <b>Zimloans Digital Lending Platform:</b> Bank-grade microfinance web portal with automated credit scoring.`);
+        printLine('<b>Featured Ryncorp Projects:</b>');
+        printLine('1. <b>Star-Delta Motor Controller:</b> Relay and adjustable-timer motor starting project.');
+        printLine('2. <b>Automated WiFi Billing:</b> Customer access and payment workflow for WiFi services.');
+        printLine('3. <b>Ryncorp Exchange:</b> Digital asset exchange experience.');
+        printLine('<a class="cli-output-link" href="ryncorp-home.html#proof">View technical project details</a>');
         break;
 
       case 'cv':
       case 'resume':
-        printLine(`📄 Initiating download of <b>Dennis_Kimutai_CV_.pdf</b>...`, 'success');
+        printLine('Opening the engineering profile PDF...', 'success');
         const link = document.createElement('a');
         link.href = 'Dennis_Kimutai_CV_.pdf';
-        link.download = 'Dennis_Kimutai_CV_.pdf';
+        link.download = 'RynCorp-Engineering-Profile.pdf';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         break;
 
       case 'contact':
-        printLine(`📞 <b>Phone / WhatsApp:</b> +254 700 000 000`);
-        printLine(`✉️ <b>Email:</b> dennixrynx@gmail.com`);
-        printLine(`📍 <b>Location:</b> Nairobi, Kenya (Silicon Savannah)`);
+        printLine('Phone: <a class="cli-output-link" href="tel:+254715990127">+254 715 990 127</a>');
+        printLine('Email: <a class="cli-output-link" href="mailto:dennixrynx@gmail.com">dennixrynx@gmail.com</a>');
         break;
 
-      case 'loan-app':
-      case 'tanzanian-web':
-      case 'loans':
-        printLine(`🚀 Opening live Vercel deployment: <a href="https://tanzanian-html-web.vercel.app" target="_blank" style="color:#00F2FE;">https://tanzanian-html-web.vercel.app</a>`, 'success');
-        window.open('https://tanzanian-html-web.vercel.app', '_blank');
+      case 'home':
+        openLocalPage('ryncorp-home.html', 'Ryncorp Home');
+        break;
+
+      case 'network':
+        openLocalPage('network-offers.html', 'Network Solutions');
+        break;
+
+      case 'wifi':
+        openLocalPage('ryncorp-wifi.html', 'the WiFi customer portal');
+        break;
+
+      case 'exchange':
+        openLocalPage('exchange.html', 'Ryncorp Exchange');
+        break;
+
+      case 'founder':
+        openLocalPage('founder.html', 'the founder profile');
         break;
 
       case 'theme':
@@ -1973,24 +2012,24 @@ function initCliTerminal() {
 
       case 'date':
       case 'time':
-        printLine(`Nairobi, Kenya (EAT): ${new Date().toLocaleString()}`);
+        printLine(`East Africa Time (EAT): ${new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi' })}`);
         break;
 
       case 'whoami':
-        printLine(`Guest Engineer @ ${window.navigator.userAgent.split(' ')[0]} · Terminal Shell v2.4`);
+        printLine('Visitor session · Ryncorp CLI v2.4');
         break;
 
       case 'clear':
       case 'cls':
         output.innerHTML = `
-          <div class="cli-line banner">⚡ Dennis Kimutai - Engineering CLI Shell [Version 2.4.0]</div>
+          <div class="cli-line banner">RYNCORP INNOVATIVES · ENGINEERING CLI [Version 2.4.0]</div>
           <div class="cli-line text-muted">Type <span class="cli-cmd-highlight">'help'</span> for commands. Press <kbd>ESC</kbd> or <kbd>\`</kbd> to exit.</div>
           <div class="cli-separator"></div>
         `;
         break;
 
       default:
-        printLine(`Command not found: '<span style="color:#EF4444;">${cmdRaw}</span>'. Type <span class="cli-cmd-highlight">'help'</span> for list of commands.`, 'error');
+        printLine(`Command not found: '${escapeHtml(cmdRaw)}'. Type <span class="cli-cmd-highlight">'help'</span> for the command list.`, 'error');
         break;
     }
   }

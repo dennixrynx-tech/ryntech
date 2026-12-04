@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let navigatingToDashboard = false;
   let idleDashboardRedirectEnabled = false;
   let idleDashboardRedirectTimer = null;
-  const idleDashboardRedirectMs = 15 * 1000;
+  const idleDashboardRedirectMs = 30 * 1000;
 
   function scheduleIdleDashboardRedirect() {
     if (!idleDashboardRedirectEnabled) return;
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, idleDashboardRedirectMs);
   }
 
-  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(eventName => {
+  ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'].forEach(eventName => {
     window.addEventListener(eventName, scheduleIdleDashboardRedirect, { passive: true });
   });
 

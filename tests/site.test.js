@@ -58,6 +58,12 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
   assert.match(html, /href="founder\.html" class="founder-float-button">View Founder Profile<\/a>/);
   assert.match(html, /href="founder\.html">Founder<\/a>/);
+  assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
+  assert.match(html, /drawParticleNetwork[\s\S]*drawHoneycomb/);
+  assert.match(html, /phaseDuration = 13000/);
+  assert.match(html, /class="network-solutions-route"/);
+  assert.match(html, /Contact RynCorp/);
+  assert.doesNotMatch(html, /Contact Dennis/);
   assert.match(html, /class="about-vision-card about-intro-card"/);
   assert.match(html, /<h3>RynCorp P2P Exchange<\/h3>/);
 
@@ -66,6 +72,10 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.page-back-button\s*\{[\s\S]*?linear-gradient/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
+  assert.match(css, /\.home-ambient-canvas\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?pointer-events:\s*none;/);
+  assert.match(css, /\.quick-routes a:hover,[\s\S]*?transform:\s*translateY\(3px\) scale\(0\.97\)/);
+  assert.match(css, /\.quick-routes \.network-solutions-route:hover[\s\S]*?rgba\(34,\s*197,\s*94,/);
+  assert.match(css, /\.quick-routes a:hover,[\s\S]*?rgba\(232,\s*121,\s*199,/);
   assert.match(css, /--bg-carbon:\s*#0b0a0a;/i);
   assert.match(css, /--bg-espresso:\s*#16110e;/i);
   assert.match(css, /--bg-espresso-elevated:\s*#1f1814;/i);
@@ -123,16 +133,71 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(contactLinks[1], /src="images\/truecaller-logo\.png"/);
   assert.doesNotMatch(contactLinks[1], /<span\b/);
   assert.doesNotMatch(contactLinks[1], /CV \(PDF\)|Dennis_Kimutai_CV_/);
-  const portraitLink = html.match(/<a\s+href="images\/dennis-kimutai-founder\.jpg"[\s\S]*?<\/a>/);
-  assert.ok(portraitLink, 'Founder portrait should link to its full-size image');
-  assert.match(portraitLink[0], /class="founder-portrait-link"/);
-  assert.doesNotMatch(portraitLink[0], /target="_blank"|rel="noopener noreferrer"/);
-  assert.match(portraitLink[0], /<img src="images\/dennis-kimutai-founder\.jpg"/);
+  const portraitButton = html.match(/<button[^>]*class="founder-portrait-link"[\s\S]*?<\/button>/);
+  assert.ok(portraitButton, 'Founder portrait should open its in-page viewer');
+  assert.match(portraitButton[0], /aria-haspopup="dialog"/);
+  assert.match(portraitButton[0], /aria-controls="founderPortraitModal"/);
+  assert.match(portraitButton[0], /<img src="images\/dennis-kimutai-founder\.jpg"/);
+  assert.doesNotMatch(portraitButton[0], /href="images\/dennis-kimutai-founder\.jpg"/);
+  assert.match(html, /<dialog class="founder-portrait-modal" id="founderPortraitModal"/);
+  assert.match(html, /founderPortraitModal\.showModal\(\)/);
+  assert.match(html, /founderPortraitModal\.addEventListener\('keydown'/);
+  assert.match(html, /event\.target === founderPortraitModal\) founderPortraitModal\.close\(\)/);
   const founderStyles = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
   assert.match(founderStyles, /\.founder-portrait img\s*\{[^}]*height:\s*auto;/);
   assert.doesNotMatch(founderStyles, /\.founder-portrait img\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(founderStyles, /\.founder-portrait-modal img\s*\{[\s\S]*?max-height:\s*78vh;[\s\S]*?object-fit:\s*contain;/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'images', 'truecaller-logo.png')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
   assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'final-year-project-report.pdf')));
+});
+
+test('CLI content and commands match Ryncorp services and the requested palette', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const modalStart = html.indexOf('<div id="cliTerminalModal"');
+  const modalEnd = html.indexOf('<script src="app.js"', modalStart);
+  assert.ok(modalStart >= 0 && modalEnd > modalStart, 'CLI terminal markup should be present');
+  const cliMarkup = html.slice(modalStart, modalEnd);
+  assert.match(cliMarkup, /ryncorp@home: ~/);
+  assert.doesNotMatch(cliMarkup, /Dennis|Nairobi|Kenya/i);
+  assert.match(cliMarkup, /services, projects, wifi, contact/);
+
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const cliStart = app.indexOf('function initCliTerminal()');
+  assert.ok(cliStart >= 0, 'CLI handler should be present');
+  const cliLogic = app.slice(cliStart);
+  assert.doesNotMatch(cliLogic, /Dennis Kimutai|Nairobi, Kenya|dennis@ryncorp|tanzanian-html-web/i);
+  for (const command of ["case 'services'", "case 'network'", "case 'wifi'", "case 'exchange'", "case 'founder'"]) {
+    assert.ok(cliLogic.includes(command), `Missing CLI command: ${command}`);
+  }
+  assert.match(cliLogic, /escapeHtml\(cmdRaw\)/);
+  assert.match(cliLogic, /RynCorp-Engineering-Profile\.pdf/);
+
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  const cliStyles = css.slice(css.indexOf('.cli-terminal-modal {'), css.indexOf('/* Ryncorp customer-first homepage */'));
+  assert.match(cliStyles, /#25303a/);
+  assert.match(cliStyles, /#c6a47e/);
+  assert.match(cliStyles, /#a9c5d9/);
+  assert.doesNotMatch(cliStyles, /#00F2FE|#10B981/);
+});
+
+test('WiFi portal sends an idle authenticated session to the account page after 30 seconds', () => {
+  const auth = fs.readFileSync(path.join(root, 'wifi-auth.js'), 'utf8');
+  const portal = fs.readFileSync(path.join(root, 'ryncorp-wifi.html'), 'utf8');
+  assert.match(auth, /const idleDashboardRedirectMs = 30 \* 1000/);
+  assert.match(auth, /\['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll'\]/);
+  assert.match(auth, /window\.location\.assign\('wifi-account\.html'\)/);
+  assert.match(auth, /getElementById\('wifiMyAccountButton'\)/);
+  assert.match(portal, /id="wifiMyAccountButton">My Account<\/button>/);
+});
+
+test('logo preview has a circuit-pattern metallic frame', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.match(html, /id="logoModal"[^>]*aria-modal="true"/);
+  assert.match(html, /class="logo-modal-frame"/);
+  assert.match(css, /\.logo-modal-frame::before[\s\S]*?images\/circuit-pattern\.svg/);
+  assert.match(css, /\.logo-modal-frame\s*\{[\s\S]*?linear-gradient\(135deg,\s*#c59b50\s+0%,\s*#fff8e9/);
+  assert.ok(fs.existsSync(path.join(root, 'images', 'circuit-pattern.svg')));
 });
