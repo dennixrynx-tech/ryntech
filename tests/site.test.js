@@ -131,7 +131,9 @@ test('founder profile provides the four requested chapters and verification link
   assert.doesNotMatch(html, /Download Project Paper \(PDF\)|download="automatic-star-delta-starter-project-paper\.pdf"/);
   assert.match(html, /<a[^>]*href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>View Project Paper \(PDF\)<\/a>/);
   assert.doesNotMatch(html, /projectPaperViewer|projectPaperCanvas|projectPaperToggle|pdf\.js/);
-  assert.ok(html.indexOf('founder-top-actions') < html.indexOf('founder-identity'), 'CV link should sit below the navigation and above the founder hero');
+  const academicCard = html.match(/<article class="founder-fact-card">([\s\S]*?)<\/article>/);
+  assert.ok(academicCard, 'Academic foundation card should be present');
+  assert.match(academicCard[1], /SEKU\)\.\s*<\/p>[\s\S]*?<div class="founder-academic-actions">[\s\S]*?href="Dennis_Kimutai_CV_\.pdf"[^>]*>View CV \(PDF\)<\/a>/);
   const contactLinks = html.match(/<div class="founder-contact-links">([\s\S]*?)<\/div>/);
   assert.ok(contactLinks, 'Missing founder contact links');
   assert.match(contactLinks[1], /href="mailto:dennixrynx@gmail\.com"/);
@@ -161,6 +163,7 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(founderStyles, /\.founder-portrait img\s*\{[^}]*height:\s*auto;/);
   assert.doesNotMatch(founderStyles, /\.founder-portrait img\s*\{[^}]*object-fit:\s*cover/);
   assert.match(founderStyles, /\.founder-portrait-modal img\s*\{[\s\S]*?max-height:\s*78vh;[\s\S]*?object-fit:\s*contain;/);
+  assert.match(founderStyles, /\.founder-portrait-modal\s*\{[^}]*top:\s*50%;[^}]*left:\s*50%;[^}]*transform:\s*translate\(-50%,\s*-50%\)/);
   assert.match(founderStyles, /\.founder-main::before,[\s\S]*?\.founder-main::after/);
   assert.match(founderStyles, /\.founder-main::before\s*\{[^}]*opacity:\s*0\.2/);
   assert.match(founderStyles, /\[data-theme="light"\] \.founder-main::before\s*\{[^}]*rgba\(75,\s*49,\s*25,\s*0\.12\)/);
