@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryncorp Innovatives | Engineering, Connectivity & Digital Systems</title>
-  <link rel="stylesheet" href="ryncorp-home.css?v=animated-honeycomb-light-20261204" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=honeycomb-pointer-highlight-20261204" />
 </head>
 <body>
   <canvas id="homeAmbientCanvas" class="home-ambient-canvas" aria-hidden="true"></canvas>
@@ -270,6 +270,7 @@
         vy: (Math.random() - 0.5) * 0.48,
         radius: 1.4 + Math.random() * 1.8
       }));
+      const pointerPosition = { x: null, y: null };
 
       const resizeAmbientCanvas = () => {
         const scale = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -288,13 +289,14 @@
 
       const isLightTheme = () => document.documentElement.dataset.theme === 'light';
 
-      const drawHoneycomb = (opacity, timestamp) => {
+      const drawHoneycomb = (opacity, timestamp, pointer = pointerPosition) => {
         const radius = 42;
         const horizontalStep = radius * 1.5;
         const verticalStep = radius * Math.sqrt(3);
         const driftX = (timestamp * 0.012) % horizontalStep;
         const driftY = (timestamp * 0.008) % verticalStep;
         const pulse = 0.82 + Math.sin(timestamp * 0.0014) * 0.18;
+        const lightTheme = isLightTheme();
         ambientContext.save();
         ambientContext.globalAlpha = opacity * pulse;
         ambientContext.beginPath();
@@ -313,15 +315,53 @@
           }
         }
 
-        ambientContext.strokeStyle = isLightTheme()
-          ? 'rgba(56, 38, 23, 0.82)'
-          : 'rgba(241, 207, 103, 0.62)';
-        ambientContext.lineWidth = isLightTheme() ? 1.6 : 1.35;
-        ambientContext.shadowColor = isLightTheme()
-          ? 'rgba(56, 38, 23, 0.42)'
-          : 'rgba(212, 175, 55, 0.28)';
-        ambientContext.shadowBlur = isLightTheme() ? 7 : 5;
+        ambientContext.strokeStyle = lightTheme
+          ? 'rgba(56, 38, 23, 0.2)'
+          : 'rgba(241, 207, 103, 0.18)';
+        ambientContext.lineWidth = 1;
+        ambientContext.shadowBlur = 0;
         ambientContext.stroke();
+
+        if (pointer.x !== null && pointer.y !== null) {
+          const highlightRadius = 235;
+          ambientContext.lineJoin = 'round';
+
+          for (let column = 0, centerX = -radius - driftX; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
+            const offset = column % 2 === 0 ? 0 : verticalStep / 2;
+            for (let centerY = -radius + offset - driftY; centerY <= ambientHeight + radius; centerY += verticalStep) {
+              const dx = centerX - pointer.x;
+              const dy = centerY - pointer.y;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+              if (distance >= highlightRadius) continue;
+
+              const proximity = 1 - (distance / highlightRadius);
+              ambientContext.beginPath();
+              for (let side = 0; side < 6; side += 1) {
+                const angle = (Math.PI / 3) * side;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                if (side === 0) ambientContext.moveTo(x, y);
+                else ambientContext.lineTo(x, y);
+              }
+              ambientContext.closePath();
+              ambientContext.globalAlpha = opacity * pulse * (0.55 + proximity * 0.45);
+              ambientContext.fillStyle = lightTheme
+                ? 'rgba(92, 54, 25, 0.1)'
+                : 'rgba(241, 207, 103, 0.1)';
+              ambientContext.strokeStyle = lightTheme
+                ? 'rgba(56, 38, 23, 0.88)'
+                : 'rgba(255, 220, 118, 0.9)';
+              ambientContext.lineWidth = 1.35 + proximity;
+              ambientContext.shadowColor = lightTheme
+                ? 'rgba(56, 38, 23, 0.42)'
+                : 'rgba(212, 175, 55, 0.48)';
+              ambientContext.shadowBlur = 4 + proximity * 6;
+              ambientContext.fill();
+              ambientContext.stroke();
+            }
+          }
+        }
+
         ambientContext.restore();
       };
 
@@ -369,6 +409,23 @@
       };
 
       const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const redrawStaticHoneycomb = () => {
+        ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
+        drawHoneycomb(0.72, performance.now());
+      };
+
+      window.addEventListener('pointermove', event => {
+        pointerPosition.x = event.clientX;
+        pointerPosition.y = event.clientY;
+        if (motionPreference.matches) redrawStaticHoneycomb();
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointerPosition.x = null;
+        pointerPosition.y = null;
+        if (motionPreference.matches) redrawStaticHoneycomb();
+      });
+
       const renderAmbientBackground = timestamp => {
         const frameScale = lastAmbientFrame ? Math.min((timestamp - lastAmbientFrame) / 16.67, 2) : 1;
         lastAmbientFrame = timestamp;
@@ -392,12 +449,11 @@
       window.addEventListener('resize', () => {
         resizeAmbientCanvas();
         if (motionPreference.matches) {
-          ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
-          drawHoneycomb(0.72, performance.now());
+          redrawStaticHoneycomb();
         }
       });
 
-      if (motionPreference.matches) drawHoneycomb(0.72, performance.now());
+      if (motionPreference.matches) redrawStaticHoneycomb();
       else requestAnimationFrame(renderAmbientBackground);
     }
 

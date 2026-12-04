@@ -35,7 +35,7 @@ test('Explore Services presents separate animated pills with a warm light palett
 
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
-  assert.match(html, /href="ryncorp-home\.css\?v=animated-honeycomb-light-20261204"/);
+  assert.match(html, /href="ryncorp-home\.css\?v=honeycomb-pointer-highlight-20261204"/);
   const sections = [
     'About Ryncorp Innovatives',
     'Our Mission',
@@ -61,9 +61,13 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /href="founder\.html">Founder<\/a>/);
   assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
   assert.match(html, /drawParticleNetwork[\s\S]*drawHoneycomb/);
-  assert.match(html, /drawHoneycomb = \(opacity, timestamp\)/);
-  assert.match(html, /rgba\(56, 38, 23, 0\.82\)/);
-  assert.match(html, /rgba\(241, 207, 103, 0\.62\)/);
+  assert.match(html, /drawHoneycomb = \(opacity, timestamp, pointer = pointerPosition\)/);
+  assert.match(html, /rgba\(56, 38, 23, 0\.2\)/);
+  assert.match(html, /rgba\(241, 207, 103, 0\.18\)/);
+  assert.match(html, /pointerPosition\.x = event\.clientX/);
+  assert.match(html, /highlightRadius = 235/);
+  assert.match(html, /rgba\(56, 38, 23, 0\.88\)/);
+  assert.match(html, /rgba\(255, 220, 118, 0\.9\)/);
   assert.match(html, /const driftX = \(timestamp \* 0\.012\)/);
   assert.match(html, /const pulse = 0\.82 \+ Math\.sin\(timestamp \* 0\.0014\)/);
   assert.match(html, /phaseDuration = 10000/);
