@@ -1306,3 +1306,49 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+.founder-back-button {
+  position: fixed;
+  top: calc(58px + 0.65rem);
+  left: clamp(1rem, 3vw, 3rem);
+  z-index: 1500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  background: #3a281c;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  color: #fffaf0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.founder-back-button:hover,
+.founder-back-button:focus-visible {
+  background: #523a27;
+  color: #fffaf0;
+  transform: translateY(-1px);
+}
+
+.site-shell-mounted .founder-back-button {
+  top: calc(86px + 0.65rem);
+}
+
+@media (max-width: 900px) {
+  .founder-back-button {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0.65rem clamp(1rem, 3vw, 3rem) 0;
+  }
+
+  .site-shell-mounted .founder-back-button {
+    top: auto;
+  }
+}
