@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ryncorp Innovatives | Engineering, Connectivity & Digital Systems</title>
-  <link rel="stylesheet" href="ryncorp-home.css?v=safaricom-tile-hover-20261204" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=engineering-logs-20261205" />
 </head>
 <body>
   <canvas id="homeAmbientCanvas" class="home-ambient-canvas" aria-hidden="true"></canvas>
@@ -206,6 +206,91 @@
             </p>
             <a href="ryncorp-wifi.html" class="btn btn-outline btn-sm">View Live System</a>
           </article>
+        </div>
+        <div class="engineering-logs" aria-label="Structured engineering logs">
+          <article class="engineering-log-card">
+            <span class="build-meta">POWER &amp; CONTROL · CASE LOG 01</span>
+            <h3>Automatic Star-Delta Induction Motor Starter</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Explore a reduced-voltage starting sequence for a three-phase induction motor instead of direct-on-line starting.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Documented prototype components include a 555 adjustable timer, relay switching, a step-down transformer, and transistor switching. Confirm the contactor interlocking and motor-terminal arrangement against the project schematic.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>Documented as simulated in Proteus 8 and LTspice with a physical control prototype built. No measured current traces, voltage readings, or quantified results are available for this portfolio.</dd></div>
+              <div><dt>Real-world application</dt><dd>Motor-starting control is applicable only after motor nameplate, contactor ratings, overload protection, interlocking, and local requirements are reviewed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">INDUSTRIAL SYSTEMS · CASE LOG 02</span>
+            <h3>Industrial Motor Maintenance</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Industrial drive faults and equipment wear can interrupt production and create electrical safety risks.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an assistant electrical engineering attachment at Williamson Tea Factory; equipment-specific schematics and work orders are not available here.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No insulation, vibration, repair, or before-and-after test measurements are published.</dd></div>
+              <div><dt>Real-world application</dt><dd>Use approved isolation, equipment-specific maintenance schedules, and qualified review when servicing industrial motors and their control circuits.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">DISTRIBUTION O&amp;M · CASE LOG 03</span>
+            <h3>Power Distribution Operations</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Distribution systems require coordinated operations and maintenance to support dependable supply and protect people and equipment.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an industrial attachment with Kenya Power in Nakuru; site-specific feeder layouts, asset IDs, and protection settings are not published.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No switching logs, fault records, commissioning results, or measured distribution data are available for publication.</dd></div>
+              <div><dt>Real-world application</dt><dd>Distribution work must follow utility authorization, approved switching instructions, isolation controls, and applicable safety procedures.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engineering-estimator-section" id="engineering-tools" aria-labelledby="motorEstimatorTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">INTERACTIVE ENGINEERING TOOL</span>
+          <h2 id="motorEstimatorTitle">Motor Cable &amp; Breaker Screening Estimator</h2>
+          <p>Enter motor and route assumptions to explore a preliminary current and voltage-drop estimate.</p>
+        </div>
+
+        <div class="engineering-estimator-card">
+          <form id="motorEstimatorForm" class="motor-estimator-form">
+            <div class="motor-estimator-fields">
+              <label>Motor output (kW)
+                <input name="powerKw" type="number" min="0.1" max="1000" step="0.1" value="7.5" required>
+              </label>
+              <label>Supply voltage (V)
+                <input name="voltageV" type="number" min="110" max="1000" step="1" value="415" required>
+              </label>
+              <label>Supply phase
+                <select name="phase">
+                  <option value="three" selected>Three-phase</option>
+                  <option value="single">Single-phase</option>
+                </select>
+              </label>
+              <label>One-way cable length (m)
+                <input name="lengthM" type="number" min="1" max="1000" step="1" value="30" required>
+              </label>
+              <label>Power factor
+                <input name="powerFactor" type="number" min="0.1" max="1" step="0.01" value="0.85" required>
+              </label>
+              <label>Motor efficiency
+                <input name="efficiency" type="number" min="0.1" max="1" step="0.01" value="0.9" required>
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Calculate screening estimate</button>
+          </form>
+
+          <p id="motorEstimatorError" class="motor-estimator-error" role="alert" hidden></p>
+          <section id="motorEstimatorResult" class="motor-estimator-result" aria-live="polite" hidden>
+            <h3>Preliminary results</h3>
+            <dl>
+              <div><dt>Estimated full-load current</dt><dd id="motorCurrentResult"></dd></div>
+              <div><dt>Voltage-drop conductor screen</dt><dd id="motorCableResult"></dd></div>
+              <div><dt>Estimated drop at selected screen</dt><dd id="motorDropResult"></dd></div>
+              <div><dt>Breaker reference</dt><dd id="motorBreakerResult"></dd></div>
+            </dl>
+          </section>
+          <p class="motor-estimator-caveat"><strong>Safety notice:</strong> Educational screening only—not a cable or breaker selection, design approval, or installation instruction. The calculation uses simplified conductor resistance and omits cable ampacity, installation method, ambient temperature, grouping, reactance, fault levels, starting current, motor protection coordination, and local code requirements. Verify all selections with applicable standards and a qualified electrical engineer before installation.</p>
         </div>
       </div>
     </section>
@@ -473,5 +558,6 @@
       updateThemeToggle();
     });
   </script>
+  <script src="engineering-tools.js"></script>
 </body>
 </html>

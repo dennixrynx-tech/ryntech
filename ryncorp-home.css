@@ -1148,3 +1148,161 @@ a {
     font-size: 0.88rem;
   }
 }
+
+.engineering-logs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.engineering-log-card,
+.engineering-estimator-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-espresso);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.14);
+}
+
+.engineering-log-card {
+  padding: 1.2rem;
+}
+
+.engineering-log-card h3 {
+  margin: 0.45rem 0 0.85rem;
+  color: var(--text-primary);
+}
+
+.engineering-log-card dl,
+.motor-estimator-result dl {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.engineering-log-card dl > div,
+.motor-estimator-result dl > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.engineering-log-card dt,
+.motor-estimator-result dt {
+  color: var(--accent-gold-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.engineering-log-card dd,
+.motor-estimator-result dd {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.engineering-projects-link {
+  display: inline-flex;
+  margin-top: 1.15rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.engineering-projects-link:hover,
+.engineering-projects-link:focus-visible {
+  text-decoration: underline;
+}
+
+.engineering-estimator-section .section-head > p {
+  max-width: 720px;
+  margin: 0.75rem auto 0;
+  color: var(--text-secondary);
+}
+
+.engineering-estimator-card {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+
+.motor-estimator-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.motor-estimator-fields label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.motor-estimator-fields input,
+.motor-estimator-fields select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-carbon);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.motor-estimator-fields input:focus-visible,
+.motor-estimator-fields select:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.motor-estimator-result {
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-espresso-elevated);
+}
+
+.motor-estimator-result h3 {
+  margin: 0 0 0.85rem;
+  color: var(--text-primary);
+}
+
+.motor-estimator-result dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.motor-estimator-error {
+  color: #b42318;
+  font-weight: 700;
+}
+
+.motor-estimator-caveat {
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent-gold);
+  background: var(--bg-espresso-elevated);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+[data-theme="light"] .motor-estimator-fields input,
+[data-theme="light"] .motor-estimator-fields select {
+  color-scheme: light;
+}
+
+@media (max-width: 900px) {
+  .engineering-logs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .motor-estimator-fields,
+  .motor-estimator-result dl {
+    grid-template-columns: 1fr;
+  }
+}
