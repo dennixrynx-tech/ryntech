@@ -60,7 +60,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /href="founder\.html">Founder<\/a>/);
   assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
   assert.match(html, /drawParticleNetwork[\s\S]*drawHoneycomb/);
-  assert.match(html, /phaseDuration = 13000/);
+  assert.match(html, /phaseDuration = 10000/);
   assert.match(html, /class="network-solutions-route"/);
   assert.match(html, /Contact RynCorp/);
   assert.doesNotMatch(html, /Contact Dennis/);
