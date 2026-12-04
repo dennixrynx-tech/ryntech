@@ -8410,8 +8410,19 @@ input[type="range"] {
 }
 
 .rync-home-secondary {
-  background: linear-gradient(110deg, rgba(33, 29, 24, 0.96), rgba(111, 72, 43, 0.95));
-  color: #FFF8E8;
+  border-color: rgba(68, 190, 122, 0.72);
+  background: linear-gradient(110deg, #006b35, #004d2a);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 77, 42, 0.28);
+}
+
+.rync-home-secondary:hover,
+.rync-home-secondary:focus-visible,
+.rync-home-secondary:active {
+  border-color: #54d18d;
+  background: linear-gradient(110deg, #00552c, #003a20);
+  color: #ffffff;
+  filter: none;
 }
 
 .rync-home-services {
@@ -8829,6 +8840,21 @@ input[type="range"] {
 
 [data-theme="light"] .services-dropdown-item i {
   color: #775a2d;
+}
+
+.services-dropdown-item.network-solutions-service:hover,
+.services-dropdown-item.network-solutions-service:focus-visible,
+.services-dropdown-item.network-solutions-service:active {
+  border-color: #4ade80;
+  background: linear-gradient(115deg, #14532d, #064e3b);
+  box-shadow: 0 10px 24px rgba(20, 83, 45, 0.36);
+  color: #ffffff;
+}
+
+.services-dropdown-item.network-solutions-service:hover i,
+.services-dropdown-item.network-solutions-service:focus-visible i,
+.services-dropdown-item.network-solutions-service:active i {
+  color: #86efac;
 }
 
 @keyframes services-dropdown-enter {

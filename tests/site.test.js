@@ -16,7 +16,7 @@ test('main HTML pages contain viewport and stylesheet metadata', () => {
   for (const file of ['index.html', 'network-offers.html', 'network-payment.html', 'ryncorp-wifi.html', 'exchange.html']) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /name="viewport"/);
-    assert.match(html, /href="styles\.css"/);
+    assert.match(html, /href="styles\.css(?:\?[^"]*)?"/);
   }
 });
 
@@ -26,16 +26,19 @@ test('Explore Services presents separate animated pills with a warm light palett
   const dropdownStyles = css.slice(css.lastIndexOf('/* Explore Services: independent pills'));
 
   assert.match(html, /id="servicesDropdownToggle"[\s\S]*aria-controls="servicesDropdown"/);
+  assert.match(html, /class="services-dropdown-item network-solutions-service"/);
   assert.match(dropdownStyles, /\.services-dropdown\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?box-shadow:\s*none;/);
   assert.match(dropdownStyles, /\.services-dropdown-item\s*\{[\s\S]*?border-radius:\s*999px;/);
   assert.match(dropdownStyles, /transform:\s*translateY\(3px\)\s*scale\(0\.96\)/);
   assert.match(dropdownStyles, /@keyframes services-dropdown-enter/);
   assert.match(dropdownStyles, /\[data-theme="light"\]\s+\.services-dropdown-item\s*\{[\s\S]*#f2e4cd[\s\S]*#e8cb85[\s\S]*#f1eafa/);
+  assert.match(css, /\.services-dropdown-item\.network-solutions-service:hover,[\s\S]*?background:\s*linear-gradient\(115deg,\s*#14532d,\s*#064e3b\)/);
+  assert.match(css, /\.rync-home-secondary\s*\{[\s\S]*?background:\s*linear-gradient\(110deg,\s*#006b35,\s*#004d2a\)/);
 });
 
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
-  assert.match(html, /href="ryncorp-home\.css\?v=honeycomb-pointer-highlight-20261204"/);
+  assert.match(html, /href="ryncorp-home\.css\?v=safaricom-tile-hover-20261204"/);
   const sections = [
     'About Ryncorp Innovatives',
     'Our Mission',
@@ -88,7 +91,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.doesNotMatch(css, /background-size:\s*40px 40px/);
   assert.match(css, /\.about-vision-section\s*\{[^}]*background:\s*transparent;[^}]*border-color:\s*transparent;/);
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?transform:\s*translateY\(3px\) scale\(0\.97\)/);
-  assert.match(css, /\.quick-routes \.network-solutions-route:hover[\s\S]*?rgba\(34,\s*197,\s*94,/);
+  assert.match(css, /\.quick-routes \.network-solutions-route:hover,[\s\S]*?background:\s*linear-gradient\(135deg,\s*#14532d,\s*#166534\)/);
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?rgba\(232,\s*121,\s*199,/);
   assert.match(css, /--bg-carbon:\s*#0b0a0a;/i);
   assert.match(css, /--bg-espresso:\s*#16110e;/i);
@@ -104,6 +107,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.ecosystem-container\s*\{[^}]*max-width:\s*1160px/);
   assert.match(css, /\.ecosystem-card\s*\{[^}]*max-width:\s*1160px/);
   assert.match(css, /\.quick-routes\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.ecosystem-card,[\s\S]*?mask-image:\s*radial-gradient\(ellipse at center,\s*#000 82%/);
 });
 
 test('founder profile provides the four requested chapters and verification links', () => {
@@ -123,14 +127,9 @@ test('founder profile provides the four requested chapters and verification link
 
   assert.doesNotMatch(html, /Download Proteus Simulation|Requires Proteus Design Suite to open/);
   assert.doesNotMatch(html, /Download Project Paper \(PDF\)|download="automatic-star-delta-starter-project-paper\.pdf"/);
-  assert.doesNotMatch(html, /href="assets\/technical-projects\/final-year-project-report\.pdf"/);
-  assert.match(html, /<button[^>]*id="projectPaperToggle"[^>]*aria-expanded="false"[^>]*aria-controls="projectPaperViewer"[^>]*>View Project Paper \(PDF\)<\/button>/);
-  assert.match(html, /<div class="founder-paper-viewer" id="projectPaperViewer" hidden>/);
-  assert.match(html, /id="projectPaperCanvas" role="img"/);
-  assert.match(html, /id="projectPaperPrevious"[^>]*disabled>Previous page/);
-  assert.match(html, /id="projectPaperNext"[^>]*disabled>Next page/);
-  assert.match(html, /cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/pdf\.min\.js/);
-  assert.match(html, /getDocument\(projectPaperUrl\)\.promise/);
+  assert.match(html, /<a[^>]*href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>View Project Paper \(PDF\)<\/a>/);
+  assert.doesNotMatch(html, /projectPaperViewer|projectPaperCanvas|projectPaperToggle|pdf\.js/);
+  assert.ok(html.indexOf('founder-top-actions') < html.indexOf('founder-identity'), 'CV link should sit below the navigation and above the founder hero');
   const contactLinks = html.match(/<div class="founder-contact-links">([\s\S]*?)<\/div>/);
   assert.ok(contactLinks, 'Missing founder contact links');
   assert.match(contactLinks[1], /href="mailto:dennixrynx@gmail\.com"/);
@@ -160,6 +159,13 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(founderStyles, /\.founder-portrait img\s*\{[^}]*height:\s*auto;/);
   assert.doesNotMatch(founderStyles, /\.founder-portrait img\s*\{[^}]*object-fit:\s*cover/);
   assert.match(founderStyles, /\.founder-portrait-modal img\s*\{[\s\S]*?max-height:\s*78vh;[\s\S]*?object-fit:\s*contain;/);
+  assert.match(founderStyles, /\.founder-main::before,[\s\S]*?\.founder-main::after/);
+  assert.match(founderStyles, /\.founder-main::before\s*\{[^}]*opacity:\s*0\.2/);
+  assert.match(founderStyles, /\[data-theme="light"\] \.founder-main::before\s*\{[^}]*rgba\(75,\s*49,\s*25,\s*0\.12\)/);
+  assert.match(founderStyles, /mask-image:\s*radial-gradient\(circle 185px at var\(--founder-pointer-x/);
+  assert.match(founderStyles, /\.founder-contact-links \.contact-logo-btn:hover,[\s\S]*?transform:\s*scale\(0\.9\)/);
+  assert.match(html, /founderMain\.addEventListener\('pointermove'/);
+  assert.match(html, /founderMain\.addEventListener\('pointerleave'/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
   assert.ok(fs.existsSync(path.join(root, 'images', 'truecaller-logo.png')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));

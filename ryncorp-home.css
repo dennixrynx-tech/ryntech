@@ -404,10 +404,18 @@ a {
 }
 
 .quick-routes .network-solutions-route:hover,
-.quick-routes .network-solutions-route:focus-visible {
-  background: rgba(34, 197, 94, 0.18);
-  border-color: rgba(74, 222, 128, 0.72);
-  box-shadow: 0 12px 26px rgba(34, 197, 94, 0.2);
+.quick-routes .network-solutions-route:focus-visible,
+.quick-routes .network-solutions-route:active {
+  background: linear-gradient(135deg, #14532d, #166534);
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(20, 83, 45, 0.36);
+}
+
+.quick-routes .network-solutions-route:hover span,
+.quick-routes .network-solutions-route:focus-visible span,
+.quick-routes .network-solutions-route:active span {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .quick-routes a:focus-visible {
@@ -484,6 +492,19 @@ a {
   background:
     radial-gradient(ellipse at 10% 0, rgba(202, 161, 91, 0.12), transparent 46%),
     linear-gradient(145deg, var(--bg-espresso-elevated), var(--bg-carbon));
+}
+
+.ecosystem-card,
+.quick-routes a,
+.about-vision-card,
+.card,
+.cred-item,
+.build-card,
+.founder-chapter,
+.founder-fact-card,
+.founder-project-callout {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 82%, rgba(0, 0, 0, 0.76) 94%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 82%, rgba(0, 0, 0, 0.76) 94%, transparent 100%);
 }
 
 .about-vision-card .eyebrow {
@@ -701,10 +722,44 @@ a {
    Founder Profile
    ========================================================= */
 .founder-main {
+  position: relative;
+  isolation: isolate;
   padding: 2rem 0 4rem;
 }
 
+.founder-main::before,
+.founder-main::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.founder-main::before {
+  background-image: radial-gradient(circle, rgba(240, 198, 112, 0.12) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  opacity: 0.2;
+}
+
+.founder-main::after {
+  background-image: radial-gradient(circle, rgba(255, 218, 133, 0.68) 1.15px, transparent 1.8px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(circle 185px at var(--founder-pointer-x, -1000px) var(--founder-pointer-y, -1000px), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 185px at var(--founder-pointer-x, -1000px) var(--founder-pointer-y, -1000px), #000 0%, transparent 100%);
+}
+
+[data-theme="light"] .founder-main::before {
+  background-image: radial-gradient(circle, rgba(75, 49, 25, 0.12) 1px, transparent 1.5px);
+}
+
+[data-theme="light"] .founder-main::after {
+  background-image: radial-gradient(circle, rgba(83, 54, 25, 0.72) 1.15px, transparent 1.8px);
+}
+
 .founder-content {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 1.5rem;
 }
@@ -759,11 +814,15 @@ a {
   color: #d6b36f;
 }
 
-.founder-actions,
+.founder-top-actions,
 .founder-contact-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.founder-top-actions {
+  justify-content: flex-start;
 }
 
 .founder-contact-links .contact-logo-btn {
@@ -773,6 +832,13 @@ a {
   min-height: 48px;
   padding: 0;
   border-radius: 50%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.founder-contact-links .contact-logo-btn:hover,
+.founder-contact-links .contact-logo-btn:focus-visible {
+  transform: scale(0.9);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
 }
 
 .contact-brand-logo {
@@ -967,50 +1033,6 @@ a {
 .founder-project-callout p {
   max-width: 72ch;
   font-size: 0.94rem;
-}
-
-.founder-paper-viewer {
-  margin-top: 1rem;
-  padding: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-espresso);
-}
-
-.founder-paper-viewer[hidden] {
-  display: none;
-}
-
-.founder-paper-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  color: var(--text-primary);
-}
-
-.founder-paper-toolbar .btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.founder-paper-status {
-  min-height: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-secondary);
-  text-align: center;
-}
-
-.founder-paper-canvas {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
-  background: #fff;
 }
 
 .founder-next-steps > p {

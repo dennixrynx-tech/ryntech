@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Meet Dennis Kimutai, founder of RyñCorp Innovatives, and explore his electrical engineering journey, projects, goals, and contact details." />
   <title>Founder | RyñCorp Innovatives</title>
-  <link rel="stylesheet" href="ryncorp-home.css" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=founder-dot-grid-20261204" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
@@ -26,6 +26,9 @@
 
   <main class="founder-main">
     <div class="container founder-content">
+      <div class="founder-top-actions">
+        <a href="Dennis_Kimutai_CV_.pdf" class="btn btn-outline" target="_blank" rel="noopener">View CV (PDF)</a>
+      </div>
       <section class="founder-chapter founder-identity" aria-labelledby="identityTitle">
         <div class="founder-identity-copy">
           <span class="eyebrow">CHAPTER 01 · ENGINEERING IDENTITY &amp; JOURNEY</span>
@@ -40,9 +43,6 @@
             <li>Focus areas: power systems, motor control, automation, and full-stack applications.</li>
             <li>Building RyñCorp services for resilient industry and accessible community connectivity.</li>
           </ul>
-          <div class="founder-actions">
-            <a href="Dennis_Kimutai_CV_.pdf" class="btn btn-outline" target="_blank" rel="noopener">View CV (PDF)</a>
-          </div>
         </div>
         <figure class="founder-portrait">
           <button
@@ -106,22 +106,12 @@
               control-circuit design, timing, and practical motor-starting application.
             </p>
           </div>
-          <button
+          <a
             class="btn btn-primary"
-            id="projectPaperToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="projectPaperViewer"
-          >View Project Paper (PDF)</button>
-        </div>
-        <div class="founder-paper-viewer" id="projectPaperViewer" hidden>
-          <div class="founder-paper-toolbar">
-            <button class="btn btn-outline btn-sm" id="projectPaperPrevious" type="button" disabled>Previous page</button>
-            <span id="projectPaperPageCount" aria-live="polite">Page — of —</span>
-            <button class="btn btn-outline btn-sm" id="projectPaperNext" type="button" disabled>Next page</button>
-          </div>
-          <p class="founder-paper-status" id="projectPaperStatus" role="status">Loading project paper…</p>
-          <canvas class="founder-paper-canvas" id="projectPaperCanvas" role="img" aria-label="Project paper page"></canvas>
+            href="assets/technical-projects/final-year-project-report.pdf"
+            target="_blank"
+            rel="noopener"
+          >View Project Paper (PDF)</a>
         </div>
         <div class="founder-project-callout">
           <div>
@@ -233,137 +223,6 @@
       updateThemeToggle();
     });
 
-    const projectPaperToggle = document.getElementById('projectPaperToggle');
-    const projectPaperViewer = document.getElementById('projectPaperViewer');
-    const projectPaperCanvas = document.getElementById('projectPaperCanvas');
-    const projectPaperContext = projectPaperCanvas.getContext('2d');
-    const projectPaperStatus = document.getElementById('projectPaperStatus');
-    const projectPaperPageCount = document.getElementById('projectPaperPageCount');
-    const projectPaperPrevious = document.getElementById('projectPaperPrevious');
-    const projectPaperNext = document.getElementById('projectPaperNext');
-    const projectPaperUrl = 'assets/technical-projects/final-year-project-report.pdf';
-    const projectPaperLibraryUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    const projectPaperWorkerUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    let projectPaperDocument = null;
-    let projectPaperLoad = null;
-    let projectPaperLibraryLoad = null;
-    let projectPaperPage = 1;
-
-    const loadProjectPaperLibrary = () => {
-      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
-      if (projectPaperLibraryLoad) return projectPaperLibraryLoad;
-
-      projectPaperLibraryLoad = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = projectPaperLibraryUrl;
-        script.onload = () => {
-          if (window.pdfjsLib) {
-            resolve(window.pdfjsLib);
-          } else {
-            projectPaperLibraryLoad = null;
-            reject(new Error('The PDF viewer library did not initialize.'));
-          }
-        };
-        script.onerror = () => {
-          projectPaperLibraryLoad = null;
-          reject(new Error('The PDF viewer library could not be loaded.'));
-        };
-        document.head.appendChild(script);
-      });
-
-      return projectPaperLibraryLoad;
-    };
-
-    const renderProjectPaperPage = async () => {
-      projectPaperPrevious.disabled = true;
-      projectPaperNext.disabled = true;
-      projectPaperStatus.textContent = `Loading page ${projectPaperPage}…`;
-
-      const page = await projectPaperDocument.getPage(projectPaperPage);
-      const baseViewport = page.getViewport({ scale: 1 });
-      const availableWidth = Math.max(280, projectPaperViewer.clientWidth - 32);
-      const scale = Math.min(availableWidth / baseViewport.width, 2);
-      const viewport = page.getViewport({ scale });
-      projectPaperCanvas.width = Math.ceil(viewport.width);
-      projectPaperCanvas.height = Math.ceil(viewport.height);
-      projectPaperCanvas.style.width = `${Math.ceil(viewport.width)}px`;
-      projectPaperCanvas.style.height = `${Math.ceil(viewport.height)}px`;
-
-      await page.render({ canvasContext: projectPaperContext, viewport }).promise;
-
-      projectPaperCanvas.setAttribute(
-        'aria-label',
-        `Page ${projectPaperPage} of ${projectPaperDocument.numPages} in the project paper`
-      );
-      projectPaperPageCount.textContent = `Page ${projectPaperPage} of ${projectPaperDocument.numPages}`;
-      projectPaperStatus.textContent = '';
-      projectPaperPrevious.disabled = projectPaperPage <= 1;
-      projectPaperNext.disabled = projectPaperPage >= projectPaperDocument.numPages;
-    };
-
-    const loadProjectPaper = async () => {
-      const pdfjsLib = await loadProjectPaperLibrary();
-      pdfjsLib.GlobalWorkerOptions.workerSrc = projectPaperWorkerUrl;
-
-      if (!projectPaperDocument) {
-        if (!projectPaperLoad) {
-          projectPaperLoad = pdfjsLib.getDocument(projectPaperUrl).promise;
-        }
-
-        try {
-          projectPaperDocument = await projectPaperLoad;
-        } catch (error) {
-          projectPaperLoad = null;
-          throw error;
-        }
-      }
-
-      await renderProjectPaperPage();
-    };
-
-    const reportProjectPaperError = error => {
-      console.error('Unable to display the project paper preview.', error);
-      projectPaperStatus.textContent = 'The project paper preview could not be loaded. Please try again.';
-      projectPaperPrevious.disabled = true;
-      projectPaperNext.disabled = true;
-    };
-
-    projectPaperToggle.addEventListener('click', async () => {
-      const isExpanded = projectPaperToggle.getAttribute('aria-expanded') === 'true';
-      projectPaperViewer.hidden = isExpanded;
-      projectPaperToggle.setAttribute('aria-expanded', String(!isExpanded));
-      projectPaperToggle.textContent = isExpanded ? 'View Project Paper (PDF)' : 'Hide Project Paper';
-
-      if (!isExpanded) {
-        projectPaperStatus.textContent = 'Loading project paper…';
-        try {
-          await loadProjectPaper();
-        } catch (error) {
-          reportProjectPaperError(error);
-        }
-      }
-    });
-
-    projectPaperPrevious.addEventListener('click', async () => {
-      if (projectPaperPage <= 1) return;
-      projectPaperPage -= 1;
-      try {
-        await renderProjectPaperPage();
-      } catch (error) {
-        reportProjectPaperError(error);
-      }
-    });
-
-    projectPaperNext.addEventListener('click', async () => {
-      if (!projectPaperDocument || projectPaperPage >= projectPaperDocument.numPages) return;
-      projectPaperPage += 1;
-      try {
-        await renderProjectPaperPage();
-      } catch (error) {
-        reportProjectPaperError(error);
-      }
-    });
-
     const founderPortraitLink = document.querySelector('.founder-portrait-link');
     const founderPortraitModal = document.getElementById('founderPortraitModal');
     const founderPortraitClose = founderPortraitModal.querySelector('.founder-portrait-modal-close');
@@ -378,6 +237,17 @@
     });
     founderPortraitModal.addEventListener('click', event => {
       if (event.target === founderPortraitModal) founderPortraitModal.close();
+    });
+
+    const founderMain = document.querySelector('.founder-main');
+    founderMain.addEventListener('pointermove', event => {
+      const bounds = founderMain.getBoundingClientRect();
+      founderMain.style.setProperty('--founder-pointer-x', `${event.clientX - bounds.left}px`);
+      founderMain.style.setProperty('--founder-pointer-y', `${event.clientY - bounds.top}px`);
+    });
+    founderMain.addEventListener('pointerleave', () => {
+      founderMain.style.setProperty('--founder-pointer-x', '-1000px');
+      founderMain.style.setProperty('--founder-pointer-y', '-1000px');
     });
   </script>
 </body>
