@@ -372,7 +372,8 @@
         const cyclePosition = timestamp % cycleDuration;
         const phasePosition = cyclePosition % phaseDuration;
         const fadeDuration = 1800;
-        const opacity = Math.max(0, Math.min(1, phasePosition / fadeDuration, (phaseDuration - phasePosition) / fadeDuration));
+        const fadeOpacity = Math.max(0, Math.min(1, phasePosition / fadeDuration, (phaseDuration - phasePosition) / fadeDuration));
+        const opacity = 0.55 + (fadeOpacity * 0.45);
 
         if (cyclePosition < phaseDuration) drawParticleNetwork(opacity, frameScale);
         else drawHoneycomb(opacity);
