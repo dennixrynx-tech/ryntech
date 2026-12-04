@@ -27,6 +27,7 @@ test('Explore Services presents separate animated pills with a warm light palett
 
   assert.match(html, /id="servicesDropdownToggle"[\s\S]*aria-controls="servicesDropdown"/);
   assert.match(html, /class="services-dropdown-item network-solutions-service"/);
+  assert.match(html, /class="rync-home-service-card network-solutions-card"/);
   assert.match(dropdownStyles, /\.services-dropdown\s*\{[\s\S]*?background:\s*transparent;[\s\S]*?box-shadow:\s*none;/);
   assert.match(dropdownStyles, /\.services-dropdown-item\s*\{[\s\S]*?border-radius:\s*999px;/);
   assert.match(dropdownStyles, /transform:\s*translateY\(3px\)\s*scale\(0\.96\)/);
@@ -34,6 +35,7 @@ test('Explore Services presents separate animated pills with a warm light palett
   assert.match(dropdownStyles, /\[data-theme="light"\]\s+\.services-dropdown-item\s*\{[\s\S]*#f2e4cd[\s\S]*#e8cb85[\s\S]*#f1eafa/);
   assert.match(css, /\.services-dropdown-item\.network-solutions-service:hover,[\s\S]*?background:\s*linear-gradient\(115deg,\s*#14532d,\s*#064e3b\)/);
   assert.match(css, /\.rync-home-secondary\s*\{[\s\S]*?background:\s*linear-gradient\(110deg,\s*#006b35,\s*#004d2a\)/);
+  assert.match(css, /\.home-page \.network-solutions-card:hover,[\s\S]*?background:\s*linear-gradient\(135deg,\s*#14532d,\s*#064e3b\)/);
 });
 
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
