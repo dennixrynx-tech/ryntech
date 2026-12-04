@@ -742,8 +742,39 @@ a {
   gap: 0.75rem;
 }
 
-.founder-contact-links .btn {
-  gap: 0.55rem;
+.founder-contact-links .contact-logo-btn {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.contact-brand-logo {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.contact-brand-logo--gmail {
+  color: #ea4335;
+}
+
+.contact-brand-logo--whatsapp {
+  color: #25d366;
+  font-size: 1.55rem;
+}
+
+.contact-brand-logo--linkedin {
+  color: #0a66c2;
+  font-size: 1.45rem;
+}
+
+.contact-brand-logo--truecaller {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 
 .founder-portrait {

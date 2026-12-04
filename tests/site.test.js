@@ -106,7 +106,14 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(contactLinks[1], /href="https:\/\/wa\.me\/254715990127"/);
   assert.match(contactLinks[1], /href="https:\/\/www\.linkedin\.com\/in\/eng-dennis-kimutai-korir-48b65b253"/);
   assert.match(contactLinks[1], /href="tel:\+254715990127"/);
-  assert.match(contactLinks[1], /fa-envelope[\s\S]*?fa-whatsapp[\s\S]*?fa-linkedin-in[\s\S]*?fa-phone/);
+  assert.equal((contactLinks[1].match(/<a\b/g) || []).length, 4);
+  assert.match(contactLinks[1], /contact-brand-logo--gmail/);
+  assert.match(contactLinks[1], /fa-whatsapp/);
+  assert.match(contactLinks[1], /contact-brand-logo--whatsapp/);
+  assert.match(contactLinks[1], /fa-linkedin/);
+  assert.match(contactLinks[1], /contact-brand-logo--linkedin/);
+  assert.match(contactLinks[1], /src="images\/truecaller-logo\.png"/);
+  assert.doesNotMatch(contactLinks[1], /<span\b/);
   assert.doesNotMatch(contactLinks[1], /CV \(PDF\)|Dennis_Kimutai_CV_/);
   const portraitLink = html.match(/<a\s+href="images\/dennis-kimutai-founder\.jpg"[\s\S]*?<\/a>/);
   assert.ok(portraitLink, 'Founder portrait should link to its full-size image');
@@ -117,6 +124,7 @@ test('founder profile provides the four requested chapters and verification link
   assert.match(founderStyles, /\.founder-portrait img\s*\{[^}]*height:\s*auto;/);
   assert.doesNotMatch(founderStyles, /\.founder-portrait img\s*\{[^}]*object-fit:\s*cover/);
   assert.ok(fs.existsSync(path.join(root, 'images', 'dennis-kimutai-founder.jpg')));
+  assert.ok(fs.existsSync(path.join(root, 'images', 'truecaller-logo.png')));
   assert.ok(fs.existsSync(path.join(root, 'Dennis_Kimutai_CV_.pdf')));
   assert.ok(fs.existsSync(path.join(root, 'assets', 'technical-projects', 'final-year-project-report.pdf')));
 });
