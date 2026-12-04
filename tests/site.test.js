@@ -35,6 +35,7 @@ test('Explore Services presents separate animated pills with a warm light palett
 
 test('Ryncorp Home orders its introduction, ecosystem, and core pillars as requested', () => {
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
+  assert.match(html, /href="ryncorp-home\.css\?v=animated-honeycomb-20261204"/);
   const sections = [
     'About Ryncorp Innovatives',
     'Our Mission',
