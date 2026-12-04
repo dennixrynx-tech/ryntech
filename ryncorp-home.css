@@ -457,19 +457,8 @@ a {
   isolation: isolate;
   padding-top: 3rem;
   padding-bottom: 3rem;
-}
-
-/* Faint engineering grid behind the opening statement cards. */
-.about-vision-section::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  content: "";
-  pointer-events: none;
+  background: transparent;
+  border-color: transparent;
 }
 
 .about-vision-section > .container {

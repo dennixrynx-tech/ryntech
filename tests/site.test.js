@@ -60,6 +60,9 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /href="founder\.html">Founder<\/a>/);
   assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
   assert.match(html, /drawParticleNetwork[\s\S]*drawHoneycomb/);
+  assert.match(html, /drawHoneycomb = \(opacity, timestamp\)/);
+  assert.match(html, /const driftX = \(timestamp \* 0\.012\)/);
+  assert.match(html, /const pulse = 0\.82 \+ Math\.sin\(timestamp \* 0\.0014\)/);
   assert.match(html, /phaseDuration = 10000/);
   assert.match(html, /class="network-solutions-route"/);
   assert.match(html, /Contact RynCorp/);
@@ -73,6 +76,9 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?position:\s*fixed;/);
   assert.match(css, /\.founder-float-button\s*\{[\s\S]*?background:\s*linear-gradient/);
   assert.match(css, /\.home-ambient-canvas\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?pointer-events:\s*none;/);
+  assert.doesNotMatch(css, /\.about-vision-section::before/);
+  assert.doesNotMatch(css, /background-size:\s*40px 40px/);
+  assert.match(css, /\.about-vision-section\s*\{[^}]*background:\s*transparent;[^}]*border-color:\s*transparent;/);
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?transform:\s*translateY\(3px\) scale\(0\.97\)/);
   assert.match(css, /\.quick-routes \.network-solutions-route:hover[\s\S]*?rgba\(34,\s*197,\s*94,/);
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?rgba\(232,\s*121,\s*199,/);
@@ -90,7 +96,6 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.ecosystem-container\s*\{[^}]*max-width:\s*1160px/);
   assert.match(css, /\.ecosystem-card\s*\{[^}]*max-width:\s*1160px/);
   assert.match(css, /\.quick-routes\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(css, /rgba\(255,\s*255,\s*255,\s*0\.03\)/);
 });
 
 test('founder profile provides the four requested chapters and verification links', () => {

@@ -288,17 +288,20 @@
 
       const isLightTheme = () => document.documentElement.dataset.theme === 'light';
 
-      const drawHoneycomb = opacity => {
-        const radius = 38;
+      const drawHoneycomb = (opacity, timestamp) => {
+        const radius = 42;
         const horizontalStep = radius * 1.5;
         const verticalStep = radius * Math.sqrt(3);
+        const driftX = (timestamp * 0.012) % horizontalStep;
+        const driftY = (timestamp * 0.008) % verticalStep;
+        const pulse = 0.82 + Math.sin(timestamp * 0.0014) * 0.18;
         ambientContext.save();
-        ambientContext.globalAlpha = opacity;
+        ambientContext.globalAlpha = opacity * pulse;
         ambientContext.beginPath();
 
-        for (let column = 0, centerX = -radius; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
+        for (let column = 0, centerX = -radius - driftX; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
           const offset = column % 2 === 0 ? 0 : verticalStep / 2;
-          for (let centerY = -radius + offset; centerY <= ambientHeight + radius; centerY += verticalStep) {
+          for (let centerY = -radius + offset - driftY; centerY <= ambientHeight + radius; centerY += verticalStep) {
             for (let side = 0; side < 6; side += 1) {
               const angle = (Math.PI / 3) * side;
               const x = centerX + radius * Math.cos(angle);
@@ -311,9 +314,13 @@
         }
 
         ambientContext.strokeStyle = isLightTheme()
-          ? 'rgba(77, 58, 41, 0.28)'
-          : 'rgba(212, 175, 55, 0.34)';
-        ambientContext.lineWidth = 1;
+          ? 'rgba(77, 58, 41, 0.48)'
+          : 'rgba(241, 207, 103, 0.62)';
+        ambientContext.lineWidth = 1.35;
+        ambientContext.shadowColor = isLightTheme()
+          ? 'rgba(117, 92, 67, 0.2)'
+          : 'rgba(212, 175, 55, 0.28)';
+        ambientContext.shadowBlur = 5;
         ambientContext.stroke();
         ambientContext.restore();
       };
@@ -376,7 +383,7 @@
         const opacity = 0.55 + (fadeOpacity * 0.45);
 
         if (cyclePosition < phaseDuration) drawParticleNetwork(opacity, frameScale);
-        else drawHoneycomb(opacity);
+        else drawHoneycomb(opacity, timestamp);
 
         requestAnimationFrame(renderAmbientBackground);
       };
@@ -386,11 +393,11 @@
         resizeAmbientCanvas();
         if (motionPreference.matches) {
           ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
-          drawHoneycomb(0.36);
+          drawHoneycomb(0.72, performance.now());
         }
       });
 
-      if (motionPreference.matches) drawHoneycomb(0.36);
+      if (motionPreference.matches) drawHoneycomb(0.72, performance.now());
       else requestAnimationFrame(renderAmbientBackground);
     }
 
