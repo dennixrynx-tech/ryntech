@@ -91,7 +91,7 @@ test('founder profile provides the four requested chapters and verification link
     'AMBITIONS &amp; GOALS',
     'ASPIRATIONS &amp; NEXT STEPS',
     'Automatic Star-Delta Starter for an Induction Motor Using Relays and an Adjustable Electronic Timer',
-    'Download Project Paper (PDF)',
+    'View Project Paper (PDF)',
     'View CV (PDF)',
     'Back to Ryncorp Home'
   ]) {
@@ -99,7 +99,15 @@ test('founder profile provides the four requested chapters and verification link
   }
 
   assert.doesNotMatch(html, /Download Proteus Simulation|Requires Proteus Design Suite to open/);
-  assert.match(html, /href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*download="automatic-star-delta-starter-project-paper\.pdf"/);
+  assert.doesNotMatch(html, /Download Project Paper \(PDF\)|download="automatic-star-delta-starter-project-paper\.pdf"/);
+  assert.doesNotMatch(html, /href="assets\/technical-projects\/final-year-project-report\.pdf"/);
+  assert.match(html, /<button[^>]*id="projectPaperToggle"[^>]*aria-expanded="false"[^>]*aria-controls="projectPaperViewer"[^>]*>View Project Paper \(PDF\)<\/button>/);
+  assert.match(html, /<div class="founder-paper-viewer" id="projectPaperViewer" hidden>/);
+  assert.match(html, /id="projectPaperCanvas" role="img"/);
+  assert.match(html, /id="projectPaperPrevious"[^>]*disabled>Previous page/);
+  assert.match(html, /id="projectPaperNext"[^>]*disabled>Next page/);
+  assert.match(html, /cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js\/3\.11\.174\/pdf\.min\.js/);
+  assert.match(html, /getDocument\(projectPaperUrl\)\.promise/);
   const contactLinks = html.match(/<div class="founder-contact-links">([\s\S]*?)<\/div>/);
   assert.ok(contactLinks, 'Missing founder contact links');
   assert.match(contactLinks[1], /href="mailto:dennixrynx@gmail\.com"/);

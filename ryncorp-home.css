@@ -893,6 +893,50 @@ a {
   font-size: 0.94rem;
 }
 
+.founder-paper-viewer {
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-espresso);
+}
+
+.founder-paper-viewer[hidden] {
+  display: none;
+}
+
+.founder-paper-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.founder-paper-toolbar .btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.founder-paper-status {
+  min-height: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.founder-paper-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+  background: #fff;
+}
+
 .founder-next-steps > p {
   max-width: 80ch;
   margin-bottom: 1.25rem;
