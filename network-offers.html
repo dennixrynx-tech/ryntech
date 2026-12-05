@@ -7,12 +7,17 @@
   <title>Network Offers | Ryncorp Innovatives</title>
   <meta name="description"
     content="Explore hourly and daily data, minutes, and SMS offers from RynCorp Network Solutions.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="RynCorp Network Solutions">
   <meta property="og:description" content="Safaricom data, minutes, SMS, and monthly internet offers.">
-  <meta property="og:image" content="images/network-wallpaper-01.jpg">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/network-offers">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <meta name="twitter:title" content="RynCorp Network Solutions">
+  <meta name="twitter:description" content="Safaricom data, minutes, SMS, and monthly internet offers.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/network-offers">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -20,6 +25,8 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
 </head>
 
 <body class="network-offers-page">
@@ -56,7 +63,7 @@
 
     <aside class="offers-ticker" aria-label="Important offer notice">
       <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
-      <p><strong>Important:</strong> 1GB at 1 hour is not available from 7PM to 12AM. Instant activation. Fast and reliable network.</p>
+      <p><strong>Offer hours:</strong> The KSh 19 and KSh 24 1GB, 1-hour bundles are available 11PM–7PM. Instant activation. Fast and reliable network.</p>
     </aside>
 
     <section class="network-offers-accordion" aria-label="Offer categories">
@@ -69,7 +76,7 @@
         <div class="network-offer-card" id="networkDataOffers" hidden>
           <p class="network-offer-note">Purchase once per day</p>
           <ul class="network-offer-list">
-            <li><span>1GB</span><strong>KSh 19</strong><small>1 hour</small></li>
+            <li><span>1GB</span><strong>KSh 19</strong><small>1 hour · Available 11PM–7PM</small></li>
             <li><span>250MB</span><strong>KSh 20</strong><small>24 hours</small></li>
             <li><span>400MB</span><strong>KSh 49</strong><small>7 days</small></li>
             <li><span>2.5GB</span><strong>KSh 250</strong><small>7 days</small></li>
@@ -88,12 +95,29 @@
           <i class="fa-solid fa-chevron-down network-offer-chevron" aria-hidden="true"></i>
         </button>
         <div class="network-offer-card" id="networkMinutesOffers" hidden>
-          <p class="network-offer-note">Buy many times per day</p>
+          <p class="network-offer-note">Daily &amp; monthly voice bundles</p>
           <ul class="network-offer-list">
-            <li><span>45 minutes</span><strong>KSh 22</strong><small>3 hours</small></li>
-            <li><span>60 minutes</span><strong>KSh 51</strong><small>Until midnight</small></li>
+            <li><span>45 minutes</span><strong>KSh 23</strong><small>3 hours</small></li>
+            <li><span>50 minutes</span><strong>KSh 51</strong><small>Until midnight</small></li>
             <li><span>250 minutes</span><strong>KSh 199</strong><small>7 days</small></li>
             <li><span>1,250 minutes</span><strong>KSh 1,000</strong><small>30 days</small></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="network-offer-panel">
+        <button type="button" class="network-offer-toggle" aria-expanded="false" aria-controls="networkTunukiwaOffers">
+          <span class="network-offer-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          <span><small>Special bundles</small><strong>Tunukiwa</strong></span>
+          <i class="fa-solid fa-chevron-down network-offer-chevron" aria-hidden="true"></i>
+        </button>
+        <div class="network-offer-card" id="networkTunukiwaOffers" hidden>
+          <p class="network-offer-note">Buy many times per day</p>
+          <ul class="network-offer-list">
+            <li><span>1GB</span><strong>KSh 24</strong><small>1 hour · Available 11PM–7PM</small></li>
+            <li><span>250MB + 50 SMS</span><strong>KSh 26</strong><small>Validity not listed</small></li>
+            <li><span>750MB + SMS</span><strong>KSh 56</strong><small>24 hours</small></li>
+            <li><span>2GB</span><strong>KSh 110</strong><small>24 hours</small></li>
           </ul>
         </div>
       </article>
@@ -105,11 +129,13 @@
           <i class="fa-solid fa-chevron-down network-offer-chevron" aria-hidden="true"></i>
         </button>
         <div class="network-offer-card" id="networkMonthlyOffers" hidden>
-          <p class="network-offer-note">Data bundles · 30 days</p>
+          <p class="network-offer-note">Data, minutes &amp; SMS · 30 days</p>
           <ul class="network-offer-list">
             <li><span>7GB</span><strong>KSh 500</strong><small>30 days</small></li>
-            <li><span>21GB</span><strong>KSh 999</strong><small>30 days</small></li>
-            <li><span>8GB + 400 mins</span><strong>KSh 1,000</strong><small>30 days</small></li>
+            <li><span>3,000 minutes</span><strong>KSh 501</strong><small>30 days</small></li>
+            <li><span>8GB + 400 minutes</span><strong>KSh 999</strong><small>30 days</small></li>
+            <li><span>21GB</span><strong>KSh 1,001</strong><small>30 days</small></li>
+            <li><span>800 minutes</span><strong>KSh 1,002</strong><small>30 days</small></li>
           </ul>
         </div>
       </article>
@@ -121,11 +147,13 @@
           <i class="fa-solid fa-chevron-down network-offer-chevron" aria-hidden="true"></i>
         </button>
         <div class="network-offer-card" id="networkSmsOffers" hidden>
-          <p class="network-offer-note">Daily messaging deals</p>
+          <p class="network-offer-note">Daily &amp; monthly messaging bundles</p>
           <ul class="network-offer-list">
             <li><span>20 SMS</span><strong>KSh 5</strong><small>24 hours</small></li>
-            <li><span>200 SMS</span><strong>KSh 10</strong><small>24 hours</small></li>
+            <li><span>250 SMS</span><strong>KSh 20</strong><small>24 hours</small></li>
             <li><span>1,000 SMS</span><strong>KSh 30</strong><small>7 days</small></li>
+            <li><span>1,500 SMS</span><strong>KSh 101</strong><small>30 days</small></li>
+            <li><span>3,500 SMS</span><strong>KSh 201</strong><small>30 days</small></li>
           </ul>
         </div>
       </article>
