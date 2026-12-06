@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function redirectUrl() {
     const url = new URL(window.location.href);
     if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
-      return 'https://ryntech.onrender.com/ryncorp-wifi';
+      return 'https://ryntech.onrender.com/ryncorp-wifi.html';
     }
     return `${url.origin}${url.pathname}`;
   }
