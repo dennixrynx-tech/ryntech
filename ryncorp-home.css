@@ -418,6 +418,21 @@ a {
   color: rgba(255, 255, 255, 0.88);
 }
 
+.quick-routes a[href="ryncorp-wifi.html"]:hover,
+.quick-routes a[href="ryncorp-wifi.html"]:focus-visible,
+.quick-routes a[href="ryncorp-wifi.html"]:active {
+  background: linear-gradient(135deg, #0b1e5b, #12377a);
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(11, 30, 91, 0.42);
+}
+
+.quick-routes a[href="ryncorp-wifi.html"]:hover span,
+.quick-routes a[href="ryncorp-wifi.html"]:focus-visible span,
+.quick-routes a[href="ryncorp-wifi.html"]:active span {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .quick-routes a:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 3px;
