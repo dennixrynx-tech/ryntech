@@ -3888,8 +3888,8 @@ input[type="range"] {
 
 .network-offer-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 0.15rem 0.6rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.5rem;
   align-items: baseline;
   padding: 0.7rem 0.75rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -3913,9 +3913,9 @@ input[type="range"] {
 }
 
 .network-offer-list small {
+  grid-column: 1 / -1;
   color: var(--text-muted);
   font-size: 0.68rem;
-  white-space: nowrap;
 }
 
 .network-purchase-panel {
@@ -7943,8 +7943,7 @@ input[type="range"] {
   }
 
   .exchange-hero-title-row {
-    grid-template-columns: 64px minmax(0, 1fr) 64px;
-    gap: 0.2rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .exchange-coin-stack {
@@ -7964,6 +7963,10 @@ input[type="range"] {
   .exchange-main {
     width: min(100% - 2rem, 540px);
     padding-top: 8rem;
+  }
+
+  .exchange-hero-side-art {
+    display: none;
   }
 
   .exchange-brand-lockup {
@@ -8054,6 +8057,11 @@ input[type="range"] {
   .exchange-network-list,
   .exchange-gateio-fiat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exchange-payment-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
   }
 
   .exchange-platform-card {
