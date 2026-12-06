@@ -344,6 +344,13 @@ a {
   box-shadow: none;
 }
 
+.ecosystem-card .card-header {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
 .ecosystem-card .quick-routes a {
   background: var(--bg-espresso);
   border-color: rgba(198, 164, 94, 0.2);
@@ -404,7 +411,7 @@ a {
   max-width: 100%;
   min-height: 0;
   gap: 0.7rem;
-  padding: 0.95rem 1.15rem;
+  padding: 1.1rem 1.35rem;
   border-radius: var(--radius-md);
   background: var(--bg-espresso-elevated);
   border: 1px solid var(--border-subtle);
@@ -475,7 +482,7 @@ a {
 
 .quick-routes strong {
   display: block;
-  font-size: 1.05rem;
+  font-size: 1.18rem;
 }
 
 .quick-routes span {
