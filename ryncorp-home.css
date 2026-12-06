@@ -952,6 +952,33 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.4s ease;
+  will-change: transform;
+}
+
+.founder-portrait-link:hover img,
+.founder-portrait-link:focus-visible img {
+  animation: founder-portrait-wobble 0.7s ease-in-out infinite;
+}
+
+@keyframes founder-portrait-wobble {
+  0% {
+    transform: scale(0.93) rotate(calc(var(--portrait-tilt, 0deg) - 1.6deg));
+  }
+  50% {
+    transform: scale(0.93) rotate(calc(var(--portrait-tilt, 0deg) + 1.6deg));
+  }
+  100% {
+    transform: scale(0.93) rotate(calc(var(--portrait-tilt, 0deg) - 1.6deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-portrait-link:hover img,
+  .founder-portrait-link:focus-visible img {
+    animation: none;
+    transform: scale(0.93);
+  }
 }
 
 .founder-portrait figcaption {

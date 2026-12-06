@@ -4,9 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Meet Dennis Kimutai, founder of RyñCorp Innovatives, and explore his electrical engineering journey, projects, goals, and contact details." />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Founder Profile | Ryncorp Innovatives">
+  <meta property="og:description" content="Meet the founder of Ryncorp Innovatives and explore his electrical engineering journey, industrial experience, and projects.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/founder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Founder Profile | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Electrical engineering, industrial experience, and project work from Ryncorp Innovatives' founder.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
   <title>Founder | RyñCorp Innovatives</title>
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png" />
   <link rel="stylesheet" href="ryncorp-home.css?v=portrait-centered-20261204" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="site-shell.css" />
+  <script src="site-shell.js"></script>
 </head>
 <body>
   <header class="navbar founder-navbar">
@@ -200,34 +212,20 @@
   </footer>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-
-    const savedTheme = localStorage.getItem('ryncorp-home-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.dataset.theme = savedTheme;
-    }
-
-    const updateThemeToggle = () => {
-      const isLight = document.documentElement.dataset.theme === 'light';
-      themeToggle.setAttribute('aria-pressed', String(isLight));
-      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-      themeToggle.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
-      themeToggle.querySelector('.theme-toggle-icon').textContent = isLight ? '☾' : '☼';
-    };
-
-    updateThemeToggle();
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = nextTheme;
-      localStorage.setItem('ryncorp-home-theme', nextTheme);
-      updateThemeToggle();
-    });
-
     const founderPortraitLink = document.querySelector('.founder-portrait-link');
     const founderPortraitModal = document.getElementById('founderPortraitModal');
     const founderPortraitClose = founderPortraitModal.querySelector('.founder-portrait-modal-close');
 
     founderPortraitLink.addEventListener('click', () => founderPortraitModal.showModal());
+
+    founderPortraitLink.addEventListener('pointermove', event => {
+      const bounds = founderPortraitLink.getBoundingClientRect();
+      const ratio = (event.clientX - bounds.left) / bounds.width - 0.5;
+      founderPortraitLink.style.setProperty('--portrait-tilt', `${(ratio * 6).toFixed(2)}deg`);
+    });
+    founderPortraitLink.addEventListener('pointerleave', () => {
+      founderPortraitLink.style.setProperty('--portrait-tilt', '0deg');
+    });
     founderPortraitClose.addEventListener('click', () => founderPortraitModal.close());
     founderPortraitModal.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
