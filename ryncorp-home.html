@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ryncorp Innovatives connects heavy-current electrical engineering, industrial motor control, network services, and practical digital infrastructure.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ryncorp Home | Engineering &amp; Digital Infrastructure">
+  <meta property="og:description" content="Explore Ryncorp engineering, motor-control projects, network services, and digital infrastructure.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/ryncorp-home">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ryncorp Home | Engineering &amp; Digital Infrastructure">
+  <meta name="twitter:description" content="Explore Ryncorp engineering, motor-control projects, network services, and digital infrastructure.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
   <title>Ryncorp Innovatives | Engineering, Connectivity & Digital Systems</title>
-  <link rel="stylesheet" href="ryncorp-home.css?v=engineering-logs-20261205" />
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=safaricom-tile-hover-20261204" />
+  <link rel="stylesheet" href="site-shell.css" />
+  <script src="site-shell.js"></script>
 </head>
 <body>
   <canvas id="homeAmbientCanvas" class="home-ambient-canvas" aria-hidden="true"></canvas>
@@ -103,6 +116,15 @@
                 <span class="arrow" aria-hidden="true">→</span>
               </a>
             </li>
+            <li>
+              <a href="web-development-request.html" class="web-solutions-route">
+                <div>
+                  <strong>RynCorp Web Solutions</strong>
+                  <span>Tailored websites &amp; web applications</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
           </ul>
         </aside>
       </div>
@@ -157,6 +179,7 @@
             <a href="exchange.html" class="card-link">Launch Exchange →</a>
           </article>
         </div>
+
       </div>
     </section>
 
@@ -194,7 +217,7 @@
               prototype utilizing step-down transformers, a 555 adjustable electronic timer, relays,
               and transistor switching to reduce inrush starting current.
             </p>
-            <a href="#proof" class="btn btn-outline btn-sm">Inspect Schematics &amp; Build</a>
+            <a href="/proteus-projects" class="btn btn-outline btn-sm">View Engineering Log</a>
           </article>
 
           <article class="build-card">
@@ -207,6 +230,7 @@
             <a href="ryncorp-wifi.html" class="btn btn-outline btn-sm">View Live System</a>
           </article>
         </div>
+
         <div class="engineering-logs" aria-label="Structured engineering logs">
           <article class="engineering-log-card">
             <span class="build-meta">POWER &amp; CONTROL · CASE LOG 01</span>
@@ -241,6 +265,7 @@
             </dl>
           </article>
         </div>
+        <a class="engineering-projects-link" href="/proteus-projects">Open engineering project resources &amp; full logs →</a>
       </div>
     </section>
 
@@ -334,12 +359,6 @@
   </footer>
 
   <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('ryncorp-home-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.dataset.theme = savedTheme;
-    }
-
     const ambientCanvas = document.getElementById('homeAmbientCanvas');
     const ambientContext = ambientCanvas ? ambientCanvas.getContext('2d') : null;
 
@@ -542,21 +561,6 @@
       else requestAnimationFrame(renderAmbientBackground);
     }
 
-    const updateThemeToggle = () => {
-      const isLight = document.documentElement.dataset.theme === 'light';
-      themeToggle.setAttribute('aria-pressed', String(isLight));
-      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-      themeToggle.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
-      themeToggle.querySelector('.theme-toggle-icon').textContent = isLight ? '☾' : '☼';
-    };
-
-    updateThemeToggle();
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = nextTheme;
-      localStorage.setItem('ryncorp-home-theme', nextTheme);
-      updateThemeToggle();
-    });
   </script>
   <script src="engineering-tools.js"></script>
 </body>
