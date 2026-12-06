@@ -8924,6 +8924,54 @@ input[type="range"] {
   color: #86efac;
 }
 
+/* RynCorp WiFi dropdown item - dark blue */
+.services-dropdown li:nth-child(3) .services-dropdown-item:hover,
+.services-dropdown li:nth-child(3) .services-dropdown-item:focus-visible,
+.services-dropdown li:nth-child(3) .services-dropdown-item:active {
+  border-color: #3b82f6;
+  background: linear-gradient(115deg, #0b1e5b, #1d4ed8);
+  box-shadow: 0 10px 24px rgba(11, 30, 91, 0.42);
+  color: #ffffff;
+}
+
+.services-dropdown li:nth-child(3) .services-dropdown-item:hover i,
+.services-dropdown li:nth-child(3) .services-dropdown-item:focus-visible i,
+.services-dropdown li:nth-child(3) .services-dropdown-item:active i {
+  color: #93c5fd;
+}
+
+/* Ryncorp Exchange dropdown item - light blue */
+.services-dropdown li:nth-child(4) .services-dropdown-item:hover,
+.services-dropdown li:nth-child(4) .services-dropdown-item:focus-visible,
+.services-dropdown li:nth-child(4) .services-dropdown-item:active {
+  border-color: #bae6fd;
+  background: linear-gradient(115deg, #38bdf8, #7dd3fc);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.36);
+  color: #0c2340;
+}
+
+.services-dropdown li:nth-child(4) .services-dropdown-item:hover i,
+.services-dropdown li:nth-child(4) .services-dropdown-item:focus-visible i,
+.services-dropdown li:nth-child(4) .services-dropdown-item:active i {
+  color: #0369a1;
+}
+
+/* RynTech & Web Solution dropdown item - light & deep maroon */
+.services-dropdown li:nth-child(5) .services-dropdown-item:hover,
+.services-dropdown li:nth-child(5) .services-dropdown-item:focus-visible,
+.services-dropdown li:nth-child(5) .services-dropdown-item:active {
+  border-color: #f87171;
+  background: linear-gradient(115deg, #6b0f1a, #a31621 55%, #e07a8b);
+  box-shadow: 0 10px 24px rgba(163, 22, 33, 0.42);
+  color: #ffffff;
+}
+
+.services-dropdown li:nth-child(5) .services-dropdown-item:hover i,
+.services-dropdown li:nth-child(5) .services-dropdown-item:focus-visible i,
+.services-dropdown li:nth-child(5) .services-dropdown-item:active i {
+  color: #fecaca;
+}
+
 @keyframes services-dropdown-enter {
   from {
     opacity: 0;
