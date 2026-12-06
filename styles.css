@@ -8663,6 +8663,51 @@ input[type="range"] {
   color: #bbf7d0;
 }
 
+/* Ryncorp WiFi card - deep blue */
+.home-page .rync-home-service-card:nth-child(2):hover,
+.home-page .rync-home-service-card:nth-child(2):focus-within {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #0b1e5b, #12377a);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 24px rgba(59, 130, 246, 0.4);
+}
+
+.home-page .rync-home-service-card:nth-child(2):hover .rync-home-service-icon,
+.home-page .rync-home-service-card:nth-child(2):focus-within .rync-home-service-icon {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.24);
+  color: #bfdbfe;
+}
+
+/* Ryncorp Exchange card - light purple */
+.home-page .rync-home-service-card:nth-child(3):hover,
+.home-page .rync-home-service-card:nth-child(3):focus-within {
+  border-color: #c4b5fd;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 24px rgba(167, 139, 250, 0.42);
+}
+
+.home-page .rync-home-service-card:nth-child(3):hover .rync-home-service-icon,
+.home-page .rync-home-service-card:nth-child(3):focus-within .rync-home-service-icon {
+  border-color: #ddd6fe;
+  background: rgba(196, 181, 253, 0.28);
+  color: #ede9fe;
+}
+
+/* Custom Web Development card - light & deep maroon */
+.home-page .rync-home-service-card:nth-child(4):hover,
+.home-page .rync-home-service-card:nth-child(4):focus-within {
+  border-color: #f87171;
+  background: linear-gradient(135deg, #6b0f1a, #a31621 55%, #e07a8b);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 24px rgba(163, 22, 33, 0.42);
+}
+
+.home-page .rync-home-service-card:nth-child(4):hover .rync-home-service-icon,
+.home-page .rync-home-service-card:nth-child(4):focus-within .rync-home-service-icon {
+  border-color: #fca5a5;
+  background: rgba(248, 113, 113, 0.24);
+  color: #fee2e2;
+}
+
 .home-page .rync-home-service-icon {
   transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
 }
