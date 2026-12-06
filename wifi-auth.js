@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const loggedOutActions = document.getElementById('wifiLoggedOutActions');
   const loggedInActions = document.getElementById('wifiLoggedInActions');
   const loggedInEmail = document.getElementById('wifiLoggedInEmail');
+  const resendConfirmationButton = document.getElementById('wifiResendConfirmationButton');
+  const loginEmail = document.getElementById('wifiLoginEmail');
   const accountNotice = document.getElementById('wifiAccountNotice');
   const message = document.getElementById('wifiAuthMessage');
   const tabs = document.getElementById('wifiAuthTabs');
@@ -48,10 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
     return searchParams.get('type') === 'signup'
       || hashParams.get('type') === 'signup'
-      || (searchParams.has('code') && window.localStorage.getItem('ryncorpWifiPendingEmailConfirmation') === '1');
+      || searchParams.has('code');
+  }
+
+  function hasEmailConfirmationError() {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.slice(1));
+    return ['error', 'error_code'].some(key => searchParams.has(key) || hashParams.has(key));
   }
 
   let emailConfirmationReturn = isEmailConfirmationReturn();
+  const emailConfirmationError = hasEmailConfirmationError();
 
   if (!isHttpPage) {
     accountNotice.textContent = 'Account access requires opening the site through localhost or its HTTPS address.';
@@ -154,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (emailConfirmationReturn) {
         emailConfirmationReturn = false;
         window.localStorage.removeItem('ryncorpWifiPendingEmailConfirmation');
+        clearEmailConfirmationUrl();
         accountNotice.textContent = 'Your email has been verified.';
         return;
       }
@@ -187,7 +197,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function redirectUrl() {
-    return `${window.location.origin}${window.location.pathname}`;
+    const url = new URL(window.location.href);
+    if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) {
+      return 'https://ryntech.onrender.com/ryncorp-wifi';
+    }
+    return `${url.origin}${url.pathname}`;
+  }
+
+  function clearEmailConfirmationUrl() {
+    const url = new URL(window.location.href);
+    ['code', 'type', 'error', 'error_code', 'error_description'].forEach(key => url.searchParams.delete(key));
+    url.hash = '';
+    window.history.replaceState({}, document.title, `${url.pathname}${url.search}`);
   }
 
   function navigateToDashboard() {
@@ -251,6 +272,38 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', () => setView(link.dataset.wifiAuthView));
   });
   document.getElementById('wifiForgotPasswordButton').addEventListener('click', () => setView('recovery'));
+
+  if (resendConfirmationButton) {
+    resendConfirmationButton.addEventListener('click', async () => {
+      if (!requireClient()) return;
+      const email = loginEmail.value.trim();
+      if (!email) {
+        setMessage('Enter the email address you used to register first.', 'error');
+        loginEmail.focus();
+        return;
+      }
+
+      resendConfirmationButton.disabled = true;
+      try {
+        const { error } = await client.auth.resend({
+          type: 'signup',
+          email,
+          options: { emailRedirectTo: redirectUrl() }
+        });
+        if (error) {
+          console.error('WiFi email confirmation resend failed:', error);
+          setMessage('Could not request a new confirmation email. Check the address and try again.', 'error');
+          return;
+        }
+        setMessage('If this account still needs confirmation, a new email has been requested. Check your inbox and spam folder.', 'success');
+      } catch (error) {
+        console.error('WiFi email confirmation resend could not reach Supabase:', error);
+        setMessage('The account service could not be reached. Please try again.', 'error');
+      } finally {
+        resendConfirmationButton.disabled = false;
+      }
+    });
+  }
 
   document.getElementById('wifiLoginForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -324,8 +377,9 @@ document.addEventListener('DOMContentLoaded', () => {
       navigateToDashboard();
     } else {
       window.localStorage.setItem('ryncorpWifiPendingEmailConfirmation', '1');
+      loginEmail.value = registrationEmail;
       setView('login');
-      setMessage('Account request received. Check your email for the confirmation link before signing in.', 'success');
+      setMessage('Account request received. If email confirmation is enabled, check your inbox and spam folder for the link.', 'success');
     }
   });
 
@@ -389,7 +443,11 @@ document.addEventListener('DOMContentLoaded', () => {
     showLoggedOut();
   }
 
-  if (new URLSearchParams(window.location.search).get('signin') === '1') {
+  if (emailConfirmationError) {
+    window.localStorage.removeItem('ryncorpWifiPendingEmailConfirmation');
+    openDialog('login', signInButton);
+    setMessage('This verification link is invalid or has expired. Use "Resend confirmation email" to request a new one.', 'error');
+  } else if (new URLSearchParams(window.location.search).get('signin') === '1') {
     openDialog('login', signInButton);
   }
 });
