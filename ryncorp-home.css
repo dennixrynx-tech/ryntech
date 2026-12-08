@@ -1213,31 +1213,41 @@ a {
   padding: 0;
   border-radius: 50%;
   transition: transform var(--interact-duration) ease, box-shadow var(--interact-duration) ease,
-    border-color var(--interact-duration) ease, background var(--interact-duration) ease;
+    border-color var(--interact-duration) ease, background var(--interact-duration) ease,
+    color var(--interact-duration) ease;
   border: 1px solid var(--border-strong);
   background: var(--bg-espresso-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .founder-contact-links .contact-logo-btn:hover {
   transform: scale(1.12);
-  box-shadow: 0 0 18px var(--accent-gold-glow), 0 0 8px var(--accent-cyan-glow);
+  box-shadow: 0 0 22px var(--accent-gold-glow), 0 0 10px var(--accent-cyan-glow);
   border-color: var(--accent-gold-muted);
-  background: var(--bg-espresso-hover);
+  background: var(--accent-gold-grad);
+  color: #0b0a0a;
 }
 
 .founder-contact-links .contact-logo-btn--gmail:hover { color: #ea4335; }
 .founder-contact-links .contact-logo-btn--whatsapp:hover { color: #25d366; }
 .founder-contact-links .contact-logo-btn--linkedin:hover { color: #0a66c2; }
+.founder-contact-links .contact-logo-btn--truecaller:hover { filter: brightness(1.2) saturate(1.4); }
 
 .founder-contact-links .contact-brand-logo {
   display: block;
   width: 24px;
   height: 24px;
-  transition: transform var(--interact-duration) ease, color var(--interact-duration) ease;
+  transition: transform var(--interact-duration) ease, color var(--interact-duration) ease,
+    filter var(--interact-duration) ease;
+  color: inherit;
 }
 
 .founder-contact-links .contact-logo-btn:hover .contact-brand-logo {
   transform: scale(1.15);
+  color: inherit;
 }
 
 /* Shimmering chapter heading accent */
