@@ -4,10 +4,10 @@
 
 :root {
   /* Core Surfaces */
-  --bg-carbon: #0b0a0a;
-  --bg-espresso: #16110e;
-  --bg-espresso-elevated: #1f1814;
-  --bg-espresso-hover: #29201b;
+  --bg-carbon: #1c1c1c;
+  --bg-espresso: #2a2a2a;
+  --bg-espresso-elevated: #363636;
+  --bg-espresso-hover: #454545;
 
   /* Borders & Accents */
   --border-subtle: rgba(255, 255, 255, 0.1);
@@ -643,11 +643,13 @@ a {
 .about-intro-para {
   font-size: 1.12rem;
   line-height: 1.85;
+  text-align: justify;
 }
 
 .mission-vision-para {
   font-size: 1.08rem;
   line-height: 1.85;
+  text-align: justify;
 }
 
 /* Lens animation for mission/vision headings */
@@ -1404,6 +1406,7 @@ a {
   color: var(--text-secondary);
   line-height: 1.7;
   margin: 0 0 0.75rem;
+  text-align: justify;
 }
 
 .fold-quote-btn {
