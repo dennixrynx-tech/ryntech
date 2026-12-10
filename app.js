@@ -296,9 +296,13 @@ function initNetworkOfferPanels() {
    0. Theme Toggle Switch (Dark / Light Mode)
    ---------------------------------------------------- */
 function initThemeToggle() {
-  if (document.body.classList.contains('network-offers-page')) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-    return;
+  if (window.RynCorpSite && typeof window.RynCorpSite.initializeThemeControls === 'function') {
+    try {
+      window.RynCorpSite.initializeThemeControls();
+      return;
+    } catch (err) {
+      console.error('site-shell theme init failed, falling back:', err);
+    }
   }
 
   const toggleBtn = document.getElementById('themeToggleBtn');
@@ -312,7 +316,7 @@ function initThemeToggle() {
   toggleBtn.addEventListener('click', () => {
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
     const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+
     document.documentElement.setAttribute('data-theme', nextTheme);
     localStorage.setItem('dk_theme', nextTheme);
     updateButtonUI(nextTheme);
@@ -1192,12 +1196,11 @@ function initSettingsPanel() {
   if (themeToggle) {
     themeToggle.addEventListener('change', () => {
       const newTheme = themeToggle.checked ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('dk_theme', newTheme);
-      // Also update the main header toggle UI
-      const headerToggle = document.getElementById('themeToggleBtn');
-      if (headerToggle) {
-        headerToggle.setAttribute('data-theme', newTheme);
+      if (window.RynCorpSite && typeof window.RynCorpSite.setTheme === 'function') {
+        window.RynCorpSite.setTheme(newTheme);
+      } else {
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('dk_theme', newTheme);
       }
     });
   }
