@@ -49,8 +49,8 @@
       <div class="container about-vision-grid">
         <article class="about-vision-card about-intro-card" aria-labelledby="aboutRyncorpTitle">
           <span class="eyebrow">INTRODUCTION</span>
-          <h2 id="aboutRyncorpTitle">About Ryncorp Innovatives</h2>
-          <p>
+          <h2 id="aboutRyncorpTitle">About <span class="about-name-blue">Ryncorp</span> <span class="about-name-maroon">Innovatives</span></h2>
+          <p class="about-intro-para">
             <strong>RyñCorp Innovatives</strong> bridges heavy-current electrical engineering with practical digital
             infrastructure. Built on real-world industrial power operations and full-stack software development, we
             deliver reliable high-voltage and motor-control engineering alongside automated web platforms, M-Pesa
@@ -60,8 +60,8 @@
 
         <article class="about-vision-card" aria-labelledby="missionTitle">
           <span class="eyebrow">OUR MISSION</span>
-          <h2 id="missionTitle">Our Mission</h2>
-          <p>
+          <h2 id="missionTitle" class="lens-heading" data-text="Our Mission">Our Mission</h2>
+          <p class="mission-vision-para">
             At <strong>RyñCorp Innovatives</strong>, we engineer dependable systems where physical power meets digital
             automation. From industrial electrical installations and custom Node.js payment integrations to
             self-service community WiFi and digital asset liquidity, our mission is to build practical, resilient
@@ -71,8 +71,8 @@
 
         <article class="about-vision-card" aria-labelledby="visionTitle">
           <span class="eyebrow">OUR VISION</span>
-          <h2 id="visionTitle">Our Vision</h2>
-          <p>
+          <h2 id="visionTitle" class="lens-heading" data-text="Our Vision">Our Vision</h2>
+          <p class="mission-vision-para">
             To grow into a benchmark engineering and technology hub where reliable heavy-current power infrastructure
             and intelligent software automation converge—shaping a future of resilient industries, universally
             connected communities, and borderless digital commerce across the world.
@@ -90,40 +90,57 @@
           </div>
           <ul class="quick-routes">
             <li>
-              <a href="network-offers.html" class="network-solutions-route">
+              <a href="network-offers.html" class="network-solutions-route" data-fold="network">
                 <div>
                   <strong>Network Solutions</strong>
                   <span>Data, voice, monthly &amp; SMS bundles</span>
                 </div>
                 <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
               </a>
+              <div class="fold-panel" id="fold-network">
+                <p>Reliable town and rural internet access powered by self-service voucher portals and mobile bundles.</p>
+              </div>
             </li>
             <li>
-              <a href="ryncorp-wifi.html">
+              <a href="ryncorp-wifi.html" data-fold="wifi">
                 <div>
                   <strong>RynCorp WiFi Portal</strong>
                   <span>Instant hotspot &amp; home packages via STK Push</span>
                 </div>
                 <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
               </a>
+              <div class="fold-panel" id="fold-wifi">
+                <p>Reliable town and rural internet access powered by self-service voucher portals, router management,</p>
+              </div>
             </li>
             <li>
-              <a href="exchange.html">
+              <a href="exchange.html" data-fold="exchange">
                 <div>
                   <strong>Ryncorp Exchange</strong>
                   <span>Fast P2P digital asset liquidity</span>
                 </div>
                 <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
               </a>
+              <div class="fold-panel" id="fold-exchange">
+                <p>Streamlined peer-to-peer digital asset settlement across major global exchanges with transparent rates and fast turnaround.</p>
+              </div>
             </li>
             <li>
-              <a href="web-development-request.html" class="web-solutions-route">
+              <a href="web-development-request.html" class="web-solutions-route" data-fold="web">
                 <div>
                   <strong>RynCorp Web Solutions</strong>
                   <span>Tailored websites &amp; web applications</span>
                 </div>
                 <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
               </a>
+              <div class="fold-panel" id="fold-web">
+                <p>Custom web applications, Node.js backend architecture, and automated Safaricom Daraja M-Pesa Express payment integrations</p>
+                <button type="button" class="btn btn-primary fold-quote-btn" data-modal="devQuote">Explore Development Quotation</button>
+              </div>
             </li>
           </ul>
         </aside>
@@ -563,5 +580,77 @@
 
   </script>
   <script src="engineering-tools.js"></script>
+  <div class="dev-quote-modal" id="devQuoteModal" aria-hidden="true">
+    <div class="dev-quote-modal-backdrop"></div>
+    <div class="dev-quote-modal-card">
+      <button type="button" class="dev-quote-modal-close" aria-label="Close">&times;</button>
+      <h3>Explore Development Quotation</h3>
+      <p>RynCorp Web Solutions provides tailored website and web application development. Request a quotation for your project.</p>
+      <ul>
+        <li>Custom web applications</li>
+        <li>Node.js backend architecture</li>
+        <li>Safaricom Daraja M-Pesa Express payment integrations</li>
+        <li>Responsive design and SEO</li>
+      </ul>
+      <a href="web-development-request.html" class="btn btn-primary">Request a Quotation</a>
+    </div>
+  </div>
+
+  <script>
+    // Fold toggles for ecosystem quick routes
+    document.querySelectorAll('.fold-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const link = toggle.closest('a');
+        const foldId = link.getAttribute('data-fold');
+        const panel = document.getElementById('fold-' + foldId);
+        if (panel) {
+          panel.classList.toggle('open');
+          toggle.classList.toggle('open');
+        }
+      });
+    });
+
+    // Also allow clicking the arrow to fold
+    document.querySelectorAll('.quick-routes a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (e.target.classList.contains('fold-toggle')) return;
+        // allow normal navigation for the main link
+      });
+    });
+
+    // Dev quote modal
+    const devQuoteBtn = document.querySelector('.fold-quote-btn');
+    const devQuoteModal = document.getElementById('devQuoteModal');
+    if (devQuoteBtn && devQuoteModal) {
+      devQuoteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        devQuoteModal.classList.add('open');
+        devQuoteModal.setAttribute('aria-hidden', 'false');
+      });
+      devQuoteModal.querySelector('.dev-quote-modal-close').addEventListener('click', () => {
+        devQuoteModal.classList.remove('open');
+        devQuoteModal.setAttribute('aria-hidden', 'true');
+      });
+      devQuoteModal.querySelector('.dev-quote-modal-backdrop').addEventListener('click', () => {
+        devQuoteModal.classList.remove('open');
+        devQuoteModal.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    // Lens animation for mission/vision headings - magnify letter by letter
+    document.querySelectorAll('.lens-heading').forEach(heading => {
+      const text = heading.getAttribute('data-text') || heading.textContent;
+      heading.innerHTML = '';
+      text.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'lens-letter';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = (i * 0.12) + 's';
+        heading.appendChild(span);
+      });
+    });
+  </script>
 </body>
 </html>

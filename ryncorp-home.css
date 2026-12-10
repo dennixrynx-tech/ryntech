@@ -598,8 +598,57 @@ a {
   line-height: 1.8;
 }
 
-.about-vision-card.about-intro-card h2 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
+.about-vision-card.about-name-blue {
+  color: #3b82f6;
+  text-shadow: 0 0 12px rgba(59, 130, 246, 0.6), 0 0 24px rgba(59, 130, 246, 0.35);
+  position: relative;
+  display: inline-block;
+}
+
+.about-name-blue::after {
+  content: '✦';
+  position: absolute;
+  top: -0.4em;
+  right: -0.6em;
+  font-size: 0.35em;
+  color: #60a5fa;
+  text-shadow: 0 0 8px #3b82f6, 0 0 16px #60a5fa;
+  animation: sparkle 1.6s ease-in-out infinite;
+}
+
+.about-name-maroon {
+  color: #800020;
+  text-shadow: 0 0 12px rgba(128, 0, 32, 0.5), 0 0 24px rgba(128, 0, 32, 0.3);
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+}
+
+.about-intro-para {
+  font-size: 1.12rem;
+  line-height: 1.85;
+}
+
+.mission-vision-para {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+/* Lens animation for mission/vision headings */
+.lens-heading {
+  display: inline-block;
+}
+
+.lens-letter {
+  display: inline-block;
+  animation: lensMagnify 2.4s ease-in-out infinite;
+}
+
+@keyframes lensMagnify {
+  0%, 100% { transform: scale(1); color: var(--text-primary); }
+  50% { transform: scale(1.6); color: #D4AF37; text-shadow: 0 0 12px rgba(212, 175, 55, 0.6); }
 }
 
 .about-vision-card.about-intro-card p {
@@ -1285,6 +1334,143 @@ a {
   color: #ffffff;
   box-shadow: 0 0 14px var(--accent-gold-glow);
   transform: scale(1.12);
+}
+
+/* Fold panels for ecosystem quick routes */
+.fold-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: transform var(--interact-duration) ease, color var(--interact-duration) ease;
+  user-select: none;
+}
+
+.fold-toggle.open {
+  transform: rotate(180deg);
+  color: var(--accent-gold);
+}
+
+.fold-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  padding: 0 1rem;
+  margin-top: 0.5rem;
+  border-left: 2px solid var(--accent-gold-muted);
+  background: rgba(212, 175, 55, 0.04);
+  border-radius: 0 8px 8px 0;
+}
+
+.fold-panel.open {
+  max-height: 200px;
+  opacity: 1;
+  padding: 0.75rem 1rem;
+}
+
+.fold-panel p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 0.75rem;
+}
+
+.fold-quote-btn {
+  margin-top: 0.5rem;
+}
+
+/* Dev quote modal */
+.dev-quote-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.dev-quote-modal.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.dev-quote-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.dev-quote-modal-card {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 480px;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-espresso-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  transform: scale(0.92);
+  transition: transform 0.3s ease;
+}
+
+.dev-quote-modal.open .dev-quote-modal-card {
+  transform: scale(1);
+}
+
+.dev-quote-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-espresso);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.dev-quote-modal-card h3 {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.dev-quote-modal-card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.dev-quote-modal-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.dev-quote-modal-card ul li {
+  padding: 0.4rem 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dev-quote-modal-card ul li::before {
+  content: '→ ';
+  color: var(--accent-gold);
 }
 
 /* =========================================================
