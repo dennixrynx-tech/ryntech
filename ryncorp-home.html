@@ -391,7 +391,7 @@
         ambientContext.stroke();
 
         if (pointer.x !== null && pointer.y !== null) {
-          const highlightRadius = 235;
+          const highlightRadius = 45;
           ambientContext.lineJoin = 'round';
 
           for (let column = 0, centerX = -radius - driftX; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
