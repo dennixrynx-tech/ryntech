@@ -180,9 +180,9 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  min-width: 40px;
-  min-height: 40px;
+  width: 32px;
+  min-width: 32px;
+  min-height: 32px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid var(--border-strong);
@@ -610,8 +610,10 @@ a {
   line-height: 1.8;
 }
 
-.about-vision-card.about-name-blue {
+.about-vision-card.brand-name-blue {
   color: #3b82f6;
+  text-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
   text-shadow: 0 0 12px rgba(59, 130, 246, 0.6), 0 0 24px rgba(59, 130, 246, 0.35);
   position: relative;
   display: inline-block;
