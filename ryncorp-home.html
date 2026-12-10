@@ -411,7 +411,7 @@
       const isLightTheme = () => document.documentElement.dataset.theme === 'light';
 
       const drawHoneycomb = (opacity, timestamp, pointer = pointerPosition) => {
-        const radius = 42;
+        const radius = 21;
         const horizontalStep = radius * 1.5;
         const verticalStep = radius * Math.sqrt(3);
         const driftX = (timestamp * 0.012) % horizontalStep;
