@@ -1,0 +1,11 @@
+node_modules
+.vercel
+.env
+*.log
+
+.vercel
+.env*
+node_modules/
+.env
+.env.*
+!.env.example

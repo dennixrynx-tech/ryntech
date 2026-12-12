@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ryncorp Innovatives</string>
+    <string name="title_activity_main">Ryncorp Innovatives</string>
+    <string name="package_name">com.ryncorp.innovatives</string>
+    <string name="custom_url_scheme">com.ryncorp.innovatives</string>
+</resources>

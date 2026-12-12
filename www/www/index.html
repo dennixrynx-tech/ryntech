@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Ryncorp Innovatives</title>
+  <meta name="description"
+    content="Explore Ryncorp WiFi, data and minutes bundles, Network Solutions, Exchange, installation requests, and digital services.">
+  <meta name="keywords"
+    content="Dennis Kimutai, Ryncorp Innovatives, Electrical Engineer Kenya, Industrial Automation, Motor Control, Renewable Energy, Proteus, MATLAB">
+  <meta name="author" content="Dennis Kimutai">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Welcome to Ryncorp Innovatives">
+  <meta property="og:description" content="Connectivity, network services, and practical digital solutions from Ryncorp Innovatives.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/home">
+  <meta property="og:site_name" content="Ryncorp Innovatives">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Welcome to Ryncorp Innovatives">
+  <meta name="twitter:description" content="Connectivity, network services, and practical digital solutions from Ryncorp Innovatives.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+
+  <link rel="canonical" href="https://ryntech.onrender.com/home">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=safaricom-network-hover-20261204">
+  <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="home-engineering.css">
+  <script src="site-shell.js"></script>
+</head>
+
+<body class="home-page">
+
+  <!-- Ambient Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="logo" id="logoLink">
+        <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo" class="logo-img" loading="lazy">
+        <span style="font-family: 'Times New Roman', Times, serif;">RynCorp Innovatives</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li class="nav-dropdown">
+          <button type="button" class="nav-link nav-link-services" id="servicesDropdownToggle"
+            aria-expanded="false" aria-controls="servicesDropdown">
+            <i class="fa-solid fa-gears"></i> Explore Services
+            <i class="fa-solid fa-chevron-down nav-services-arrow" aria-hidden="true"></i>
+          </button>
+          <ul class="services-dropdown" id="servicesDropdown" aria-labelledby="servicesDropdownToggle" hidden>
+            <li><a href="ryncorp-home.html#hero" class="services-dropdown-item">
+              <i class="fa-solid fa-house" aria-hidden="true"></i> Ryncorp Home
+            </a></li>
+            <li><a href="network-offers.html" class="services-dropdown-item network-solutions-service">
+              <i class="fa-solid fa-network-wired" aria-hidden="true"></i> RynCorp Network Solutions
+            </a></li>
+            <li><a href="ryncorp-wifi.html" class="services-dropdown-item">
+              <i class="fa-solid fa-wifi" aria-hidden="true"></i> RynCorp WiFi
+            </a></li>
+            <li><a href="exchange.html" class="services-dropdown-item">
+              <i class="fa-solid fa-right-left" aria-hidden="true"></i> RynCorp Exchange
+            </a></li>
+            <li><a href="ryncorp-home.html#services" class="services-dropdown-item">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i> RynTech &amp; Web Solution
+            </a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open navigation" aria-expanded="false"><i
+            class="fa-solid fa-bars"></i></button>
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+        </button>
+<button id="terminalToggleBtn" class="nav-cta cta-terminal" title="Launch Engineering Terminal (CLI)"
+          aria-label="Open CLI Terminal">
+          <i class="fa-solid fa-terminal"></i>
+        </button>
+        <button id="settingsBtn" class="nav-cta cta-settings" aria-label="Open Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Settings Slide-in Panel -->
+  <aside id="settingsPanel" class="settings-panel" role="dialog" aria-label="Site Settings">
+    <div class="settings-panel-inner">
+      <div class="settings-panel-header">
+        <h3 class="settings-panel-title"><i class="fa-solid fa-sliders"></i> Preferences</h3>
+        <button id="closeSettingsBtn" class="settings-close-btn" aria-label="Close Settings">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <!-- Quick Links -->
+      <div class="settings-group">
+        <a href="ryncorp-home.html" class="settings-nav-link"><i class="fa-solid fa-house"></i> Ryncorp Home</a>
+      </div>
+      <!-- Social -->
+      <div class="settings-group">
+        <p class="settings-group-label">Connect</p>
+        <div class="settings-social-row">
+          <a href="https://t.me/rynrynk" target="_blank" class="settings-social-btn tg" title="Telegram"><i
+              class="fa-brands fa-telegram"></i></a>
+          <a href="https://wa.me/254715990127" target="_blank" class="settings-social-btn wa" title="WhatsApp"><i
+              class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank"
+            class="settings-social-btn li" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="mailto:ryncorpinovatives@gmail.com?subject=Ryncorp%20Website%20Inquiry&amp;body=Hello%20Ryncorp%2C%0A%0AI%20would%20like%20to%20make%20an%20inquiry."
+            class="settings-social-btn em" title="Email Ryncorp" aria-label="Email Ryncorp">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <p class="settings-version">Ryncorp Innovative · v3.0</p>
+    </div>
+  </aside>
+  <div id="settingsOverlay" class="settings-overlay"></div>
+  <!-- Logo Modal -->
+  <div id="logoModal" class="modal" role="dialog" aria-modal="true" aria-label="Ryncorp logo preview">
+    <button type="button" class="close-modal" aria-label="Close logo preview">&times;</button>
+    <div class="logo-modal-frame">
+      <img src="images/RYNCORPLOGO.png" alt="Ryncorp Logo Large" loading="lazy">
+    </div>
+  </div>
+
+  <!-- Sign Up / Login Modal -->
+  <div id="signupModal" class="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="auth-modal-close" id="closeSignupModal" aria-label="Close"><i
+          class="fa-solid fa-xmark"></i></button>
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="signup">Sign Up</button>
+        <button class="auth-tab" data-tab="login">Log In</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="auth-form-block active" id="auth-signup">
+        <h2 class="auth-title">Create Account</h2>
+        <p class="auth-subtitle">Join Ryncorp Innovatives</p>
+        <form class="auth-form" autocomplete="off">
+          <div class="auth-field">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" placeholder="Full Name" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="auth-submit-btn">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch-text">Already have an account? <span class="auth-switch-link" data-target="login">Log
+            In</span></p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form-block" id="auth-login">
+        <h2 class="auth-title">Welcome Back</h2>
+        <p class="auth-subtitle">Log in to your account</p>
+        <form class="auth-form" autocomplete="off">
+          <div class="auth-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="auth-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" required>
+          </div>
+          <p class="auth-forgot"><span>Forgot password?</span></p>
+          <button type="submit" class="auth-submit-btn">Log In <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch-text">Don't have an account? <span class="auth-switch-link" data-target="signup">Sign
+            Up</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero rync-home-hero">
+    <div class="container rync-home-inner">
+      <div class="rync-home-brandmark">
+        <img src="images/RYNCORPLOGO.png" alt="Ryncorp Innovatives logo">
+        <span>RYNCORP <strong>INNOVATIVES</strong></span>
+      </div>
+      <p class="rync-home-eyebrow">CONNECTIVITY · NETWORKS · DIGITAL SERVICES</p>
+      <h1>Welcome to <span>Ryncorp</span></h1>
+      <p class="rync-home-lead">Connectivity, network services, and practical digital solutions for homes and businesses.</p>
+
+      <div class="rync-home-primary-actions">
+        <a class="rync-home-primary" href="ryncorp-wifi.html"><i class="fa-solid fa-wifi" aria-hidden="true"></i> WiFi Customer Portal</a>
+        <a class="rync-home-secondary" href="network-offers.html"><i class="fa-solid fa-sim-card" aria-hidden="true"></i> Browse Data &amp; Minutes</a>
+      </div>
+
+      <div class="rync-home-services" aria-label="Ryncorp services">
+        <article class="rync-home-service-card network-solutions-card">
+          <span class="rync-home-service-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+          <h2>Network Solutions</h2>
+          <p>Explore data, voice, monthly, and SMS bundles.</p>
+          <a href="network-offers.html">View bundles <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="rync-home-service-card">
+          <span class="rync-home-service-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>
+          <h2>Ryncorp WiFi</h2>
+          <p>Access your customer account and WiFi packages.</p>
+          <div class="rync-home-card-actions">
+            <a href="ryncorp-wifi.html">Customer Portal</a>
+            <a href="wifi-offers.html">View Packages</a>
+          </div>
+        </article>
+        <article class="rync-home-service-card">
+          <span class="rync-home-service-icon"><i class="fa-solid fa-right-left" aria-hidden="true"></i></span>
+          <h2>Ryncorp Exchange</h2>
+          <p>Open the Ryncorp digital asset exchange service.</p>
+          <a href="exchange.html">Explore Exchange <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="rync-home-service-card">
+          <span class="rync-home-service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+          <h2>Custom Web Development</h2>
+          <p>Get a tailored website or web application built for your business.</p>
+          <a href="web-development-request.html">Request Web Development <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+
+      <div class="rync-home-footer-actions">
+        <a class="rync-home-install-button" href="wifi-installation.html">Request Installation</a>
+        <a class="rync-home-contact-button" href="ryncorp-home.html#contact">Contact Us</a>
+      </div>
+      <a class="rync-home-portfolio-link" href="ryncorp-home.html#brand">View the engineering portfolio</a>
+    </div>
+  </section>
+
+  <!-- Interactive Engineering CLI Terminal Modal -->
+  <div id="cliTerminalModal" class="cli-terminal-modal" role="dialog" aria-label="Interactive Engineering Terminal">
+    <div class="cli-terminal-window">
+      <div class="cli-terminal-titlebar">
+        <div class="cli-terminal-dots">
+          <span class="cli-dot dot-red" id="cliCloseDot" title="Close"></span>
+          <span class="cli-dot dot-yellow" id="cliMinDot" title="Minimize"></span>
+          <span class="cli-dot dot-green" id="cliMaxDot" title="Maximize"></span>
+        </div>
+        <div class="cli-terminal-title">
+          <i class="fa-solid fa-terminal"></i> ryncorp@home: ~
+        </div>
+        <div class="cli-terminal-actions">
+          <button id="cliCloseBtn" class="cli-bar-btn" aria-label="Close Terminal"><i
+              class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="cli-terminal-body" id="cliOutput">
+        <div class="cli-line banner">RYNCORP INNOVATIVES · ENGINEERING CLI [Version 2.4.0]</div>
+        <div class="cli-line banner">Electrical Engineering · Connectivity · Digital Systems</div>
+        <div class="cli-line text-muted">Type <span class="cli-cmd-highlight">'help'</span> to see available engineering
+          commands. Press <kbd>ESC</kbd> or <kbd>`</kbd> to close.</div>
+        <div class="cli-separator"></div>
+      </div>
+      <div class="cli-input-row">
+        <span class="cli-prompt">ryncorp@home:~$</span>
+        <input type="text" id="cliInput" class="cli-input"
+          placeholder="Type a command (help, services, projects, wifi, contact, clear)..." autocomplete="off"
+          spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+    <!-- JavaScript -->
+  <script src="engineering-tools.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

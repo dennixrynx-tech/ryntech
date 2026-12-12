@@ -7,12 +7,17 @@
   <title>RynCorp WiFi | Ryncorp Innovatives</title>
   <meta name="description"
     content="Explore RynCorp WiFi coverage, packages, and connection information.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="RynCorp WiFi">
   <meta property="og:description" content="RynCorp WiFi coverage, customer accounts, and internet service options.">
-  <meta property="og:image" content="images/wifi-forest-bg.jpg">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/ryncorp-wifi">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📶</text></svg>">
+  <meta name="twitter:title" content="RynCorp WiFi | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Explore RynCorp WiFi coverage, customer accounts, and internet service options.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/ryncorp-wifi">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -20,6 +25,8 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
 </head>
 
 <body class="wifi-landing-page">
@@ -53,7 +60,7 @@
         <button type="button" id="wifiSignInButton" class="wifi-account-button wifi-sign-in" aria-controls="wifiAuthDialog">Sign In</button>
         <button type="button" id="wifiRegisterButton" class="wifi-account-button wifi-register" aria-controls="wifiAuthDialog">Register</button>
       </div>
-      <p class="wifi-account-note" id="wifiAccountNotice">Secure account setup is pending.</p>
+      <p class="wifi-account-note" id="wifiAccountNotice" role="status" aria-live="polite">Secure account setup is pending.</p>
       <div class="wifi-session-actions" id="wifiLoggedInActions" hidden>
         <span id="wifiLoggedInEmail"></span>
         <button type="button" id="wifiMyAccountButton">My Account</button>
@@ -100,6 +107,7 @@
           <button type="submit" class="auth-submit-btn">Sign In <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </form>
         <p class="auth-forgot"><button type="button" class="wifi-auth-link" id="wifiForgotPasswordButton">Forgot password?</button></p>
+        <p class="auth-switch-text">Didn't receive a verification email? <button type="button" class="wifi-auth-link" id="wifiResendConfirmationButton">Resend confirmation email</button></p>
         <p class="auth-switch-text">New customer? <button type="button" class="wifi-auth-link" data-wifi-auth-view="register">Create an account</button></p>
       </section>
 

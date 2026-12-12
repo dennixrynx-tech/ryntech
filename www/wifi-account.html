@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My WiFi Account | Ryncorp Innovatives</title>
+  <meta name="description" content="Manage your RynCorp WiFi customer account.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="My WiFi Account | Ryncorp Innovatives">
+  <meta property="og:description" content="Manage your RynCorp WiFi customer account.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/wifi-account.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My WiFi Account | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Manage your RynCorp WiFi customer account.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/wifi-account.html">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+
+<body class="wifi-landing-page wifi-customer-dashboard">
+  <header class="navbar wifi-hidden-navbar" aria-hidden="true"></header>
+
+  <div class="wifi-background-slideshow" aria-hidden="true">
+    <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-2.jpg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-3.jpg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-background-ford-truck.jpg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-background-motorcycle.jpeg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-background-ford-truck-trail.jpeg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-background-bmw-winter.jpg" alt="" loading="lazy">
+    <img class="wifi-background-slide" src="images/wifi-background-music-studio.jpeg" alt="" loading="lazy">
+  </div>
+
+  <nav class="wifi-dashboard-nav" aria-label="WiFi account navigation">
+    <a class="wifi-dashboard-nav-brand" href="ryncorp-wifi.html">
+      <img src="images/RYNCORPLOGO.png" alt="" loading="lazy">
+      <span>RYNCORP <strong>WIFI</strong></span>
+    </a>
+    <button type="button" class="wifi-dashboard-menu-toggle" id="wifiDashboardMenuToggle"
+      aria-label="Open account menu" aria-controls="wifiDashboardMenu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="wifi-dashboard-menu" id="wifiDashboardMenu" hidden>
+      <a href="wifi-account.html">WiFi Home</a>
+      <a href="wifi-offers.html">Internet plans</a>
+      <a href="wifi-help.html">Help</a>
+      <button type="button" class="wifi-dashboard-logout" id="wifiDashboardLogout">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="wifi-dashboard-main">
+    <a class="wifi-dashboard-back-portfolio" href="index.html">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Portfolio
+    </a>
+    <section class="wifi-dashboard-shell" aria-labelledby="wifiDashboardTitle">
+      <header class="wifi-dashboard-header">
+        <div>
+          <p class="wifi-dashboard-eyebrow">CUSTOMER PORTAL</p>
+          <h1 id="wifiDashboardTitle">WELCOME TO RYNCORP WIFI</h1>
+        </div>
+      </header>
+
+      <p class="wifi-dashboard-status" id="wifiDashboardStatus" role="status" aria-live="polite" hidden>
+        Loading your account details...
+      </p>
+
+      <div class="wifi-dashboard-grid">
+        <section class="wifi-dashboard-card wifi-dashboard-card-wide wifi-service-card" aria-labelledby="wifiServiceTitle">
+          <div class="wifi-service-label">
+            <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+            <span>MY WIFI SERVICE</span>
+          </div>
+          <h2 id="wifiServiceTitle">No active package linked yet</h2>
+          <p>Your RynCorp WiFi account is ready. Service usage and expiry will appear here when a WiFi package is connected to your account.</p>
+          <div class="wifi-plan-metrics" aria-label="WiFi service summary">
+            <div><span>Data used</span><strong>Not connected</strong></div>
+            <div><span>Time used</span><strong>Not connected</strong></div>
+            <div><span>Package expiry</span><strong>Not connected</strong></div>
+          </div>
+          <div class="wifi-dashboard-actions">
+            <button type="button" class="wifi-buy-bundle-button" id="wifiBuyBundleButton"
+              aria-label="Browse WiFi bundles">
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Buy Internet Bundle
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="wifi-dashboard-quick-actions" aria-label="WiFi service actions">
+        <a class="wifi-dashboard-action wifi-rewards-action"
+          href="wifi-rewards.html">
+          Explore Rewards
+        </a>
+        <button type="button" class="wifi-dashboard-action wifi-install-action"
+          id="wifiRequestInstallationButton">
+          Request Installation
+        </button>
+        <a class="wifi-dashboard-action wifi-call-action" href="tel:+254715990127">Call Us</a>
+        <button type="button" class="wifi-dashboard-section-button wifi-devices-section-button"
+          id="wifiDevicesButton">
+          My Devices
+        </button>
+      </div>
+
+      <div class="wifi-device-status-banner" role="status">
+        <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Service usage is not linked to this account yet.</span>
+        <button type="button" id="wifiReloadDashboard">Reload page</button>
+      </div>
+
+      <div class="wifi-dashboard-shortcuts" aria-label="Account sections">
+        <button type="button" class="wifi-dashboard-section-button wifi-profile-section-button"
+          id="wifiProfileButton" aria-controls="wifiProfile" aria-expanded="false">
+          My Profile
+        </button>
+        <button type="button" class="wifi-dashboard-section-button wifi-password-section-button"
+          id="wifiDashboardPasswordReset" aria-controls="wifiPasswordPanel" aria-expanded="false" disabled>
+          Change Your Password
+        </button>
+        <button type="button" class="wifi-dashboard-section-button wifi-edit-profile-button"
+          id="wifiEditProfileButton" aria-controls="wifiEditProfilePanel" aria-expanded="false">
+          Edit Profile
+        </button>
+        <button type="button" class="wifi-dashboard-section-button wifi-purchased-plans-button"
+          id="wifiPurchasedPlansButton" aria-controls="wifiPurchasedPlans" aria-expanded="false">
+          My Purchased Plans
+        </button>
+      </div>
+
+      <div class="wifi-dashboard-detail-grid">
+        <section class="wifi-dashboard-card wifi-profile-details-card wifi-dashboard-panel" id="wifiProfile" hidden
+          aria-labelledby="wifiDashboardDetailsTitle">
+          <h2 id="wifiDashboardDetailsTitle">My Profile</h2>
+          <dl class="wifi-account-details">
+            <div><dt>Username</dt><dd id="wifiProfileUsername">Loading...</dd></div>
+            <div><dt>Name</dt><dd id="wifiProfileName">Not provided</dd></div>
+            <div><dt>Email</dt><dd id="wifiProfileEmail">Loading...</dd></div>
+            <div><dt>Phone</dt><dd id="wifiProfilePhone">Loading...</dd></div>
+            <div><dt>Tariff</dt><dd id="wifiProfileTariff">No active package</dd></div>
+            <div><dt>Joined</dt><dd id="wifiProfileCreated">Loading...</dd></div>
+          </dl>
+          <details class="wifi-recent-login-details">
+            <summary id="wifiDashboardLoginsTitle">Recent logins</summary>
+            <ul class="wifi-login-history" id="wifiLoginHistory" aria-label="Recent account login times"></ul>
+          </details>
+        </section>
+
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-password-panel" id="wifiPasswordPanel" hidden
+          aria-labelledby="wifiPasswordTitle">
+          <h2 id="wifiPasswordTitle">Change Your Password</h2>
+          <form id="wifiPasswordForm">
+            <label for="wifiOldPassword">Old password</label>
+            <input id="wifiOldPassword" name="oldPassword" type="password" autocomplete="current-password" required>
+            <label for="wifiNewPassword">New password</label>
+            <input id="wifiNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="wifiConfirmPassword">Confirm password</label>
+            <input id="wifiConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <p id="wifiPasswordStatus" role="status" aria-live="polite"></p>
+            <button type="submit" id="wifiPasswordSubmit">Change password</button>
+          </form>
+        </section>
+
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-edit-profile-panel" id="wifiEditProfilePanel" hidden
+          aria-labelledby="wifiEditProfileTitle">
+          <h2 id="wifiEditProfileTitle">Edit Profile</h2>
+          <form id="wifiEditProfileForm">
+            <label for="wifiEditFullName">Name</label>
+            <input id="wifiEditFullName" name="fullName" type="text" autocomplete="name" maxlength="80">
+            <label for="wifiEditEmail">Email</label>
+            <input id="wifiEditEmail" name="email" type="email" autocomplete="email" required>
+            <p id="wifiEditProfileStatus" role="status" aria-live="polite"></p>
+            <button type="submit" id="wifiEditProfileSubmit">Change profile</button>
+            <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20updating%20my%20WiFi%20phone%20number."
+              target="_blank" rel="noopener noreferrer">Contact support to update your phone number</a>
+          </form>
+        </section>
+
+        <section class="wifi-dashboard-card wifi-dashboard-panel wifi-purchased-plans-panel" id="wifiPurchasedPlans" hidden
+          aria-labelledby="wifiPurchasedPlansTitle">
+          <h2 id="wifiPurchasedPlansTitle">My Purchased Plans</h2>
+          <div class="wifi-purchased-table-wrap">
+            <table class="wifi-purchased-table">
+              <thead><tr><th scope="col">Name</th><th scope="col">Balance</th><th scope="col">Expiry</th></tr></thead>
+              <tbody><tr><td colspan="3">No purchased plans are linked to this account yet.</td></tr></tbody>
+            </table>
+          </div>
+          <p>WiFi access is activated manually after payment confirmation.</p>
+          <a href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20help%20checking%20a%20WiFi%20purchase."
+            target="_blank" rel="noopener noreferrer">
+            Contact RynCorp about a purchase
+          </a>
+        </section>
+
+      </div>
+
+      <p class="wifi-dashboard-footer">Copyright &copy; Ryncorp Innovatives</p>
+    </section>
+  </main>
+
+  <dialog class="wifi-purchase-dialog" id="wifiPurchaseDialog" aria-labelledby="wifiSelectedBundle">
+    <form class="wifi-purchase-form" id="wifiBundleCheckoutForm">
+      <button type="button" class="wifi-purchase-close" id="wifiPurchaseClose" aria-label="Close checkout">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <p class="wifi-purchase-eyebrow">RYNCORP WIFI CHECKOUT</p>
+      <h2 id="wifiSelectedBundle">Selected WiFi bundle</h2>
+      <p class="wifi-purchase-total" id="wifiSelectedPrice"></p>
+      <label for="wifiMpesaPhone">M-Pesa phone number</label>
+      <input id="wifiMpesaPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+        placeholder="0712 345 678" maxlength="16" required>
+      <button class="wifi-bundle-pay-button" id="wifiBundlePayButton" type="submit">
+        <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+        Send M-Pesa prompt
+      </button>
+      <p class="wifi-purchase-status" id="wifiPurchaseStatus" role="status" aria-live="polite"></p>
+      <a class="wifi-contact-button wifi-install-button" id="wifiActivationContact" hidden
+        href="https://wa.me/254715990127" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send receipt &amp; request activation
+      </a>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="wifi-account.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

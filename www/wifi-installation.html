@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request WiFi Installation | Ryncorp Innovatives</title>
+  <meta name="description" content="Request a RynCorp WiFi installation.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request WiFi Installation | Ryncorp Innovatives">
+  <meta property="og:description" content="Request a RynCorp WiFi installation and share your service requirements.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/wifi-installation.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Request WiFi Installation | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Request a RynCorp WiFi installation.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/wifi-installation.html">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+
+<body class="wifi-customer-dashboard wifi-installation-request-page">
+  <div class="wifi-background-slideshow" aria-hidden="true">
+    <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
+  </div>
+
+  <a class="wifi-installation-page-back" href="wifi-account.html">Back to My Account</a>
+
+  <main class="wifi-installation-page-main">
+    <section class="wifi-installation-page-shell" aria-labelledby="wifiInstallationPageTitle">
+      <header class="wifi-installation-page-header">
+        <p>CUSTOMER PORTAL</p>
+        <h1 id="wifiInstallationPageTitle">Request WiFi Installation</h1>
+      </header>
+
+      <section class="wifi-dashboard-card wifi-installation-panel" id="wifiInstallationPanel"
+        aria-labelledby="wifiInstallationTitle">
+        <h2 id="wifiInstallationTitle">Get RynCorp WiFi at Your Place</h2>
+        <p class="wifi-installation-intro">All fields are mandatory except building name.</p>
+        <form id="wifiInstallationForm">
+          <label for="wifiInstallName">Name</label>
+          <input id="wifiInstallName" name="name" type="text" autocomplete="name" required>
+
+          <label for="wifiInstallPhone">Phone number</label>
+          <input id="wifiInstallPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="07xx xxx xxx" required>
+
+          <label for="wifiInstallRooms">Number of rooms</label>
+          <input id="wifiInstallRooms" name="rooms" type="number" min="1" max="100" step="1" required>
+
+          <label for="wifiInstallBuilding">Building name (if any)</label>
+          <input id="wifiInstallBuilding" name="building" type="text" autocomplete="organization">
+
+          <label class="wifi-install-consent" for="wifiInstallConsent">
+            <input id="wifiInstallConsent" name="landlordConsent" type="checkbox" required>
+            <span>The landlord or caretaker has given an okay</span>
+          </label>
+
+          <div class="wifi-install-location">
+            <label>Location</label>
+            <input id="wifiInstallCoordinates" name="coordinates" type="hidden">
+            <p id="wifiInstallLocationStatus">Use your current location so a technician can find you.</p>
+            <button type="button" id="wifiInstallLocationButton">Use My Current Location</button>
+            <small>Needed so a technician can find you. Use a phone outdoors for the best result.</small>
+          </div>
+
+          <p class="wifi-installation-status" id="wifiInstallationStatus" role="status" aria-live="polite"></p>
+          <a class="wifi-installation-whatsapp" id="wifiInstallationWhatsapp" hidden
+            target="_blank" rel="noopener noreferrer">Continue to WhatsApp to send request</a>
+          <button class="wifi-installation-submit" id="wifiInstallationSubmit" type="submit">Submit Request</button>
+        </form>
+      </section>
+
+      <footer class="wifi-installation-page-footer">Copyright &copy; Ryncorp Innovatives</footer>
+    </section>
+  </main>
+
+  <script src="wifi-installation.js"></script>
+</body>
+
+</html>

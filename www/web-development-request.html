@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request a custom website or web application from RynTech & Web Solutions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request Web Development | Ryncorp Innovatives">
+  <meta property="og:description" content="Request a custom website or web application from RynTech &amp; Web Solutions.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/web-development-request.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Request Web Development | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Request a custom website or web application.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/web-development-request.html">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <title>Request Web Development | Ryncorp Innovatives</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+<body class="wifi-customer-dashboard wifi-installation-request-page web-development-request-page">
+  <div class="wifi-background-slideshow" aria-hidden="true">
+    <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-2.jpg" alt="">
+    <img class="wifi-background-slide" src="images/wifi-forest-bg-3.jpg" alt="">
+  </div>
+
+  <a class="wifi-installation-page-back" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Portfolio</a>
+
+  <main class="wifi-installation-page-main">
+    <section class="wifi-installation-page-shell" aria-labelledby="webRequestTitle">
+      <header class="wifi-installation-page-header">
+        <p>RYNTECH &amp; WEB SOLUTIONS</p>
+        <h1 id="webRequestTitle">Request Custom Web Development</h1>
+      </header>
+
+      <section class="wifi-dashboard-card wifi-installation-panel web-development-panel">
+        <h2>Tell us what you need</h2>
+        <p class="wifi-installation-intro">Share your contact details and the web service you are looking for.</p>
+        <form id="webDevelopmentRequestForm">
+          <label for="webRequestName">Name</label>
+          <input id="webRequestName" name="name" type="text" autocomplete="name" required>
+
+          <label for="webRequestPhone">Phone number</label>
+          <input id="webRequestPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx" required>
+
+          <label for="webRequestEmail">Email address</label>
+          <input id="webRequestEmail" name="email" type="email" autocomplete="email" required>
+
+          <label for="webRequestServices">Web services required</label>
+          <textarea id="webRequestServices" name="services" rows="5" placeholder="For example: business website, online shop, booking system, customer portal..." required></textarea>
+
+          <p class="wifi-installation-status" id="webDevelopmentRequestStatus" role="status" aria-live="polite"></p>
+          <a class="wifi-installation-whatsapp" id="webDevelopmentWhatsappLink" hidden target="_blank" rel="noopener noreferrer">Continue to WhatsApp to send request</a>
+          <button class="wifi-installation-submit" type="submit">Submit Web Request</button>
+        </form>
+      </section>
+
+      <footer class="wifi-installation-page-footer">Copyright &copy; Ryncorp Innovatives</footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script src="web-development-request.js"></script>
+</body>
+</html>

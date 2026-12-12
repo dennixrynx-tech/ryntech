@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ryncorp Innovatives connects heavy-current electrical engineering, industrial motor control, network services, and practical digital infrastructure.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ryncorp Home | Engineering &amp; Digital Infrastructure">
+  <meta property="og:description" content="Explore Ryncorp engineering, motor-control projects, network services, and digital infrastructure.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/ryncorp-home">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ryncorp Home | Engineering &amp; Digital Infrastructure">
+  <meta name="twitter:description" content="Explore Ryncorp engineering, motor-control projects, network services, and digital infrastructure.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <title>Ryncorp Innovatives | Engineering, Connectivity & Digital Systems</title>
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=safaricom-tile-hover-20261204" />
+  <link rel="stylesheet" href="site-shell.css" />
+  <script src="site-shell.js"></script>
+</head>
+<body>
+  <canvas id="homeAmbientCanvas" class="home-ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="images/RYNCORPLOGO.png" alt="Ryncorp Innovatives" class="brand-mark" />
+        <span class="brand-text"><span class="brand-name-blue">RYNCORP</span> <strong>INNOVATIVES</strong></span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <a href="index.html" class="btn btn-primary btn-sm page-back-button">
+    <span aria-hidden="true">&#8592;</span> Back to Portfolio
+  </a>
+
+  <main>
+    <div class="page-back-row" aria-hidden="true"></div>
+
+    <section class="section section-alt about-vision-section" aria-label="About, mission, and vision">
+      <div class="container about-vision-grid">
+        <article class="about-vision-card about-intro-card" aria-labelledby="aboutRyncorpTitle">
+          <h2 id="aboutRyncorpTitle">About <span class="about-name-blue">Ryncorp</span> <span class="about-name-maroon">Innovatives</span></h2>
+          <p class="about-intro-para">
+            <strong>RyñCorp Innovatives</strong> bridges heavy-current electrical engineering with practical digital
+            infrastructure. Built on real-world industrial power operations and full-stack software development, we
+            deliver reliable high-voltage and motor-control engineering alongside automated web platforms, M-Pesa
+            billing systems, accessible town and rural WiFi connectivity, and fast peer-to-peer digital asset exchange.
+          </p>
+        </article>
+
+        <article class="about-vision-card" aria-labelledby="missionTitle">
+          <h2 id="missionTitle" class="lens-heading" data-text="Our Mission"></h2>
+          <p class="mission-vision-para">
+            At <strong>RyñCorp Innovatives</strong>, we engineer dependable systems where physical power meets digital
+            automation. From industrial electrical installations and custom Node.js payment integrations to
+            self-service community WiFi and digital asset liquidity, our mission is to build practical, resilient
+            infrastructure for homes, businesses, and individuals across the World.
+          </p>
+        </article>
+
+        <article class="about-vision-card" aria-labelledby="visionTitle">
+          <h2 id="visionTitle" class="lens-heading" data-text="Our Vision"></h2>
+          <p class="mission-vision-para">
+            To grow into a benchmark engineering and technology hub where reliable heavy-current power infrastructure
+            and intelligent software automation converge—shaping a future of resilient industries, universally
+            connected communities, and borderless digital commerce across the world.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ecosystem-section" aria-label="Ryncorp ecosystem">
+      <div class="container ecosystem-container">
+        <aside class="hero-card ecosystem-card">
+          <div class="card-header">
+            <span class="status-dot"></span>
+            <span>Ryncorp Ecosystem</span>
+          </div>
+          <ul class="quick-routes">
+            <li>
+              <a href="network-offers.html" class="network-solutions-route" data-fold="network">
+                <div>
+                  <strong>Network Solutions</strong>
+                  <span>Data, voice, monthly &amp; SMS bundles</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
+              </a>
+              <div class="fold-panel" id="fold-network">
+                <p>Reliable town and rural internet access powered by self-service voucher portals and mobile bundles.</p>
+              </div>
+            </li>
+            <li>
+              <a href="ryncorp-wifi.html" data-fold="wifi">
+                <div>
+                  <strong>RynCorp WiFi Portal</strong>
+                  <span>Instant hotspot &amp; home packages via STK Push</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
+              </a>
+              <div class="fold-panel" id="fold-wifi">
+                <p>Reliable town and rural internet access powered by self-service voucher portals, router management,</p>
+              </div>
+            </li>
+            <li>
+              <a href="exchange.html" data-fold="exchange">
+                <div>
+                  <strong>Ryncorp Exchange</strong>
+                  <span>Fast P2P digital asset liquidity</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
+              </a>
+              <div class="fold-panel" id="fold-exchange">
+                <p>Streamlined peer-to-peer digital asset settlement across major global exchanges with transparent rates and fast turnaround.</p>
+              </div>
+            </li>
+            <li>
+              <a href="web-development-request.html" class="web-solutions-route" data-fold="web">
+                <div>
+                  <strong>RynCorp Web Solutions</strong>
+                  <span>Tailored websites &amp; web applications</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+                <span class="fold-toggle" aria-hidden="true">▾</span>
+              </a>
+              <div class="fold-panel" id="fold-web">
+                <p>Custom web applications, Node.js backend architecture, and automated Safaricom Daraja M-Pesa Express payment integrations</p>
+                <button type="button" class="btn btn-primary fold-quote-btn" data-modal="devQuote">Explore Development Quotation</button>
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. Featured Proof & Credibility Strip -->
+    <section class="section section-alt" id="proof">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">TRACK RECORD &amp; BUILDS</span>
+          <h2>Field-Tested Engineering &amp; Software</h2>
+        </div>
+
+        <!-- Credentials Strip -->
+        <div class="credentials-bar">
+          <div class="cred-item">
+            <strong>B.Sc. Electrical &amp; Electronics Eng.</strong>
+            <span>Heavy-Current Option · South Eastern Kenya University (SEKU)</span>
+          </div>
+          <div class="cred-item">
+            <strong>Power Distribution O&amp;M</strong>
+            <span>Industrial Attachment · Kenya Power (KPLC), Nakuru</span>
+          </div>
+          <div class="cred-item">
+            <strong>Industrial Plant Systems</strong>
+            <span>Assistant Electrical Eng. Attachment · Williamson Tea Factory</span>
+          </div>
+        </div>
+
+        <!-- Flagship Projects -->
+        <div class="builds-grid">
+          <article class="build-card">
+            <div class="build-meta">HARDWARE &amp; CONTROL SYSTEMS</div>
+            <h3>Automatic Star-Delta Induction Motor Starter</h3>
+            <p>
+              Designed, simulated in Proteus 8 &amp; LTspice, and built a physical 3-phase control
+              prototype utilizing step-down transformers, a 555 adjustable electronic timer, relays,
+              and transistor switching to reduce inrush starting current.
+            </p>
+            <a href="/proteus-projects" class="btn btn-outline btn-sm">View Engineering Log</a>
+          </article>
+
+          <article class="build-card">
+            <div class="build-meta">NODE.JS · DARAJA API · ISP AUTOMATION</div>
+            <h3>RynCorp Automated WiFi Billing Engine</h3>
+            <p>
+              Production Node.js backend integrated with Safaricom Daraja STK Push callbacks to
+              automate real-time payment verification, voucher generation, and hotspot session access.
+            </p>
+            <a href="ryncorp-wifi.html" class="btn btn-outline btn-sm">View Live System</a>
+          </article>
+        </div>
+
+        <div class="engineering-logs" aria-label="Structured engineering logs">
+          <article class="engineering-log-card">
+            <span class="build-meta">POWER &amp; CONTROL · CASE LOG 01</span>
+            <h3>Automatic Star-Delta Induction Motor Starter</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Explore a reduced-voltage starting sequence for a three-phase induction motor instead of direct-on-line starting.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Documented prototype components include a 555 adjustable timer, relay switching, a step-down transformer, and transistor switching. Confirm the contactor interlocking and motor-terminal arrangement against the project schematic.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>Documented as simulated in Proteus 8 and LTspice with a physical control prototype built. No measured current traces, voltage readings, or quantified results are available for this portfolio.</dd></div>
+              <div><dt>Real-world application</dt><dd>Motor-starting control is applicable only after motor nameplate, contactor ratings, overload protection, interlocking, and local requirements are reviewed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">INDUSTRIAL SYSTEMS · CASE LOG 02</span>
+            <h3>Industrial Motor Maintenance</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Industrial drive faults and equipment wear can interrupt production and create electrical safety risks.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an assistant electrical engineering attachment at Williamson Tea Factory; equipment-specific schematics and work orders are not available here.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No insulation, vibration, repair, or before-and-after test measurements are published.</dd></div>
+              <div><dt>Real-world application</dt><dd>Use approved isolation, equipment-specific maintenance schedules, and qualified review when servicing industrial motors and their control circuits.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">DISTRIBUTION O&amp;M · CASE LOG 03</span>
+            <h3>Power Distribution Operations</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Distribution systems require coordinated operations and maintenance to support dependable supply and protect people and equipment.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an industrial attachment with Kenya Power in Nakuru; site-specific feeder layouts, asset IDs, and protection settings are not published.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No switching logs, fault records, commissioning results, or measured distribution data are available for publication.</dd></div>
+              <div><dt>Real-world application</dt><dd>Distribution work must follow utility authorization, approved switching instructions, isolation controls, and applicable safety procedures.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <a class="engineering-projects-link" href="/proteus-projects">Open engineering project resources &amp; full logs →</a>
+      </div>
+    </section>
+
+    <section class="section engineering-estimator-section" id="engineering-tools" aria-labelledby="motorEstimatorTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">INTERACTIVE ENGINEERING TOOL</span>
+          <h2 id="motorEstimatorTitle">Motor Cable &amp; Breaker Screening Estimator</h2>
+          <p>Enter motor and route assumptions to explore a preliminary current and voltage-drop estimate.</p>
+        </div>
+
+        <div class="engineering-estimator-card">
+          <form id="motorEstimatorForm" class="motor-estimator-form">
+            <div class="motor-estimator-fields">
+              <label>Motor output (kW)
+                <input name="powerKw" type="number" min="0.1" max="1000" step="0.1" value="7.5" required>
+              </label>
+              <label>Supply voltage (V)
+                <input name="voltageV" type="number" min="110" max="1000" step="1" value="415" required>
+              </label>
+              <label>Supply phase
+                <select name="phase">
+                  <option value="three" selected>Three-phase</option>
+                  <option value="single">Single-phase</option>
+                </select>
+              </label>
+              <label>One-way cable length (m)
+                <input name="lengthM" type="number" min="1" max="1000" step="1" value="30" required>
+              </label>
+              <label>Power factor
+                <input name="powerFactor" type="number" min="0.1" max="1" step="0.01" value="0.85" required>
+              </label>
+              <label>Motor efficiency
+                <input name="efficiency" type="number" min="0.1" max="1" step="0.01" value="0.9" required>
+              </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Calculate screening estimate</button>
+          </form>
+
+          <p id="motorEstimatorError" class="motor-estimator-error" role="alert" hidden></p>
+          <section id="motorEstimatorResult" class="motor-estimator-result" aria-live="polite" hidden>
+            <h3>Preliminary results</h3>
+            <dl>
+              <div><dt>Estimated full-load current</dt><dd id="motorCurrentResult"></dd></div>
+              <div><dt>Voltage-drop conductor screen</dt><dd id="motorCableResult"></dd></div>
+              <div><dt>Estimated drop at selected screen</dt><dd id="motorDropResult"></dd></div>
+              <div><dt>Breaker reference</dt><dd id="motorBreakerResult"></dd></div>
+            </dl>
+          </section>
+          <p class="motor-estimator-caveat"><strong>Safety notice:</strong> Educational screening only—not a cable or breaker selection, design approval, or installation instruction. The calculation uses simplified conductor resistance and omits cable ampacity, installation method, ambient temperature, grouping, reactance, fault levels, starting current, motor protection coordination, and local code requirements. Verify all selections with applicable standards and a qualified electrical engineer before installation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Quick-Action Conversion Strip -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="eyebrow">GET STARTED</span>
+            <h2>Need Engineering Expertise, a Custom Web System, or WiFi Setup?</h2>
+            <p>Reach out directly for engineering roles, software contracts, or local installation requests.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="wifi-installation.html" class="btn btn-primary">Request WiFi Installation</a>
+            <a href="mailto:dennixrynx@gmail.com" class="btn btn-outline">Contact RynCorp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="founder.html" class="founder-float-button">View Founder Profile</a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RYNCORP INNOVATIVES</strong>
+        <p>Nakuru, Kenya · Heavy-Current Engineering &amp; Digital Infrastructure</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">About</a>
+        <a href="founder.html">Founder</a>
+        <a href="#proof">Projects</a>
+        <a href="ryncorp-wifi.html">WiFi Portal</a>
+        <a href="exchange.html">Exchange</a>
+        <a href="mailto:dennixrynx@gmail.com">dennixrynx@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ambientCanvas = document.getElementById('homeAmbientCanvas');
+    const ambientContext = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+
+    if (ambientContext) {
+      let ambientWidth = window.innerWidth;
+      let ambientHeight = window.innerHeight;
+      let lastAmbientFrame = 0;
+      const particleCount = 62;
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * ambientWidth,
+        y: Math.random() * ambientHeight,
+        vx: (Math.random() - 0.5) * 0.48,
+        vy: (Math.random() - 0.5) * 0.48,
+        radius: 1.4 + Math.random() * 1.8
+      }));
+      const pointerPosition = { x: null, y: null };
+
+      const resizeAmbientCanvas = () => {
+        const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+        ambientWidth = window.innerWidth;
+        ambientHeight = window.innerHeight;
+        ambientCanvas.width = Math.floor(ambientWidth * scale);
+        ambientCanvas.height = Math.floor(ambientHeight * scale);
+        ambientCanvas.style.width = `${ambientWidth}px`;
+        ambientCanvas.style.height = `${ambientHeight}px`;
+        ambientContext.setTransform(scale, 0, 0, scale, 0, 0);
+        particles.forEach(particle => {
+          particle.x = Math.random() * ambientWidth;
+          particle.y = Math.random() * ambientHeight;
+        });
+      };
+
+      const isLightTheme = () => document.documentElement.dataset.theme === 'light';
+
+      const drawHoneycomb = (opacity, timestamp, pointer = pointerPosition) => {
+        const radius = 21;
+        const horizontalStep = radius * 1.5;
+        const verticalStep = radius * Math.sqrt(3);
+        const driftX = (timestamp * 0.012) % horizontalStep;
+        const driftY = (timestamp * 0.008) % verticalStep;
+        const pulse = 0.82 + Math.sin(timestamp * 0.0014) * 0.18;
+        const lightTheme = isLightTheme();
+        ambientContext.save();
+        ambientContext.globalAlpha = opacity * pulse;
+        ambientContext.beginPath();
+
+        for (let column = 0, centerX = -radius - driftX; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
+          const offset = column % 2 === 0 ? 0 : verticalStep / 2;
+          for (let centerY = -radius + offset - driftY; centerY <= ambientHeight + radius; centerY += verticalStep) {
+            for (let side = 0; side < 6; side += 1) {
+              const angle = (Math.PI / 3) * side;
+              const x = centerX + radius * Math.cos(angle);
+              const y = centerY + radius * Math.sin(angle);
+              if (side === 0) ambientContext.moveTo(x, y);
+              else ambientContext.lineTo(x, y);
+            }
+            ambientContext.closePath();
+          }
+        }
+
+        ambientContext.strokeStyle = lightTheme
+          ? 'rgba(56, 38, 23, 0.2)'
+          : 'rgba(241, 207, 103, 0.18)';
+        ambientContext.lineWidth = 1;
+        ambientContext.shadowBlur = 0;
+        ambientContext.stroke();
+
+        if (pointer.x !== null && pointer.y !== null) {
+          const highlightRadius = 45;
+          ambientContext.lineJoin = 'round';
+
+          for (let column = 0, centerX = -radius - driftX; centerX <= ambientWidth + radius; column += 1, centerX += horizontalStep) {
+            const offset = column % 2 === 0 ? 0 : verticalStep / 2;
+            for (let centerY = -radius + offset - driftY; centerY <= ambientHeight + radius; centerY += verticalStep) {
+              const dx = centerX - pointer.x;
+              const dy = centerY - pointer.y;
+              const distance = Math.sqrt(dx * dx + dy * dy);
+              if (distance >= highlightRadius) continue;
+
+              const proximity = 1 - (distance / highlightRadius);
+              ambientContext.beginPath();
+              for (let side = 0; side < 6; side += 1) {
+                const angle = (Math.PI / 3) * side;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                if (side === 0) ambientContext.moveTo(x, y);
+                else ambientContext.lineTo(x, y);
+              }
+              ambientContext.closePath();
+              ambientContext.globalAlpha = opacity * pulse * (0.55 + proximity * 0.45);
+              ambientContext.fillStyle = lightTheme
+                ? 'rgba(92, 54, 25, 0.1)'
+                : 'rgba(241, 207, 103, 0.1)';
+              ambientContext.strokeStyle = lightTheme
+                ? 'rgba(56, 38, 23, 0.88)'
+                : 'rgba(255, 220, 118, 0.9)';
+              ambientContext.lineWidth = 1.35 + proximity;
+              ambientContext.shadowColor = lightTheme
+                ? 'rgba(56, 38, 23, 0.42)'
+                : 'rgba(212, 175, 55, 0.48)';
+              ambientContext.shadowBlur = 4 + proximity * 6;
+              ambientContext.fill();
+              ambientContext.stroke();
+            }
+          }
+        }
+
+        ambientContext.restore();
+      };
+
+      const drawParticleNetwork = (opacity, frameScale) => {
+        const maxDistance = 185;
+        const lightTheme = isLightTheme();
+        ambientContext.save();
+        ambientContext.globalAlpha = opacity;
+
+        particles.forEach(particle => {
+          particle.x += particle.vx * frameScale;
+          particle.y += particle.vy * frameScale;
+          if (particle.x < 0) particle.x = ambientWidth;
+          if (particle.x > ambientWidth) particle.x = 0;
+          if (particle.y < 0) particle.y = ambientHeight;
+          if (particle.y > ambientHeight) particle.y = 0;
+        });
+
+        for (let first = 0; first < particles.length; first += 1) {
+          for (let second = first + 1; second < particles.length; second += 1) {
+            const dx = particles[first].x - particles[second].x;
+            const dy = particles[first].y - particles[second].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance < maxDistance) {
+              const alpha = (1 - distance / maxDistance) * 0.38;
+              ambientContext.beginPath();
+              ambientContext.moveTo(particles[first].x, particles[first].y);
+              ambientContext.lineTo(particles[second].x, particles[second].y);
+              ambientContext.strokeStyle = lightTheme
+                ? `rgba(83, 66, 49, ${alpha})`
+                : `rgba(212, 175, 55, ${alpha})`;
+              ambientContext.lineWidth = 1;
+              ambientContext.stroke();
+            }
+          }
+        }
+
+        particles.forEach(particle => {
+          ambientContext.beginPath();
+          ambientContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          ambientContext.fillStyle = lightTheme ? '#755c43' : '#f1cf67';
+          ambientContext.fill();
+        });
+        ambientContext.restore();
+      };
+
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const redrawStaticHoneycomb = () => {
+        ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
+        drawHoneycomb(0.72, performance.now());
+      };
+
+      window.addEventListener('pointermove', event => {
+        pointerPosition.x = event.clientX;
+        pointerPosition.y = event.clientY;
+        if (motionPreference.matches) redrawStaticHoneycomb();
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointerPosition.x = null;
+        pointerPosition.y = null;
+        if (motionPreference.matches) redrawStaticHoneycomb();
+      });
+
+      const renderAmbientBackground = timestamp => {
+        const frameScale = lastAmbientFrame ? Math.min((timestamp - lastAmbientFrame) / 16.67, 2) : 1;
+        lastAmbientFrame = timestamp;
+        ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
+
+        const phaseDuration = 10000;
+        const cycleDuration = phaseDuration * 2;
+        const cyclePosition = timestamp % cycleDuration;
+        const phasePosition = cyclePosition % phaseDuration;
+        const fadeDuration = 1800;
+        const fadeOpacity = Math.max(0, Math.min(1, phasePosition / fadeDuration, (phaseDuration - phasePosition) / fadeDuration));
+        const opacity = 0.55 + (fadeOpacity * 0.45);
+
+        if (cyclePosition < phaseDuration) drawParticleNetwork(opacity, frameScale);
+        else drawHoneycomb(opacity, timestamp);
+
+        requestAnimationFrame(renderAmbientBackground);
+      };
+
+      resizeAmbientCanvas();
+      window.addEventListener('resize', () => {
+        resizeAmbientCanvas();
+        if (motionPreference.matches) {
+          redrawStaticHoneycomb();
+        }
+      });
+
+      if (motionPreference.matches) redrawStaticHoneycomb();
+      else requestAnimationFrame(renderAmbientBackground);
+    }
+
+  </script>
+  <script src="engineering-tools.js"></script>
+  <div class="dev-quote-modal" id="devQuoteModal" aria-hidden="true">
+    <div class="dev-quote-modal-backdrop"></div>
+    <div class="dev-quote-modal-card">
+      <button type="button" class="dev-quote-modal-close" aria-label="Close">&times;</button>
+      <h3>Explore Development Quotation</h3>
+      <p>RynCorp Web Solutions provides tailored website and web application development. Request a quotation for your project.</p>
+      <ul>
+        <li>Custom web applications</li>
+        <li>Node.js backend architecture</li>
+        <li>Safaricom Daraja M-Pesa Express payment integrations</li>
+        <li>Responsive design and SEO</li>
+      </ul>
+      <a href="web-development-request.html" class="btn btn-primary">Request a Quotation</a>
+    </div>
+  </div>
+
+  <script>
+    // Fold toggles for ecosystem quick routes
+    document.querySelectorAll('.fold-toggle').forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const link = toggle.closest('a');
+        const foldId = link.getAttribute('data-fold');
+        const panel = document.getElementById('fold-' + foldId);
+        if (panel) {
+          panel.classList.toggle('open');
+          toggle.classList.toggle('open');
+        }
+      });
+    });
+
+    // Also allow clicking the arrow to fold
+    document.querySelectorAll('.quick-routes a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        if (e.target.classList.contains('fold-toggle')) return;
+        // allow normal navigation for the main link
+      });
+    });
+
+    // Dev quote modal
+    const devQuoteBtn = document.querySelector('.fold-quote-btn');
+    const devQuoteModal = document.getElementById('devQuoteModal');
+    if (devQuoteBtn && devQuoteModal) {
+      devQuoteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        devQuoteModal.classList.add('open');
+        devQuoteModal.setAttribute('aria-hidden', 'false');
+      });
+      devQuoteModal.querySelector('.dev-quote-modal-close').addEventListener('click', () => {
+        devQuoteModal.classList.remove('open');
+        devQuoteModal.setAttribute('aria-hidden', 'true');
+      });
+      devQuoteModal.querySelector('.dev-quote-modal-backdrop').addEventListener('click', () => {
+        devQuoteModal.classList.remove('open');
+        devQuoteModal.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    // Lens animation for mission/vision headings - magnify letter by letter
+    document.querySelectorAll('.lens-heading').forEach(heading => {
+      const text = heading.getAttribute('data-text') || heading.textContent;
+      heading.innerHTML = '';
+      text.split('').forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'lens-letter';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = (i * 0.12) + 's';
+        heading.appendChild(span);
+      });
+    });
+  </script>
+</body>
+</html>

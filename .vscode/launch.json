@@ -6,7 +6,12 @@
       "request": "launch",
       "name": "🌐 Start Local Portfolio Server",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", ".", "-l", "5000"],
+      "runtimeArgs": [
+        "serve",
+        ".",
+        "-l",
+        "5000"
+      ],
       "console": "integratedTerminal"
     }
   ]

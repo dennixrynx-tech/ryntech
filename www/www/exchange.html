@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RynCorp Exchange | P2P Crypto Merchant</title>
+  <meta name="description"
+    content="Contact RynCorp for peer-to-peer crypto exchange quotes, supported platforms, and payment gateways.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RynCorp Exchange">
+  <meta property="og:description" content="P2P crypto exchange and supported merchant payment gateways.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/exchange">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RynCorp Exchange">
+  <meta name="twitter:description" content="Peer-to-peer digital asset exchange inquiries and supported payment options.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/exchange">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+
+<body class="exchange-page">
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="images/RYNCORPLOGO.png" alt="" class="logo-img" loading="lazy">
+        <span>Ryncorp Innovatives</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary exchange-back-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to portfolio
+        </a>
+        <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <i class="fa-solid fa-sun"></i><i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="exchange-main">
+    <section class="exchange-hero" aria-labelledby="exchangeTitle">
+      <p class="exchange-eyebrow"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> RynCorp P2P Exchange</p>
+      <div class="exchange-hero-side-art exchange-hero-side-art-left" aria-hidden="true">
+        <img src="images/exchange-hero/crypto-left-coins.png" alt="" loading="lazy">
+      </div>
+      <div class="exchange-hero-side-art exchange-hero-side-art-right" aria-hidden="true">
+        <img src="images/exchange-hero/crypto-right-coins.png" alt="" loading="lazy">
+      </div>
+      <div class="exchange-brand-lockup">
+        <img class="exchange-brand-logo" src="images/RYNCORPLOGO.png" alt="Ryncorp Innovatives logo" loading="lazy">
+        <div class="exchange-brand-copy">
+          <span>RYNCORP</span>
+          <small>Trusted Crypto Merchant</small>
+        </div>
+        <div class="exchange-candlestick-chart" aria-hidden="true">
+          <span class="exchange-candle"></span>
+          <span class="exchange-candle"></span>
+          <span class="exchange-candle"></span>
+          <span class="exchange-candle"></span>
+          <span class="exchange-candle"></span>
+        </div>
+      </div>
+      <div class="exchange-hero-title-row">
+        <div class="exchange-coin-stack exchange-coin-stack-left" aria-hidden="true">
+          <div class="exchange-coin exchange-coin-bitcoin"><span>₿</span><small>BTC</small></div>
+          <div class="exchange-coin exchange-coin-ethereum"><span>◆</span><small>ETH</small></div>
+        </div>
+        <h1 id="exchangeTitle">Your crypto.<br><span>Our next move.</span></h1>
+        <div class="exchange-coin-stack exchange-coin-stack-right" aria-hidden="true">
+          <div class="exchange-coin exchange-coin-tether"><span>₮</span><small>USDT</small></div>
+          <div class="exchange-coin exchange-coin-usdc"><span>$</span><small>USDC</small></div>
+        </div>
+      </div>
+      <p class="exchange-lead">
+        A direct, merchant-led way to discuss crypto trades and settlement. Contact us to confirm the asset,
+        payment route, and live rate before sending.
+      </p>
+      <div class="exchange-quote-actions">
+        <a class="btn exchange-primary-cta"
+          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%27d%20like%20to%20ask%20about%20a%20crypto%20exchange."
+          target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Request a quote on WhatsApp
+        </a>
+        <a class="btn exchange-telegram-cta" href="https://t.me/rynrynk" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-telegram" aria-hidden="true"></i> Request a quote on Telegram
+        </a>
+      </div>
+      <p class="exchange-hero-note"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Instant payment availability: confirm for your transaction</p>
+    </section>
+
+    <section class="exchange-rate-panel" aria-labelledby="rateTitle">
+      <div>
+        <p class="exchange-section-kicker">Rate guide from your flyer</p>
+        <h2 id="rateTitle">Check today's rate before you trade</h2>
+        <p class="exchange-muted">These are the figures shown in the supplied image. Confirm the current rate and transaction terms directly.</p>
+      </div>
+      <div class="exchange-rate-grid">
+        <div class="exchange-rate-card">
+          <span>Transactions of $8 and below</span>
+          <strong>125 <small>KES</small></strong>
+        </div>
+        <div class="exchange-rate-card exchange-rate-card-featured">
+          <span>Transactions above $8</span>
+          <strong>127 <small>KES</small></strong>
+        </div>
+      </div>
+      <p class="exchange-rate-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Worldcoin and USDCe rates are available by request.</p>
+    </section>
+
+    <section class="exchange-section" aria-labelledby="platformsTitle">
+      <div class="exchange-section-heading">
+        <p class="exchange-section-kicker">Crypto platforms</p>
+        <h2 id="platformsTitle">Choose a receiving gateway</h2>
+        <p class="exchange-muted">Use the platform UID shown below, then confirm the account and transfer details with RynCorp before sending.</p>
+      </div>
+
+      <div class="exchange-platform-grid">
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="binanceGatewayToggle" aria-expanded="false" aria-controls="binanceNetworkPanel"
+          aria-label="Open Binance ID 465969560 network options">
+          <span class="exchange-platform-mark binance-mark">B</span>
+          <span class="exchange-platform-title">Binance</span>
+          <span class="exchange-platform-identifier-label">Platform ID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/binance.png" alt="Binance logo" width="28" height="28" loading="lazy">
+            <strong>465969560</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsons B</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="bybitGatewayToggle" aria-expanded="false" aria-controls="bybitNetworkPanel"
+          aria-label="Open Bybit UID 146366601 network options">
+          <span class="exchange-platform-mark bybit-mark">BY</span>
+          <span class="exchange-platform-title">Bybit</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/bybit.png" alt="Bybit logo" width="28" height="28" loading="lazy">
+            <strong>146366601</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsonsBY</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="bitgetGatewayToggle" aria-expanded="false" aria-controls="bitgetNetworkPanel"
+          aria-label="Open Bitget UID 6420432939 network options">
+          <span class="exchange-platform-mark bitget-mark">BG</span>
+          <span class="exchange-platform-title">Bitget</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/bitget.png" alt="Bitget logo" width="28" height="28" loading="lazy">
+            <strong>6420432939</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsonsBT</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="mexcGatewayToggle" aria-expanded="false" aria-controls="mexcNetworkPanel"
+          aria-label="Open MEXC UID 60518884 network options">
+          <span class="exchange-platform-mark mexc-mark">M</span>
+          <span class="exchange-platform-title">MEXC</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/mexc.png" alt="MEXC logo" width="28" height="28" loading="lazy">
+            <strong>60518884</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsonM</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="bingxGatewayToggle" aria-expanded="false" aria-controls="bingxNetworkPanel"
+          aria-label="Open BingX UID 37566747 network options">
+          <span class="exchange-platform-mark bingx-mark">X</span>
+          <span class="exchange-platform-title">BingX</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/bingx.png" alt="BingX logo" width="28" height="28" loading="lazy">
+            <strong>37566747</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsons BINGX</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="kucoinGatewayToggle" aria-expanded="false" aria-controls="kucoinNetworkPanel"
+          aria-label="Open KuCoin UID 257588512 network options">
+          <span class="exchange-platform-mark kucoin-mark">K</span>
+          <span class="exchange-platform-title">KuCoin</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/kucoin.png" alt="KuCoin logo" width="28" height="28" loading="lazy">
+            <strong>257588512</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">CharlotteRobinsons-k</span>
+          <span class="exchange-gateway-action">Choose USDT network <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="okxGatewayToggle" aria-expanded="false" aria-controls="okxNetworkPanel"
+          aria-label="Open OKX options; UID and network details are pending">
+          <span class="exchange-platform-mark okx-mark">OKX</span>
+          <span class="exchange-platform-title">OKX</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/okx.png" alt="OKX logo" width="28" height="28" loading="lazy">
+            <strong>Pending</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">Pending details</span>
+          <span class="exchange-gateway-action">View OKX setup details <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+        <button type="button" class="exchange-platform-card exchange-platform-card-button"
+          id="gateioFiatToggle" aria-expanded="false" aria-controls="gateioFiatPanel"
+          aria-label="Open Gate.io fiat deposit options for UID 54560988">
+          <span class="exchange-platform-mark gate-mark">G</span>
+          <span class="exchange-platform-title">Gate.io</span>
+          <span class="exchange-platform-identifier-label">UID</span>
+          <span class="exchange-platform-id-row">
+            <img class="exchange-platform-id-logo" src="images/exchange-logos/gateio.png" alt="Gate.io logo" width="28" height="28" loading="lazy">
+            <strong>54560988</strong>
+          </span>
+          <span class="exchange-username-label">Username</span>
+          <span class="exchange-platform-username">Charlotterobinsons</span>
+          <span class="exchange-gateway-action">View fiat deposit options <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        </button>
+      </div>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="binanceNetworkPanel" aria-labelledby="binanceNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">Binance deposit options</p>
+          <h3 id="binanceNetworkTitle">Choose a USDT network</h3>
+          <p class="exchange-muted">Select only the same network selected in your Binance deposit screen.</p>
+        </div>
+        <div class="exchange-network-list" id="binanceNetworkList"></div>
+        <p class="exchange-network-status" id="binanceNetworkStatus" role="status" aria-live="polite">
+          Select a network to continue. The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Network names, minimums, and arrival estimates are transcribed from your screenshots and can change.
+          Confirm the current details in Binance. No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="bybitNetworkPanel" aria-labelledby="bybitNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">Bybit deposit options</p>
+          <h3 id="bybitNetworkTitle">Choose a deposit network</h3>
+          <p class="exchange-muted">These USDT chain options are listed separately from Binance and match the Bybit screenshots.</p>
+        </div>
+        <div class="exchange-network-list" id="bybitNetworkList"></div>
+        <p class="exchange-network-status" id="bybitNetworkStatus" role="status" aria-live="polite">
+          Select an available network to continue. Suspended networks cannot be selected.
+          The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Minimums and confirmation counts are transcribed from your screenshots and may change.
+          Confirm the asset, network, and current status in Bybit before depositing.
+          No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="bitgetNetworkPanel" aria-labelledby="bitgetNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">Bitget deposit options</p>
+          <h3 id="bitgetNetworkTitle">Choose a USDT network</h3>
+          <p class="exchange-muted">These network options are listed for Bitget only. Match the network shown in your Bitget deposit screen.</p>
+        </div>
+        <div class="exchange-network-list" id="bitgetNetworkList"></div>
+        <p class="exchange-network-status" id="bitgetNetworkStatus" role="status" aria-live="polite">
+          Select a network to continue. The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Minimums, confirmations, and crediting times are transcribed from your Bitget screenshots and may change.
+          Confirm the asset, network, and current details in Bitget before depositing.
+          No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="mexcNetworkPanel" aria-labelledby="mexcNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">MEXC deposit options</p>
+          <h3 id="mexcNetworkTitle">Choose a USDT network</h3>
+          <p class="exchange-muted">These network options are listed for MEXC only. Match the network shown in your MEXC deposit screen.</p>
+        </div>
+        <div class="exchange-network-list" id="mexcNetworkList"></div>
+        <p class="exchange-network-status" id="mexcNetworkStatus" role="status" aria-live="polite">
+          Select a network to continue. The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Arrival times and confirmation counts are transcribed from your MEXC screenshots and may change.
+          Confirm the asset, network, and current details in MEXC before depositing.
+          No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="bingxNetworkPanel" aria-labelledby="bingxNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">BingX deposit options</p>
+          <h3 id="bingxNetworkTitle">Choose a USDT network</h3>
+          <p class="exchange-muted">These network options are listed for BingX only. Match the network shown in your BingX deposit screen.</p>
+        </div>
+        <div class="exchange-network-list" id="bingxNetworkList"></div>
+        <p class="exchange-network-status" id="bingxNetworkStatus" role="status" aria-live="polite">
+          Select an available network to continue. Suspended networks cannot be selected.
+          The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Minimums, arrival estimates, and network availability are transcribed from your BingX screenshots and may change.
+          Confirm the asset, network, and current status in BingX before depositing.
+          No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="kucoinNetworkPanel" aria-labelledby="kucoinNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">KuCoin deposit options</p>
+          <h3 id="kucoinNetworkTitle">Choose a USDT network</h3>
+          <p class="exchange-muted">These network options are listed for KuCoin only. Match the network shown in your KuCoin deposit screen.</p>
+        </div>
+        <div class="exchange-network-list" id="kucoinNetworkList"></div>
+        <p class="exchange-network-status" id="kucoinNetworkStatus" role="status" aria-live="polite">
+          Select a network to continue. The matching deposit address will be added after you provide it.
+        </p>
+        <p class="exchange-network-disclaimer">
+          Arrival times and minimum deposits are transcribed from your KuCoin screenshots and may change.
+          Confirm the asset, network, and current details in KuCoin before depositing.
+          The TON route marked with Memo may require a memo/tag; verify the exact details before sending.
+          No deposit address is available here yet; do not send funds.
+        </p>
+      </dialog>
+
+      <dialog class="exchange-network-panel exchange-network-dialog" id="okxNetworkPanel" aria-labelledby="okxNetworkTitle">
+        <button type="button" class="exchange-mini-page-back" data-close-network-dialog>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to gateways
+        </button>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">OKX deposit options</p>
+          <h3 id="okxNetworkTitle">OKX setup details needed</h3>
+          <p class="exchange-muted">The OKX UID, username, and supported USDT networks have not been provided yet.</p>
+        </div>
+        <div class="exchange-network-list" id="okxNetworkList" hidden></div>
+        <p class="exchange-network-status" id="okxNetworkStatus" role="status" aria-live="polite">
+          Provide the OKX UID, account username, and supported USDT network details to enable network selection.
+        </p>
+        <p class="exchange-network-disclaimer">
+          No OKX network options or deposit address are available here yet. Do not send funds until the recipient, network, and any memo/tag details are confirmed.
+        </p>
+      </dialog>
+
+      <section class="exchange-network-panel" id="gateioFiatPanel" aria-labelledby="gateioFiatTitle" hidden>
+        <div class="exchange-network-heading">
+          <p class="exchange-section-kicker">Gate.io fiat deposit options</p>
+          <h3 id="gateioFiatTitle">Deposit method shown in your screenshot</h3>
+          <p class="exchange-muted">The screenshot shows USD selected with Bank Transfer (SWIFT). EUR and GBP are visible currency options, but their deposit methods are not shown.</p>
+        </div>
+        <dl class="exchange-gateio-fiat-grid">
+          <div class="exchange-gateio-fiat-card">
+            <dt>Currency options shown</dt>
+            <dd>USD · EUR · GBP</dd>
+          </div>
+          <div class="exchange-gateio-fiat-card">
+            <dt>USD deposit method</dt>
+            <dd>Bank Transfer (SWIFT)</dd>
+          </div>
+          <div class="exchange-gateio-fiat-card">
+            <dt>Fee shown</dt>
+            <dd>Free</dd>
+          </div>
+          <div class="exchange-gateio-fiat-card">
+            <dt>Processing time shown</dt>
+            <dd>0–5 business days</dd>
+          </div>
+        </dl>
+        <p class="exchange-network-disclaimer">
+          Availability and processing times can change. Confirm the currency, method, fee, and recipient details directly in Gate.io before making a transfer.
+        </p>
+      </section>
+    </section>
+
+    <section class="exchange-settlement-grid" aria-label="Other settlement options">
+      <article class="exchange-info-card">
+        <p class="exchange-section-kicker">Wallet transfers</p>
+        <h2>Trust Wallet &amp; OKX</h2>
+        <p class="exchange-muted">Ask us for the current wallet address. Always confirm the coin and network before making an on-chain transfer.</p>
+        <a class="exchange-text-link"
+          href="https://wa.me/254715990127?text=Hello%20RynCorp%2C%20please%20confirm%20the%20current%20wallet%20address%2C%20asset%2C%20and%20network."
+          target="_blank" rel="noopener noreferrer">Request wallet details <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </article>
+      <article class="exchange-info-card">
+        <p class="exchange-section-kicker">Alternative payment gateways</p>
+        <h2>More ways to settle</h2>
+        <ul class="exchange-payment-list">
+          <li>
+            <img class="exchange-payment-logo exchange-payment-logo-wordmark" src="images/payment-logos/skrill.svg" alt="Skrill logo" loading="lazy">
+            <span>Skrill</span>
+          </li>
+          <li>
+            <img class="exchange-payment-logo exchange-payment-logo-wordmark exchange-payment-logo-neteller" src="images/payment-logos/neteller.svg" alt="Neteller logo" loading="lazy">
+            <span>Neteller</span>
+          </li>
+          <li>
+            <img class="exchange-payment-logo exchange-payment-logo-symbol" src="images/payment-logos/eversend.png" alt="Eversend logo" loading="lazy">
+            <span>Eversend</span>
+          </li>
+          <li>
+            <span class="exchange-payment-logo exchange-payment-logo-afrowallet" role="img" aria-label="Afrowallet mark">AW</span>
+            <span>Afrowallet</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <aside class="exchange-safety-note">
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <p><strong>Before you send:</strong> confirm the recipient, asset, network, amount, and live rate with RynCorp. Crypto transfers can be irreversible; never send to an address or account you have not verified.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+.home-engineering-section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.5rem, 8vw, 6rem) 1rem;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(16, 185, 129, 0.1), transparent 42%),
+    var(--bg-darker);
+  color: var(--text-main);
+}
+
+.home-engineering-inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.home-engineering-heading,
+.home-motor-estimator-heading {
+  max-width: 760px;
+}
+
+.home-engineering-heading > span,
+.home-motor-estimator-heading > span {
+  color: var(--accent-emerald);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.home-engineering-heading h2,
+.home-motor-estimator-heading h2 {
+  margin: 0.7rem 0;
+  color: var(--text-main);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.12;
+}
+
+.home-engineering-heading p,
+.home-motor-estimator-heading p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.home-engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.home-engineering-card,
+.home-motor-estimator {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+}
+
+.home-engineering-card {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.home-engineering-meta {
+  color: var(--accent-emerald);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.home-engineering-card h3 {
+  margin: 0.8rem 0 1.1rem;
+  color: var(--text-main);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.home-engineering-card dl {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.home-engineering-card dl > div {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.home-engineering-card dl > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.home-engineering-card dt,
+.home-motor-estimator-result dt {
+  margin-bottom: 0.25rem;
+  color: var(--accent-emerald);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.home-engineering-card dd,
+.home-motor-estimator-result dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.home-engineering-project-link {
+  display: inline-flex;
+  margin-top: 1.4rem;
+  color: var(--accent-emerald);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-engineering-project-link:hover,
+.home-engineering-project-link:focus-visible {
+  color: var(--accent-amber);
+  text-decoration: underline;
+}
+
+.home-motor-estimator {
+  margin-top: 3rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.home-motor-estimator-form {
+  margin-top: 1.5rem;
+}
+
+.home-motor-estimator-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-motor-estimator-fields label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.home-motor-estimator-fields input,
+.home-motor-estimator-fields select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font: inherit;
+}
+
+.home-motor-estimator-submit {
+  min-height: 44px;
+  margin-top: 1.1rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(110deg, #087648, #005b36);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+}
+
+.home-motor-estimator-submit:hover,
+.home-motor-estimator-submit:focus-visible {
+  background: linear-gradient(110deg, #05613a, #03452d);
+}
+
+.home-motor-estimator-error {
+  margin-top: 1rem;
+  color: #ff9a9a;
+}
+
+.home-motor-estimator-result {
+  margin-top: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+}
+
+.home-motor-estimator-result h3 {
+  margin-bottom: 0.8rem;
+  color: var(--text-main);
+}
+
+.home-motor-estimator-result dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.home-motor-estimator-caveat {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent-amber);
+  background: var(--bg-glass);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.home-motor-estimator-caveat strong {
+  color: var(--text-main);
+}
+
+@media (max-width: 900px) {
+  .home-engineering-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .home-engineering-grid,
+  .home-motor-estimator-fields,
+  .home-motor-estimator-result dl {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RynCorp WiFi Packages</title>
+  <meta name="description" content="Choose an unlimited RynCorp WiFi package.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RynCorp WiFi Packages">
+  <meta property="og:description" content="Review available RynCorp WiFi packages and continue to secure M-Pesa checkout.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/wifi-offers.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RynCorp WiFi Packages">
+  <meta name="twitter:description" content="Review available RynCorp WiFi packages.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <link rel="canonical" href="https://ryntech.onrender.com/wifi-offers.html">
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+
+<body class="wifi-offers-page">
+  <div class="wifi-background-slideshow" aria-hidden="true">
+    <img class="wifi-background-slide is-active" src="images/wifi-forest-bg.jpg" alt="">
+  </div>
+
+  <a class="wifi-offers-back" href="ryncorp-wifi.html">Back to Ryncorp WiFi</a>
+
+  <main class="wifi-offers-main">
+    <header class="wifi-offers-heading">
+      <img class="wifi-offers-logo" src="images/RYNCORPLOGO.png" alt="Ryncorp Innovatives">
+      <p class="wifi-offers-brand-name">RYNCORP <span>WIFI</span></p>
+      <h1>Our packages</h1>
+    </header>
+
+    <p class="wifi-offers-message">Choose a bundle to continue to secure M-Pesa checkout.</p>
+    <div class="wifi-offer-ribbons" id="wifiOfferRibbons" aria-label="Available WiFi packages"></div>
+    <p class="wifi-offers-status" id="wifiOffersStatus" role="status" aria-live="polite"></p>
+    <footer class="wifi-offers-footer">Copyright &copy; Ryncorp Innovatives</footer>
+  </main>
+
+  <dialog class="wifi-offer-confirm-dialog" id="wifiOfferConfirmDialog" aria-labelledby="wifiOfferConfirmTitle">
+    <section class="wifi-offer-confirm-card">
+      <header class="wifi-offer-confirm-header">
+        <h2 id="wifiOfferConfirmTitle">Complete purchase</h2>
+        <button type="button" id="wifiOfferConfirmClose" aria-label="Close purchase confirmation">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+      <p class="wifi-offer-confirm-message" id="wifiOfferConfirmMessage"></p>
+      <footer class="wifi-offer-confirm-actions">
+        <button type="button" class="wifi-offer-confirm-no" id="wifiOfferConfirmNo">No</button>
+        <button type="button" class="wifi-offer-confirm-yes" id="wifiOfferConfirmYes">Yes</button>
+      </footer>
+    </section>
+  </dialog>
+
+  <script src="wifi-offers.js"></script>
+</body>
+
+</html>

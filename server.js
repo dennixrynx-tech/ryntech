@@ -6,6 +6,18 @@ const wifiOffers = require('./wifi-offers.json');
 const root = __dirname;
 const port = Number(process.env.PORT || 5000);
 const transactions = new Map();
+const routeAliases = {
+  '/home': '/index.html',
+  '/founder': '/founder.html',
+  '/ryncorp-home': '/ryncorp-home.html',
+  '/proteus-projects': '/proteus-projects.html',
+  '/ryncorp-wifi': '/ryncorp-wifi.html',
+  '/network-offers': '/network-offers.html',
+  '/exchange': '/exchange.html',
+  '/terms': '/terms.html',
+  '/privacy': '/privacy.html',
+  '/refund-support': '/refund-support.html'
+};
 
 function loadEnvFile() {
   const envPath = path.join(root, '.env');
@@ -27,9 +39,11 @@ const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
-  '.jpg': 'image/jpeg',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',  '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -324,6 +338,8 @@ const server = http.createServer(async (request, response) => {
   }
 
   let relativePath = decodeURIComponent(requestUrl.pathname);
+  const cleanRoute = relativePath.length > 1 ? relativePath.replace(/\/+$/, '') : relativePath;
+  if (routeAliases[cleanRoute]) relativePath = routeAliases[cleanRoute];
   if (relativePath === '/') relativePath = '/index.html';
   if (relativePath.endsWith('/')) relativePath += 'index.html';
 
@@ -337,13 +353,16 @@ const server = http.createServer(async (request, response) => {
   fs.readFile(filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT') {
-        fs.readFile(path.join(root, 'index.html'), (indexError, indexContent) => {
-          if (indexError) {
+        fs.readFile(path.join(root, '404.html'), (notFoundError, notFoundContent) => {
+          if (notFoundError) {
             sendJson(response, 404, { success: false, message: 'Page not found.' });
             return;
           }
-          response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          response.end(indexContent);
+          response.writeHead(404, {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-cache'
+          });
+          response.end(notFoundContent);
         });
         return;
       }

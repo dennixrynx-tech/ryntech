@@ -16,5 +16,10 @@
     "nairobi"
   ],
   "author": "Dennis Kimutai",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
 }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Engineering case studies and project resources from Ryncorp Innovatives, including a relay-timed star-delta induction motor starter.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Projects | Ryncorp Innovatives">
+  <meta property="og:description" content="Engineering case studies and project resources from Ryncorp Innovatives, including a relay-timed star-delta induction motor starter.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/proteus-projects">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Engineering Projects | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Engineering logs and project resources from Ryncorp Innovatives.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <title>Engineering Projects | Ryncorp Innovatives</title>
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <link rel="stylesheet" href="ryncorp-home.css?v=engineering-logs-20261204">
+  <link rel="stylesheet" href="site-shell.css">
+  <script src="site-shell.js"></script>
+</head>
+<body class="projects-page">
+  <a class="projects-back-link" href="/ryncorp-home">← Back to Ryncorp Home</a>
+  <main class="editorial-page">
+    <span class="editorial-kicker">Power · Control · Distribution</span>
+    <h1>Engineering Project Logs</h1>
+    <p>These notes separate documented project details from measurements that are not available in the portfolio material.</p>
+
+    <article class="editorial-card">
+      <h2>Automatic Star-Delta Induction Motor Starter</h2>
+      <h3>Problem</h3>
+      <p>Direct-on-line starting can produce high inrush current. The project explores a reduced-voltage star start followed by a timed transition to delta operation.</p>
+      <h3>Circuit / system topology</h3>
+      <p>The documented prototype uses a 555 adjustable electronic timer, relay switching, a step-down transformer, and transistor switching to control the sequence. Verify the actual contactor interlocking and motor-terminal arrangement against the project schematic before any build or energization.</p>
+      <h3>Simulation / test results</h3>
+      <p>The project is documented as simulated in Proteus 8 and LTspice, with a physical three-phase control prototype built. No measured current traces, voltage-drop readings, timing tolerances, or quantified test results are included here, so no numerical performance claim is made.</p>
+      <h3>Real-world application</h3>
+      <p>Motor-starting control for appropriately rated three-phase induction motors. A field installation requires motor nameplate checks, correctly rated contactors and overload protection, verified interlocking, local code compliance, and qualified engineering review.</p>
+      <div class="editorial-project-links">
+        <a class="btn btn-primary" href="assets/technical-projects/final-year-project-report.pdf" target="_blank" rel="noopener">View Project Paper (PDF)</a>
+      </div>
+    </article>
+
+    <article class="editorial-card">
+      <h2>Industrial Motor Maintenance</h2>
+      <h3>Problem</h3>
+      <p>Industrial drive faults and equipment wear can interrupt production and create electrical safety risks.</p>
+      <h3>Circuit / system topology</h3>
+      <p>Experience includes an assistant electrical engineering attachment at Williamson Tea Factory. The available portfolio does not provide specific motor schematics, equipment identifiers, or maintenance work orders.</p>
+      <h3>Simulation / test results</h3>
+      <p>No insulation-resistance values, vibration readings, repair records, or before-and-after test results are available for publication.</p>
+      <h3>Real-world application</h3>
+      <p>Use documented inspections, approved isolation and lockout procedures, equipment-specific maintenance schedules, and qualified review when servicing industrial motors and their control circuits.</p>
+    </article>
+
+    <article class="editorial-card">
+      <h2>Power Distribution Operations &amp; Maintenance</h2>
+      <h3>Problem</h3>
+      <p>Distribution systems require coordinated operation and maintenance to support dependable supply and protect people and equipment.</p>
+      <h3>Circuit / system topology</h3>
+      <p>Portfolio experience includes an industrial attachment with Kenya Power in Nakuru. Site-specific feeder layouts, asset identifiers, protection settings, and switching diagrams are not published here.</p>
+      <h3>Simulation / test results</h3>
+      <p>No switching logs, fault records, commissioning results, or measured distribution data are included in the available project material.</p>
+      <h3>Real-world application</h3>
+      <p>Distribution work must follow utility authorization, approved switching instructions, isolation controls, and the relevant local safety and operating standards.</p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/index.html</loc></url>
-  <url><loc>/founder.html</loc></url>
-  <url><loc>/network-offers.html</loc></url>
-  <url><loc>/ryncorp-wifi.html</loc></url>
-  <url><loc>/wifi-account.html</loc></url>
-  <url><loc>/exchange.html</loc></url>
+  <url><loc>https://ryntech.onrender.com/home</loc></url>
+  <url><loc>https://ryntech.onrender.com/ryncorp-home</loc></url>
+  <url><loc>https://ryntech.onrender.com/founder</loc></url>
+  <url><loc>https://ryntech.onrender.com/proteus-projects</loc></url>
+  <url><loc>https://ryntech.onrender.com/network-offers</loc></url>
+  <url><loc>https://ryntech.onrender.com/ryncorp-wifi</loc></url>
+  <url><loc>https://ryntech.onrender.com/exchange</loc></url>
+  <url><loc>https://ryntech.onrender.com/terms</loc></url>
+  <url><loc>https://ryntech.onrender.com/privacy</loc></url>
+  <url><loc>https://ryntech.onrender.com/refund-support</loc></url>
 </urlset>

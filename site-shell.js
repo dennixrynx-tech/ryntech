@@ -99,8 +99,28 @@
     document.body.append(footer);
   }
 
+  function registerPwa() {
+    if (!('serviceWorker' in navigator)) return;
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = '/manifest.json';
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('meta[name="theme-color"]')) {
+      const meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      meta.content = '#0b1220';
+      document.head.appendChild(meta);
+    }
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+
   document.documentElement.setAttribute('data-theme', getSavedTheme());
   window.RynCorpSite = { initializeThemeControls, setTheme };
+  registerPwa();
 
   function mountSharedShell() {
     mountSharedHeader();
