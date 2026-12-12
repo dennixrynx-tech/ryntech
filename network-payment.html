@@ -38,9 +38,17 @@
         <p class="network-payment-subtitle">Enter the M-Pesa number to charge. When you confirm, RynCorp Network Solutions will send an STK prompt to that phone. Check the amount, then enter your M-Pesa PIN to approve.</p>
 
         <form id="mpesaCheckoutForm">
-          <label for="mpesaPhone">M-Pesa phone number</label>
-          <input id="mpesaPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-            placeholder="0712 345 678" maxlength="12" required>
+          <label for="payingPhone">Paying number (charged)</label>
+          <input id="payingPhone" name="payingPhone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="0712 345 678" maxlength="13" required>
+          <p class="network-payment-helper">M-Pesa prompt will be sent to this number.</p>
+
+          <label for="receivingPhone">Receiving number (credited)</label>
+          <input id="receivingPhone" name="receivingPhone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="0712 345 678" maxlength="13" required>
+          <p class="network-payment-helper">Data/minutes/SMS will be delivered to this number.</p>
+
+          <button type="button" id="sameNumberButton" class="network-same-number">Same Number</button>
 
           <label for="mpesaAmount">Amount (KSh)</label>
           <input id="mpesaAmount" name="amount" type="number" inputmode="numeric" min="1" max="70000" required>

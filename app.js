@@ -174,8 +174,29 @@ function initNetworkCheckout() {
   document.getElementById('checkoutBundleName').textContent = bundle;
   document.getElementById('mpesaAmount').value = amount;
 
-  const status = document.getElementById('mpesaPaymentStatus');
-  const submitButton = document.getElementById('mpesaSubmitButton');
+  const payingInput = document.getElementById('payingPhone');
+  const receivingInput = document.getElementById('receivingPhone');
+  const sameNumberButton = document.getElementById('sameNumberButton');
+
+  function normalizeKenyanPhone(value) {
+    const digits = String(value || '').replace(/\D/g, '');
+    if (digits.startsWith('254') && digits.length === 12) return digits;
+    if (digits.startsWith('0') && digits.length === 10) return `254${digits.slice(1)}`;
+    if ((digits.startsWith('7') || digits.startsWith('1')) && digits.length === 9) return `254${digits}`;
+    return digits;
+  }
+
+  let sameNumberEnabled = false;
+  sameNumberButton?.addEventListener('click', () => {
+    sameNumberEnabled = !sameNumberEnabled;
+    sameNumberButton.textContent = sameNumberEnabled ? 'Same Number: On' : 'Same Number';
+    if (sameNumberEnabled) {
+      if (!payingInput.value && receivingInput.value) payingInput.value = receivingInput.value;
+      else receivingInput.value = payingInput.value;
+    }
+  });
+  payingInput?.addEventListener('input', () => { if (sameNumberEnabled) receivingInput.value = payingInput.value; });
+  receivingInput?.addEventListener('input', () => { if (sameNumberEnabled) payingInput.value = receivingInput.value; });
 
   async function pollStatus(checkoutRequestId) {
     for (let attempt = 0; attempt < 24; attempt += 1) {
@@ -216,11 +237,14 @@ function initNetworkCheckout() {
     status.dataset.state = 'pending';
 
     try {
+      const payingPhone = normalizeKenyanPhone(formData.get('payingPhone'));
+      const receivingPhone = normalizeKenyanPhone(formData.get('receivingPhone'));
       const response = await fetch('/api/mpesa/stk-push', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          phone: formData.get('phone'),
+          phone: payingPhone,
+          receivingPhone,
           amount: formData.get('amount'),
           bundle
         })
