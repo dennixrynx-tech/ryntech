@@ -310,3 +310,5 @@ body.wifi-customer-dashboard .wifi-back-link {
 
 .network-offers-page .page-back-button{top:4rem !important;}.network-offers-page .site-theme-toggle{background:rgba(212,175,55,0.9);color:#1a1a1a;border-color:rgba(212,175,55,0.9);}
 
+
+.network-offers-page .page-back-button{left:1rem;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-size:.78rem;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px rgba(30,60,120,.18);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}.network-offers-page .page-back-button:hover{background:rgba(212,175,55,.22);color:#f0ca66;}
