@@ -30,14 +30,14 @@
 </head>
 
 <body class="network-offers-page">
-  <div class="network-offers-wallpapers" aria-hidden="true">
-    <img class="network-offers-wallpaper is-active" src="images/network-wallpaper-01.jpg" alt="" loading="eager">
-    <img class="network-offers-wallpaper" src="images/network-wallpaper-02.jpg" alt="" loading="lazy">
-    <img class="network-offers-wallpaper" src="images/network-wallpaper-03.jpg" alt="" loading="lazy">
-    <img class="network-offers-wallpaper" src="images/network-wallpaper-04.jpg" alt="" loading="lazy">
-    <img class="network-offers-wallpaper" src="images/network-wallpaper-05.jpg" alt="" loading="lazy">
-    <img class="network-offers-wallpaper" src="images/network-wallpaper-06.jpg" alt="" loading="lazy">
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg-slide active" style="--bg-desktop: url('assets/wallpapers/bg-1-wide.webp'); --bg-mobile: url('assets/wallpapers/bg-1-mobile.webp');"></div>
+    <div class="bg-slide" style="--bg-desktop: url('assets/wallpapers/bg-2-wide.webp'); --bg-mobile: url('assets/wallpapers/bg-2-mobile.webp');"></div>
+    <div class="bg-slide" style="--bg-desktop: url('assets/wallpapers/bg-3-wide.webp'); --bg-mobile: url('assets/wallpapers/bg-3-mobile.webp');"></div>
+    <div class="bg-slide" style="--bg-desktop: url('assets/wallpapers/bg-4-wide.webp'); --bg-mobile: url('assets/wallpapers/bg-4-mobile.webp');"></div>
+    <div class="bg-slide" style="--bg-desktop: url('assets/wallpapers/bg-5-wide.webp'); --bg-mobile: url('assets/wallpapers/bg-5-mobile.webp');"></div>
   </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
 
   <header class="navbar">
     <div class="container nav-container">
@@ -52,6 +52,10 @@
       </div>
     </div>
   </header>
+
+  <a href="index.html" class="btn btn-primary btn-sm page-back-button">
+    <span aria-hidden="true">&#8592;</span> Back to Portfolio
+  </a>
 
   <main class="network-offers-main">
     <section class="network-offers-intro" aria-labelledby="offersTitle">
@@ -197,6 +201,17 @@
   </dialog>
 
   <script src="app.js"></script>
+<script>
+const slides = document.querySelectorAll(".bg-slide");
+let currentIndex = 0;
+if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    slides[currentIndex].classList.remove("active");
+    currentIndex = (currentIndex + 1) % slides.length;
+    slides[currentIndex].classList.add("active");
+  }, 4000);
+}
+</script>
 </body>
 
 </html>
