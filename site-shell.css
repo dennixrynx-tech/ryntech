@@ -307,3 +307,5 @@ body.wifi-customer-dashboard .wifi-back-link {
 }
 
 .bg-slideshow,.bg-slide,.bg-scrim{position:fixed;inset:0;pointer-events:none;}.bg-slideshow{z-index:-2;overflow:hidden;}.bg-slide{background-image:var(--bg-mobile);background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity 900ms ease-in-out;will-change:opacity;}.bg-slide.active{opacity:1;}@media (min-width:768px) and (orientation:landscape){.bg-slide{background-image:var(--bg-desktop);}}.bg-scrim{z-index:-1;background:linear-gradient(180deg,rgba(10,22,40,.45) 0%,rgba(10,22,40,.62) 100%);}
+
+.network-offers-page .site-topbar{top:4rem !important;}.network-offers-page .site-theme-toggle{background:rgba(212,175,55,0.9);color:#1a1a1a;border-color:rgba(212,175,55,0.9);}
