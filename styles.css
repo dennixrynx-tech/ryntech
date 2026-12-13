@@ -3947,6 +3947,7 @@ input[type="range"] {
   color: #f1f5f9;
   font-size: 0.9rem;
   font-weight: 700;
+  flex-wrap: wrap;
 }
 
 .network-purchase-panel .network-till-display strong {
@@ -3962,7 +3963,7 @@ input[type="range"] {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: #62b6ff;
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-size: clamp(1.1rem, 5vw, 1.8rem);
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1.1;
