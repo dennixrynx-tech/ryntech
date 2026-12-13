@@ -312,3 +312,5 @@ body.wifi-customer-dashboard .wifi-back-link {
 
 
 .network-offers-page .page-back-button{left:1rem;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-size:.78rem;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px rgba(30,60,120,.18);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}.network-offers-page .page-back-button:hover{background:rgba(212,175,55,.22);color:#f0ca66;}
+
+.network-checkout-page .network-same-number{margin:.5rem 0;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-weight:600;cursor:pointer;backdrop-filter:blur(12px);}.network-checkout-page .network-payment-helper{font-size:.8rem;color:#c9bead;margin:.25rem 0 .75rem;}.network-checkout-page label{color:#f5faff;font-weight:600;}.network-checkout-page input{background:rgba(70,120,190,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.5rem;}
