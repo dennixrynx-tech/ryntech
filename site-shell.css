@@ -308,9 +308,10 @@ body.wifi-customer-dashboard .wifi-back-link {
 
 .bg-slideshow,.bg-slide,.bg-scrim{position:fixed;inset:0;pointer-events:none;}.bg-slideshow{z-index:-2;overflow:hidden;}.bg-slide{background-image:var(--bg-mobile);background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity 900ms ease-in-out;will-change:opacity;}.bg-slide.active{opacity:1;}@media (min-width:768px) and (orientation:landscape){.bg-slide{background-image:var(--bg-desktop);}}.bg-scrim{z-index:-1;background:linear-gradient(180deg,rgba(10,22,40,.45) 0%,rgba(10,22,40,.62) 100%);}
 
-.network-offers-page .page-back-button{top:4rem !important;}.network-offers-page .site-theme-toggle{background:rgba(212,175,55,0.9);color:#1a1a1a;border-color:rgba(212,175,55,0.9);}
+.network-offers-page .page-back-button{top:5.5rem !important;}.network-offers-page .site-theme-toggle{background:rgba(212,175,55,0.9);color:#1a1a1a;border-color:rgba(212,175,55,0.9);}
 
 
 .network-offers-page .page-back-button{left:1rem;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-size:.78rem;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px rgba(30,60,120,.18);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}.network-offers-page .page-back-button:hover{background:rgba(212,175,55,.22);color:#f0ca66;}
 
 .network-checkout-page .network-same-number{margin:.5rem 0;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-weight:600;cursor:pointer;backdrop-filter:blur(12px);}.network-checkout-page .network-payment-helper{font-size:.8rem;color:#c9bead;margin:.25rem 0 .75rem;}.network-checkout-page label{color:#f5faff;font-weight:600;}.network-checkout-page input{background:rgba(70,120,190,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.5rem;}
+
