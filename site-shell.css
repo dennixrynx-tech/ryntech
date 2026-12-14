@@ -265,6 +265,69 @@
   background: rgba(255, 252, 246, 0.86);
 }
 
+.network-offers-page .page-back-button {
+  position: fixed;
+  top: calc(0.75rem + 44px + 0.45rem);
+  left: 0.75rem;
+  z-index: 2001;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: auto;
+  min-height: 36px;
+  padding: 0.38rem 0.82rem;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 999px;
+  background: rgba(32, 62, 112, 0.78);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(15, 34, 72, 0.28);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.network-offers-page .page-back-button i {
+  color: #f0ca66;
+}
+
+.network-offers-page .page-back-button:hover,
+.network-offers-page .page-back-button:focus-visible {
+  background: rgba(45, 84, 146, 0.92);
+  border-color: #f0ca66;
+  color: #fff6db;
+  transform: translateY(-1px);
+}
+
+.network-offers-page .page-back-button:focus-visible {
+  outline: 2px solid #f0ca66;
+  outline-offset: 2px;
+}
+
+[data-theme="light"] .network-offers-page .page-back-button {
+  background: rgba(34, 66, 120, 0.88);
+  border-color: rgba(212, 175, 55, 0.78);
+  color: #ffffff;
+}
+
+.network-offers-page .site-theme-toggle {
+  background: rgba(212, 175, 55, 0.9);
+  color: #1a1a1a;
+  border-color: rgba(212, 175, 55, 0.9);
+}
+
+body.network-offers-page .network-offers-main {
+  padding-top: 7.5rem;
+}
+
+body.exchange-page .exchange-main {
+  padding-top: 2.5rem;
+}
+
 @media (max-width: 720px) {
   .site-topbar-inner {
     flex-wrap: wrap;
@@ -284,20 +347,14 @@
     top: calc(86px + 0.5rem);
   }
 
-.network-offers-page .page-back-button {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2100;
-}
-    align-items: flex-start;
-    flex-direction: column;
+  .network-offers-page .page-back-button {
+    top: calc(0.75rem + 52px + 0.45rem);
+    left: 0.75rem;
   }
-}
 
-body.network-offers-page .network-offers-main,
-body.exchange-page .exchange-main {
-  padding-top: 2.5rem;
+  body.network-offers-page .network-offers-main {
+    padding-top: 8rem;
+  }
 }
 
 body.wifi-offers-page .wifi-offers-back,
@@ -307,11 +364,3 @@ body.wifi-customer-dashboard .wifi-back-link {
 }
 
 .bg-slideshow,.bg-slide,.bg-scrim{position:fixed;inset:0;pointer-events:none;}.bg-slideshow{z-index:-2;overflow:hidden;}.bg-slide{background-image:var(--bg-mobile);background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity 900ms ease-in-out;will-change:opacity;}.bg-slide.active{opacity:1;}@media (min-width:768px) and (orientation:landscape){.bg-slide{background-image:var(--bg-desktop);}}.bg-scrim{z-index:-1;background:linear-gradient(180deg,rgba(10,22,40,.45) 0%,rgba(10,22,40,.62) 100%);}
-
-.network-offers-page .page-back-button{top:5.5rem !important;}.network-offers-page .site-theme-toggle{background:rgba(212,175,55,0.9);color:#1a1a1a;border-color:rgba(212,175,55,0.9);}
-
-
-.network-offers-page .page-back-button{left:1rem;padding:.35rem .75rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-size:.78rem;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px rgba(30,60,120,.18);text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;}.network-offers-page .page-back-button:hover{background:rgba(212,175,55,.22);color:#f0ca66;}
-
-.network-checkout-page .network-same-number{margin:.5rem 0;padding:.45rem .9rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(70,120,190,.18);color:#f5faff;font-weight:600;cursor:pointer;backdrop-filter:blur(12px);}.network-checkout-page .network-payment-helper{font-size:.8rem;color:#c9bead;margin:.25rem 0 .75rem;}.network-checkout-page label{color:#f5faff;font-weight:600;}.network-checkout-page input{background:rgba(70,120,190,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:.5rem;}
-

@@ -36,6 +36,266 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initNetworkCheckout, 'NetworkCheckout');
 });
 
+function normalizeKenyanMobile(value) {
+  const cleaned = String(value || '').trim().replace(/[\s-]+/g, '');
+  if (/^0[71]\d{8}$/.test(cleaned)) {
+    return `254${cleaned.slice(1)}`;
+  }
+  if (/^\+?254[71]\d{8}$/.test(cleaned)) {
+    return cleaned.startsWith('+') ? cleaned.slice(1) : cleaned;
+  }
+  return null;
+}
+
+function validateKenyanPhoneField(input) {
+  const raw = String(input?.value || '').trim();
+  if (!raw) {
+    return { valid: false, message: 'Enter a Kenyan mobile number (e.g. 0712345678 or +254712345678).' };
+  }
+  const normalized = normalizeKenyanMobile(raw);
+  if (!normalized) {
+    return {
+      valid: false,
+      message: 'Use a valid Kenyan mobile format: 07XXXXXXXX, 01XXXXXXXX, +2547XXXXXXXX, +2541XXXXXXXX, 2547XXXXXXXX, or 2541XXXXXXXX.'
+    };
+  }
+  return { valid: true, value: normalized };
+}
+
+function validateNetworkAmountField(input) {
+  const raw = String(input?.value || '').trim();
+  if (!raw) {
+    return { valid: false, message: 'Enter an amount in KSh (1 to 70,000).' };
+  }
+  const amount = Number(raw);
+  if (!Number.isInteger(amount) || amount < 1 || amount > 70000) {
+    return { valid: false, message: 'Amount must be a whole number between KSh 1 and KSh 70,000.' };
+  }
+  return { valid: true, value: amount };
+}
+
+function setFieldValidationState(input, errorMessage) {
+  if (!input) return;
+  const errorId = input.dataset.error;
+  const errorEl = errorId ? document.getElementById(errorId) : null;
+  const describedBy = (input.getAttribute('aria-describedby') || '')
+    .split(/\s+/)
+    .filter(id => id && id !== errorId);
+
+  if (errorMessage) {
+    input.classList.add('is-invalid');
+    input.setAttribute('aria-invalid', 'true');
+    input.setCustomValidity(errorMessage);
+    if (errorEl) {
+      errorEl.textContent = errorMessage;
+      errorEl.hidden = false;
+      describedBy.push(errorId);
+    }
+  } else {
+    input.classList.remove('is-invalid');
+    input.setAttribute('aria-invalid', 'false');
+    input.setCustomValidity('');
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.hidden = true;
+    }
+  }
+
+  if (describedBy.length) {
+    input.setAttribute('aria-describedby', describedBy.join(' '));
+  } else {
+    input.removeAttribute('aria-describedby');
+  }
+}
+
+function setupCheckoutFieldController({ payingInput, receivingInput, amountInput, sameButton }) {
+  let sameNumberEnabled = false;
+  const touched = new WeakSet();
+
+  const updateSameButtonUi = () => {
+    if (!sameButton) return;
+    sameButton.setAttribute('aria-pressed', String(sameNumberEnabled));
+    sameButton.classList.toggle('is-active', sameNumberEnabled);
+    const badge = sameButton.querySelector('.network-same-number-badge');
+    if (badge) {
+      badge.textContent = sameNumberEnabled ? 'On' : 'Off';
+    } else {
+      sameButton.textContent = sameNumberEnabled ? 'Same Number: On' : 'Same Number';
+    }
+  };
+
+  const reset = () => {
+    sameNumberEnabled = false;
+    updateSameButtonUi();
+    [payingInput, receivingInput, amountInput].forEach(el => {
+      if (!el) return;
+      touched.delete(el);
+      setFieldValidationState(el, '');
+    });
+  };
+
+  const bindField = (input, validator) => {
+    if (!input) return;
+    input.setAttribute('aria-invalid', 'false');
+    input.addEventListener('blur', () => {
+      if (!touched.has(input) && !input.value.trim()) return;
+      const result = validator(input);
+      setFieldValidationState(input, result.valid ? '' : result.message);
+    });
+    input.addEventListener('input', () => {
+      touched.add(input);
+      if (input.getAttribute('aria-invalid') === 'true') {
+        const result = validator(input);
+        if (result.valid) setFieldValidationState(input, '');
+      }
+    });
+  };
+
+  bindField(payingInput, validateKenyanPhoneField);
+  bindField(receivingInput, validateKenyanPhoneField);
+  bindField(amountInput, validateNetworkAmountField);
+
+  sameButton?.addEventListener('click', () => {
+    sameNumberEnabled = !sameNumberEnabled;
+    updateSameButtonUi();
+    if (sameNumberEnabled && payingInput && receivingInput) {
+      if (payingInput.value.trim()) {
+        receivingInput.value = payingInput.value;
+      } else if (receivingInput.value.trim()) {
+        payingInput.value = receivingInput.value;
+      }
+      if (receivingInput.getAttribute('aria-invalid') === 'true') {
+        const res = validateKenyanPhoneField(receivingInput);
+        if (res.valid) setFieldValidationState(receivingInput, '');
+      }
+      if (payingInput.getAttribute('aria-invalid') === 'true') {
+        const res = validateKenyanPhoneField(payingInput);
+        if (res.valid) setFieldValidationState(payingInput, '');
+      }
+    }
+  });
+
+  payingInput?.addEventListener('input', () => {
+    if (!sameNumberEnabled || !receivingInput) return;
+    receivingInput.value = payingInput.value;
+    if (receivingInput.getAttribute('aria-invalid') === 'true') {
+      const res = validateKenyanPhoneField(receivingInput);
+      if (res.valid) setFieldValidationState(receivingInput, '');
+    }
+  });
+
+  receivingInput?.addEventListener('input', () => {
+    if (!sameNumberEnabled || !payingInput) return;
+    if (!payingInput.value.trim() && receivingInput.value.trim()) {
+      payingInput.value = receivingInput.value;
+      return;
+    }
+    if (receivingInput.value !== payingInput.value) {
+      sameNumberEnabled = false;
+      updateSameButtonUi();
+    }
+  });
+
+  return { reset, isSameNumberEnabled: () => sameNumberEnabled };
+}
+
+async function pollMpesaStatus(checkoutRequestId, status, submitButton) {
+  for (let attempt = 0; attempt < 24; attempt += 1) {
+    await new Promise(resolve => window.setTimeout(resolve, 5000));
+    try {
+      const response = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
+      const transaction = await response.json();
+      if (transaction.status === 'SUCCESS') {
+        status.textContent = `Payment received${transaction.receipt ? ` — receipt ${transaction.receipt}` : ''}.`;
+        status.dataset.state = 'success';
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        return;
+      }
+      if (transaction.status === 'FAILED') {
+        status.textContent = transaction.resultDescription || 'Payment was not completed.';
+        status.dataset.state = 'error';
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+        return;
+      }
+    } catch (error) {
+      console.error('Could not check M-Pesa payment status:', error);
+    }
+  }
+  status.textContent = 'Payment is still pending. If approved, wait for the confirmation SMS.';
+  status.dataset.state = 'pending';
+  submitButton.disabled = false;
+  submitButton.removeAttribute('aria-busy');
+}
+
+async function submitMpesaCheckout({ payingInput, receivingInput, amountInput, status, submitButton, bundle }) {
+  const payingCheck = validateKenyanPhoneField(payingInput);
+  const receivingCheck = validateKenyanPhoneField(receivingInput);
+  const amountCheck = validateNetworkAmountField(amountInput);
+
+  setFieldValidationState(payingInput, payingCheck.valid ? '' : payingCheck.message);
+  setFieldValidationState(receivingInput, receivingCheck.valid ? '' : receivingCheck.message);
+  setFieldValidationState(amountInput, amountCheck.valid ? '' : amountCheck.message);
+
+  const firstInvalid = [
+    [payingCheck, payingInput],
+    [receivingCheck, receivingInput],
+    [amountCheck, amountInput]
+  ].find(([check]) => !check.valid);
+
+  if (firstInvalid) {
+    status.textContent = firstInvalid[0].message;
+    status.dataset.state = 'error';
+    firstInvalid[1]?.focus();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.setAttribute('aria-busy', 'true');
+  status.textContent = 'Sending the M-Pesa payment prompt...';
+  status.dataset.state = 'pending';
+
+  try {
+    const response = await fetch('/api/mpesa/stk-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        phone: payingCheck.value,
+        payingPhone: payingCheck.value,
+        receivingPhone: receivingCheck.value,
+        amount: amountCheck.value,
+        bundle
+      })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      status.textContent = result.message || 'Could not start the M-Pesa payment.';
+      status.dataset.state = 'error';
+      submitButton.disabled = false;
+      submitButton.removeAttribute('aria-busy');
+      return;
+    }
+
+    status.textContent = result.message || 'Check your phone and enter your M-Pesa PIN.';
+    status.dataset.state = 'pending';
+    if (result.checkoutRequestId) {
+      pollMpesaStatus(result.checkoutRequestId, status, submitButton);
+    } else {
+      submitButton.disabled = false;
+      submitButton.removeAttribute('aria-busy');
+    }
+  } catch (error) {
+    console.error('Could not submit M-Pesa payment:', error);
+    status.textContent = 'Could not connect to the payment service.';
+    status.dataset.state = 'error';
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+  }
+}
+
+let networkDialogController = null;
+
 function initNetworkOfferLinks() {
   document.querySelectorAll('.network-offer-list li').forEach(row => {
     const name = row.querySelector('span')?.textContent.trim();
@@ -53,16 +313,20 @@ function initNetworkOfferLinks() {
       const dialog = document.getElementById('networkCheckoutDialog');
       if (dialog && typeof dialog.showModal === 'function') {
         document.getElementById('networkDialogBundleName').textContent = `${name}${validity ? ` · ${validity}` : ''}`;
-        document.getElementById('networkDialogAmount').textContent = `KSh ${Number(amount).toLocaleString('en-KE')}`;
         const form = document.getElementById('networkDialogCheckoutForm');
         form.dataset.bundle = `${name}${validity ? ` - ${validity}` : ''}`;
-        form.dataset.amount = amount;
+        const payingInput = document.getElementById('networkDialogPayingPhone');
+        const receivingInput = document.getElementById('networkDialogReceivingPhone');
+        const amountInput = document.getElementById('networkDialogAmountInput');
         const status = document.getElementById('networkDialogStatus');
         status.textContent = '';
         delete status.dataset.state;
-        document.getElementById('networkDialogPhone').value = '';
+        if (payingInput) payingInput.value = '';
+        if (receivingInput) receivingInput.value = '';
+        if (amountInput) amountInput.value = amount;
+        networkDialogController?.reset();
         dialog.showModal();
-        document.getElementById('networkDialogPhone').focus();
+        payingInput?.focus();
         return;
       }
       const params = new URLSearchParams({
@@ -92,75 +356,30 @@ function initNetworkCheckoutPrompt() {
     if (event.target === dialog) dialog.close();
   });
 
+  const payingInput = document.getElementById('networkDialogPayingPhone');
+  const receivingInput = document.getElementById('networkDialogReceivingPhone');
+  const amountInput = document.getElementById('networkDialogAmountInput');
+  const sameButton = document.getElementById('networkDialogSameNumber');
   const status = document.getElementById('networkDialogStatus');
   const submitButton = document.getElementById('networkDialogSubmit');
 
-  async function pollStatus(checkoutRequestId) {
-    for (let attempt = 0; attempt < 24; attempt += 1) {
-      await new Promise(resolve => window.setTimeout(resolve, 5000));
-      try {
-        const response = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
-        const transaction = await response.json();
-        if (transaction.status === 'SUCCESS') {
-          status.textContent = `Payment received${transaction.receipt ? ` — receipt ${transaction.receipt}` : ''}.`;
-          status.dataset.state = 'success';
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-          return;
-        }
-        if (transaction.status === 'FAILED') {
-          status.textContent = transaction.resultDescription || 'Payment was not completed.';
-          status.dataset.state = 'error';
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-          return;
-        }
-      } catch (error) {
-        console.error('Could not check M-Pesa payment status:', error);
-      }
-    }
-    status.textContent = 'Payment is still pending. If approved, wait for the confirmation SMS.';
-    status.dataset.state = 'pending';
-    submitButton.disabled = false;
-    submitButton.removeAttribute('aria-busy');
-  }
+  networkDialogController = setupCheckoutFieldController({
+    payingInput,
+    receivingInput,
+    amountInput,
+    sameButton
+  });
 
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    const phone = new FormData(form).get('phone');
-    submitButton.disabled = true;
-    submitButton.setAttribute('aria-busy', 'true');
-    status.textContent = 'Sending the M-Pesa payment prompt...';
-    status.dataset.state = 'pending';
-
-    try {
-      const response = await fetch('/api/mpesa/stk-push', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          phone,
-          amount: form.dataset.amount,
-          bundle: form.dataset.bundle
-        })
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        status.textContent = result.message || 'Could not start the M-Pesa payment.';
-        status.dataset.state = 'error';
-        submitButton.disabled = false;
-        submitButton.removeAttribute('aria-busy');
-        return;
-      }
-      status.textContent = result.message || 'Check your phone and enter your M-Pesa PIN.';
-      status.dataset.state = 'pending';
-      if (result.checkoutRequestId) pollStatus(result.checkoutRequestId);
-    } catch (error) {
-      console.error('Could not submit M-Pesa payment:', error);
-      status.textContent = 'Could not connect to the payment service.';
-      status.dataset.state = 'error';
-      submitButton.disabled = false;
-      submitButton.removeAttribute('aria-busy');
-    }
+    submitMpesaCheckout({
+      payingInput,
+      receivingInput,
+      amountInput,
+      status,
+      submitButton,
+      bundle: form.dataset.bundle || 'RynCorp Internet Bundle'
+    });
   });
 }
 
@@ -172,102 +391,33 @@ function initNetworkCheckout() {
   const bundle = params.get('bundle') || 'RynCorp Internet Bundle';
   const amount = params.get('amount') || '';
   document.getElementById('checkoutBundleName').textContent = bundle;
-  document.getElementById('mpesaAmount').value = amount;
 
   const payingInput = document.getElementById('payingPhone');
   const receivingInput = document.getElementById('receivingPhone');
-  const sameNumberButton = document.getElementById('sameNumberButton');
+  const amountInput = document.getElementById('mpesaAmount');
+  const sameButton = document.getElementById('sameNumberButton');
+  const status = document.getElementById('mpesaPaymentStatus');
+  const submitButton = document.getElementById('mpesaSubmitButton');
 
-  function normalizeKenyanPhone(value) {
-    const digits = String(value || '').replace(/\D/g, '');
-    if (digits.startsWith('254') && digits.length === 12) return digits;
-    if (digits.startsWith('0') && digits.length === 10) return `254${digits.slice(1)}`;
-    if ((digits.startsWith('7') || digits.startsWith('1')) && digits.length === 9) return `254${digits}`;
-    return digits;
-  }
+  if (amountInput) amountInput.value = amount;
 
-  let sameNumberEnabled = false;
-  sameNumberButton?.addEventListener('click', () => {
-    sameNumberEnabled = !sameNumberEnabled;
-    sameNumberButton.textContent = sameNumberEnabled ? 'Same Number: On' : 'Same Number';
-    if (sameNumberEnabled) {
-      if (!payingInput.value && receivingInput.value) payingInput.value = receivingInput.value;
-      else receivingInput.value = payingInput.value;
-    }
+  setupCheckoutFieldController({
+    payingInput,
+    receivingInput,
+    amountInput,
+    sameButton
   });
-  payingInput?.addEventListener('input', () => { if (sameNumberEnabled) receivingInput.value = payingInput.value; });
-  receivingInput?.addEventListener('input', () => { if (sameNumberEnabled) payingInput.value = receivingInput.value; });
 
-  async function pollStatus(checkoutRequestId) {
-    for (let attempt = 0; attempt < 24; attempt += 1) {
-      await new Promise(resolve => window.setTimeout(resolve, 5000));
-      try {
-        const result = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
-        const transaction = await result.json();
-        if (transaction.status === 'SUCCESS') {
-          status.textContent = `Payment received${transaction.receipt ? ` — receipt ${transaction.receipt}` : ''}.`;
-          status.dataset.state = 'success';
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-          return;
-        }
-        if (transaction.status === 'FAILED') {
-          status.textContent = transaction.resultDescription || 'Payment was not completed.';
-          status.dataset.state = 'error';
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-          return;
-        }
-      } catch (error) {
-        console.error('Could not check M-Pesa payment status:', error);
-      }
-    }
-    status.textContent = 'Payment is still pending. If approved, wait for the confirmation SMS.';
-    status.dataset.state = 'pending';
-    submitButton.disabled = false;
-    submitButton.removeAttribute('aria-busy');
-  }
-
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    const formData = new FormData(form);
-    submitButton.disabled = true;
-    submitButton.setAttribute('aria-busy', 'true');
-    status.textContent = 'Sending the M-Pesa payment prompt...';
-    status.dataset.state = 'pending';
-
-    try {
-      const payingPhone = normalizeKenyanPhone(formData.get('payingPhone'));
-      const receivingPhone = normalizeKenyanPhone(formData.get('receivingPhone'));
-      const response = await fetch('/api/mpesa/stk-push', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          phone: payingPhone,
-          receivingPhone,
-          amount: formData.get('amount'),
-          bundle
-        })
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        status.textContent = result.message || 'Could not start the M-Pesa payment.';
-        status.dataset.state = 'error';
-        submitButton.disabled = false;
-        submitButton.removeAttribute('aria-busy');
-        return;
-      }
-
-      status.textContent = result.message || 'Check your phone and enter your M-Pesa PIN.';
-      status.dataset.state = 'pending';
-      if (result.checkoutRequestId) pollStatus(result.checkoutRequestId);
-    } catch (error) {
-      console.error('Could not submit M-Pesa payment:', error);
-      status.textContent = 'Could not connect to the payment service.';
-      status.dataset.state = 'error';
-      submitButton.disabled = false;
-      submitButton.removeAttribute('aria-busy');
-    }
+    submitMpesaCheckout({
+      payingInput,
+      receivingInput,
+      amountInput,
+      status,
+      submitButton,
+      bundle
+    });
   });
 
   const voucherForm = document.getElementById('voucherLoginForm');
