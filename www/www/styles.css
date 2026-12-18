@@ -8993,3 +8993,13 @@ input[type="range"] {
     transition: none;
   }
 }
+
+/* == Floating nav: strip removed, controls float (added) == */
+.navbar, .founder-navbar, .wifi-hidden-navbar, .wifi-installation-page-header, .wifi-help-header, .wifi-offers-heading,
+.navbar.scrolled, .founder-navbar.scrolled, .wifi-hidden-navbar.scrolled, .wifi-installation-page-header.scrolled, .wifi-help-header.scrolled, .wifi-offers-heading.scrolled {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
