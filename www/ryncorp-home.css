@@ -1873,3 +1873,7 @@ a {
   margin-bottom: 0.25rem;
 }
 .web-plans-fallback.show { display: block; }
+
+/* == Fallback contact link styling (added) == */
+.web-plans-fallback a { color: #E7BD61; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; transition: color 0.25s ease; }
+.web-plans-fallback a:hover { color: #F7E8BD; }

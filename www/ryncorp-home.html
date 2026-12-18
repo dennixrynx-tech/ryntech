@@ -605,7 +605,7 @@
         <img src="images/webdev-plans-2026.jpg" alt="RynCorp Innovatives - Web Development Plans & Pricing 2026-2027" class="web-plans-img">
         <div class="web-plans-fallback" id="webPlansFallback">
             <p><strong>Plans flyer couldn't load right now.</strong></p>
-            <p>No worries - tap Contact Us below and we'll send you the full plans &amp; pricing instantly.</p>
+            <p>No worries - <a href="#" id="fallbackContactLink">Contact Us</a> and we'll send you the full plans &amp; pricing instantly.</p>
         </div>
         <button type="button" class="contact-us-tile-btn" id="openContactTile">Contact Us</button>
     </div>
@@ -645,6 +645,14 @@
 (function () {
     var img = document.querySelector(".web-plans-img");
     var fb = document.querySelector(".web-plans-fallback");
+        var fl = document.getElementById("fallbackContactLink");
+    var cTile = document.getElementById("contactTileModal");
+    var pTile = document.getElementById("webPlansModal");
+    if (fl && cTile && pTile) fl.addEventListener("click", function (e) {
+        e.preventDefault();
+        pTile.classList.remove("open"); pTile.setAttribute("aria-hidden", "true");
+        cTile.classList.add("open"); cTile.setAttribute("aria-hidden", "false");
+    });
     if (!img) return;
     function showFallback() { if (fb) fb.classList.add("show"); img.classList.add("plans-failed"); }
     if (img.complete) {
