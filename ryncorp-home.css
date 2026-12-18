@@ -1934,3 +1934,29 @@ a {
 .contact-tile-btn { border-radius: 999px; }
 .contact-tile-btn i { width: 22px; font-size: 20px; text-align: center; }
 .contact-tile-btn svg { width: 22px; height: 22px; }
+
+/* == Contact tile: circular icon buttons, one row (added) == */
+.contact-tile-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+.contact-tile-btn {
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  flex: none;
+}
+.contact-tile-btn i, .contact-tile-btn svg { width: 26px; height: 26px; font-size: 24px; }
+/* labels stay for screen readers, hidden visually like the reference row */
+.contact-tile-btn span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
