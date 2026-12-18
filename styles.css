@@ -9215,7 +9215,7 @@ input[type="range"] {
 /* == Slow welcome heading animation (added) == */
 .rync-home-inner > h1,
 .rync-home-inner > h1 span {
-  animation: welcomeGlow 17.5s ease-in-out infinite;
+  animation: welcomeGlow 7s ease-in-out infinite;
 }
 @keyframes welcomeGlow {
   0%, 100% { text-shadow: 0 3px 18px rgba(0, 0, 0, 0.52); }
