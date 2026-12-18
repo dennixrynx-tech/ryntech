@@ -1909,3 +1909,19 @@ a {
   max-width: 68ch;
   margin: 0;
 }
+
+/* == Ecosystem 2x2 grid (added) == */
+.quick-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+}
+.quick-routes li {
+  display: flex;
+  flex-direction: column;
+}
+.quick-routes a { flex: 1; }
+@media (max-width: 639px) {
+  .quick-routes { grid-template-columns: minmax(0, 1fr); }
+}
