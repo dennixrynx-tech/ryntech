@@ -1821,8 +1821,7 @@ a {
   line-height: 1.75;
 }
 @media (min-width: 1024px) {
-  .ecosystem-container .ecosystem-card:nth-of-type(4),
-  .ecosystem-container .ecosystem-card:nth-child(4) {
+  .ecosystem-container .card:nth-child(4) {
     transform: translateX(2.5rem);
     transition: transform 0.4s ease;
   }
