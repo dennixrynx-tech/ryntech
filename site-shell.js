@@ -31,8 +31,8 @@
       } else {
         const sunIcon = button.querySelector('.fa-sun');
         const moonIcon = button.querySelector('.fa-moon');
-        if (sunIcon) sunIcon.hidden = isLight;
-        if (moonIcon) moonIcon.hidden = !isLight;
+        if (sunIcon) sunIcon.hidden = !isLight;
+        if (moonIcon) moonIcon.hidden = isLight;
       }
     });
   }
