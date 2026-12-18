@@ -1814,3 +1814,16 @@ a {
     top: auto;
   }
 }
+
+/* == About/Mission/Vision copy size + 4th ecosystem card offset (added) == */
+.about-vision-card p {
+  font-size: 1.18rem;
+  line-height: 1.75;
+}
+@media (min-width: 1024px) {
+  .ecosystem-container .ecosystem-card:nth-of-type(4),
+  .ecosystem-container .ecosystem-card:nth-child(4) {
+    transform: translateX(2.5rem);
+    transition: transform 0.4s ease;
+  }
+}
