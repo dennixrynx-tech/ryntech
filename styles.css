@@ -8537,7 +8537,7 @@ input[type="range"] {
 .rync-title-letter {
   display: inline-block;
   will-change: transform;
-  animation: ryncTitleLens 2.4s ease-in-out infinite;
+  animation: ryncTitleLens 6s ease-in-out infinite;
 }
 
 @keyframes ryncTitleLens {
