@@ -603,6 +603,10 @@
     <div class="dev-quote-modal-card web-plans-card">
         <button type="button" class="dev-quote-modal-close" data-close-modal aria-label="Close">&times;</button>
         <img src="images/webdev-plans-2026.jpg" alt="RynCorp Innovatives - Web Development Plans & Pricing 2026-2027" class="web-plans-img">
+        <div class="web-plans-fallback" id="webPlansFallback">
+            <p><strong>Plans flyer couldn't load right now.</strong></p>
+            <p>No worries - tap Contact Us below and we'll send you the full plans &amp; pricing instantly.</p>
+        </div>
         <button type="button" class="contact-us-tile-btn" id="openContactTile">Contact Us</button>
     </div>
 </div>
@@ -635,6 +639,20 @@
         if (bd) bd.addEventListener("click", function () { closeM(m); });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeM(plans); closeM(contact); } });
+})();
+</script>
+<script>
+(function () {
+    var img = document.querySelector(".web-plans-img");
+    var fb = document.querySelector(".web-plans-fallback");
+    if (!img) return;
+    function showFallback() { if (fb) fb.classList.add("show"); img.classList.add("plans-failed"); }
+    if (img.complete) {
+        if (img.naturalWidth === 0) showFallback(); else img.classList.add("plans-loaded");
+    } else {
+        img.addEventListener("load", function () { img.classList.add("plans-loaded"); });
+        img.addEventListener("error", showFallback);
+    }
 })();
 </script>
 </body>

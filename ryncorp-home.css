@@ -1850,3 +1850,26 @@ a {
 .contact-tile-btn.mail { background: #d9483b; }
 .contact-tile-btn.telegram { background: #229ed9; }
 .contact-tile-btn.whatsapp { background: #1faa53; }
+
+/* == Plans flyer loading + fallback states (added) == */
+.web-plans-img {
+  min-height: 220px;
+  background: linear-gradient(110deg, rgba(231, 189, 97, 0.08) 30%, rgba(231, 189, 97, 0.2) 50%, rgba(231, 189, 97, 0.08) 70%);
+  background-size: 200% 100%;
+  animation: plansShimmer 1.4s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.web-plans-img.plans-loaded { opacity: 1; min-height: 0; animation: none; background: none; }
+.web-plans-img.plans-failed { display: none; }
+@keyframes plansShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.web-plans-fallback {
+  display: none;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border: 1px dashed rgba(231, 189, 97, 0.45);
+  border-radius: 12px;
+  color: rgba(255, 248, 232, 0.9);
+  margin-bottom: 0.25rem;
+}
+.web-plans-fallback.show { display: block; }
