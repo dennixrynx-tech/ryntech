@@ -570,7 +570,7 @@
     if (devQuoteBtn && devQuoteModal) {
       devQuoteBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        devQuoteModal.classList.add('open');
+        var wpm = document.getElementById('webPlansModal'); if (wpm) { wpm.classList.add('open'); wpm.setAttribute('aria-hidden', 'false'); }
         devQuoteModal.setAttribute('aria-hidden', 'false');
       });
       devQuoteModal.querySelector('.dev-quote-modal-close').addEventListener('click', () => {

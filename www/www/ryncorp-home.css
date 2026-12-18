@@ -1834,3 +1834,19 @@ a {
     transition: padding-left 0.4s ease;
   }
 }
+
+/* == Web dev plans + contact tiles (added) == */
+.web-plans-card { max-width: min(880px, 92vw); max-height: 90vh; overflow: auto; padding: 1rem 1rem 1.25rem; }
+.web-plans-img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid rgba(231, 189, 97, 0.35); }
+.contact-us-tile-btn { display: block; width: 100%; margin-top: 0.9rem; padding: 0.85rem 1rem; border: none; border-radius: 999px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; font-weight: 700; font-size: 1.05rem; text-align: center; cursor: pointer; transition: filter 0.25s ease, transform 0.25s ease; }
+.contact-us-tile-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.contact-tile-card { max-width: min(430px, 92vw); }
+.contact-tile-sub { color: rgba(255, 248, 232, 0.75); }
+.contact-tile-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1.1rem; }
+.contact-tile-btn { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.9rem 0.8rem; border-radius: 14px; color: #ffffff; font-weight: 700; text-decoration: none; transition: filter 0.25s ease, transform 0.25s ease; }
+.contact-tile-btn svg { width: 22px; height: 22px; flex: none; }
+.contact-tile-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.contact-tile-btn.truecaller { background: #0f7ae5; }
+.contact-tile-btn.mail { background: #d9483b; }
+.contact-tile-btn.telegram { background: #229ed9; }
+.contact-tile-btn.whatsapp { background: #1faa53; }
