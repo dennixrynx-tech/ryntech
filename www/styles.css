@@ -8993,39 +8993,3 @@ input[type="range"] {
     transition: none;
   }
 }
-
-/* == Snake runner around hero text (added) == */
-.rync-home-hero { position: relative; }
-.rync-home-inner { position: relative; z-index: 1; }
-.snake-track {
-  position: absolute;
-  left: 3%;
-  right: 3%;
-  top: 11%;
-  bottom: 5%;
-  width: 94%;
-  height: 84%;
-  pointer-events: none;
-  z-index: 0;
-}
-.snake-field {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.9);
-  stroke-width: 1.6;
-  vector-effect: non-scaling-stroke;
-}
-.snake-run {
-  fill: none;
-  stroke: url(#snakeGrad);
-  stroke-width: 5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 5px rgba(255, 80, 40, 0.6));
-  animation: snakeLap 9s linear infinite;
-}
-/* Snake does one lap in ~5s, then pauses for ~4s before running again */
-@keyframes snakeLap {
-  0%   { stroke-dashoffset: 0; }
-  55%  { stroke-dashoffset: -100; }
-  100% { stroke-dashoffset: -100; }
-}
