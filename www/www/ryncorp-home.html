@@ -669,5 +669,27 @@
     }
 })();
 </script>
+<script>
+/* App deep links: try the native app first, fall back to the web page */
+(function () {
+    var map = [
+        { sel: ".contact-tile-btn.whatsapp", app: "whatsapp://send?phone=254715990127&text=Hello%20RynCorp%2C%20I%20need%20a%20website", web: "https://wa.me/254715990127?text=Hello%20RynCorp%2C%20I%20need%20a%20website" },
+        { sel: ".contact-tile-btn.telegram", app: "tg://resolve?domain=rynrynk", web: "https://t.me/rynrynk" }
+    ];
+    map.forEach(function (m) {
+        var a = document.querySelector(m.sel);
+        if (!a || a.dataset.appBound) return;
+        a.dataset.appBound = "1";
+        a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var t0 = Date.now();
+            window.location.href = m.app;
+            setTimeout(function () {
+                if (!document.hidden && Date.now() - t0 < 2500) window.open(m.web, "_blank", "noopener");
+            }, 1500);
+        });
+    });
+})();
+</script>
 </body>
 </html>
