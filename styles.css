@@ -9186,3 +9186,17 @@ input[type="range"] {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+/* == Bigger portfolio link + blue primary button (added) == */
+.rync-home-portfolio-link {
+  font-size: 1.08rem;
+}
+.rync-home-primary {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+.rync-home-primary:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+}
