@@ -9018,3 +9018,19 @@ input[type="range"] {
 .rync-home-primary:hover {
   background: linear-gradient(135deg, #2563eb, #1e40af) !important;
 }
+
+/* == View RynCorp Home link hover animation (added) == */
+.rync-home-portfolio-link {
+  cursor: pointer;
+  transition: color 0.25s ease, text-underline-offset 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+}
+.rync-home-portfolio-link:hover {
+  color: #E7BD61;
+  text-underline-offset: 6px;
+  transform: translateY(-2px);
+  text-shadow: 0 0 12px rgba(231, 189, 97, 0.45);
+}
+.rync-home-portfolio-link:active {
+  transform: translateY(0);
+  color: #F7E8BD;
+}
