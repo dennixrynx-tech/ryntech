@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: ryntech
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: MPESA_ENV
+        value: production
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_BUSINESS_SHORT_CODE
+        value: "1461905"
+      - key: MPESA_TILL_NUMBER
+        value: "1944467"
+      - key: MPESA_PARTY_B
+        value: "1944467"
+      - key: MPESA_TRANSACTION_TYPE
+        value: CustomerBuyGoodsOnline
+      - key: MPESA_CALLBACK_URL
+        sync: false
+      - key: MPESA_ACCOUNT_REFERENCE
+        value: RYNCORP
+      - key: MPESA_TRANSACTION_DESC
+        value: RynCorp Network Solutions
