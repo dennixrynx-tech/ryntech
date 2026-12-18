@@ -1925,3 +1925,12 @@ a {
 @media (max-width: 639px) {
   .quick-routes { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* == Pane readability + quote-btn hover + rounded contact buttons (added) == */
+.fold-panel p { font-size: 1.08rem; line-height: 1.75; }
+.fold-quote-btn { cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease; }
+.fold-quote-btn:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.fold-quote-btn:active { transform: translateY(0); filter: brightness(0.95); }
+.contact-tile-btn { border-radius: 999px; }
+.contact-tile-btn i { width: 22px; font-size: 20px; text-align: center; }
+.contact-tile-btn svg { width: 22px; height: 22px; }
