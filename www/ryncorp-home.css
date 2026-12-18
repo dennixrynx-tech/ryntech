@@ -1822,7 +1822,7 @@ a {
 }
 @media (min-width: 1024px) {
   .ecosystem-container .quick-routes li:nth-child(4) {
-    transform: translateX(4rem);
+    transform: none;
     transition: transform 0.4s ease;
   }
 }
