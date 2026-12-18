@@ -691,5 +691,32 @@
     });
 })();
 </script>
+<script>
+/* Truecaller deep link cascade: app, then phone dialer, then web */
+(function () {
+    var a = document.querySelector(".contact-tile-btn.truecaller");
+    if (!a || a.dataset.tcBound) return;
+    a.dataset.tcBound = "1";
+    var steps = [
+        "truecaller://search/254715990127",
+        "tel:+254715990127",
+        "https://www.truecaller.com/search/ke/254715990127"
+    ];
+    a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var i = 0;
+        function next() {
+            if (i >= steps.length) return;
+            var url = steps[i++];
+            var t0 = Date.now();
+            window.location.href = url;
+            setTimeout(function () {
+                if (!document.hidden && Date.now() - t0 < 2500) next();
+            }, 1500);
+        }
+        next();
+    });
+})();
+</script>
 </body>
 </html>
