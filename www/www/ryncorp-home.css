@@ -1877,3 +1877,35 @@ a {
 /* == Fallback contact link styling (added) == */
 .web-plans-fallback a { color: #E7BD61; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; transition: color 0.25s ease; }
 .web-plans-fallback a:hover { color: #F7E8BD; }
+
+/* == Ecosystem clean arrangement (added) == */
+/* 1) uniform stack: kill the diagonal stagger on all four tiles */
+.quick-routes li:nth-child(1),
+.quick-routes li:nth-child(2),
+.quick-routes li:nth-child(3),
+.quick-routes li:nth-child(4) { margin-left: 0; }
+
+/* neutralize the earlier 2rem text indent so every tile reads identically */
+.ecosystem-container .quick-routes li:nth-child(4) a > div { padding-left: 0; }
+
+/* 2) full-width tiles, equal height, consistent padding */
+.quick-routes a {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.05rem 1.35rem;
+}
+
+/* 3) fold panes match the tile width exactly */
+.fold-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+.fold-panel.open { max-height: 340px; }
+
+/* 4) pane statements share one clean reading measure, left-aligned */
+.fold-panel p {
+  text-align: left;
+  max-width: 68ch;
+  margin: 0;
+}
