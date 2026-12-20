@@ -3,230 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Founder Profile — Dennis Kimutai Korir (Ryn), BSc Electrical &amp; Electronics Engineering (Heavy Current Option), Full-Stack Developer &amp; Founder of Ryncorp Innovatives." />
-  <meta property="og:type" content="profile" />
-  <meta property="og:title" content="Dennis Kimutai Korir (Ryn) | Founder &amp; Electrical Engineer" />
-  <meta property="og:description" content="BSc Electrical &amp; Electronics Engineering (Heavy Current Option), Full-Stack Developer &amp; Founder of Ryncorp Innovatives." />
-  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png" />
-  <meta property="og:url" content="https://ryntech.onrender.com/founder" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dennis Kimutai Korir (Ryn) | Founder &amp; Electrical Engineer" />
-  <meta name="twitter:description" content="BSc Electrical &amp; Electronics Engineering (Heavy Current Option), Full-Stack Developer &amp; Founder of Ryncorp Innovatives." />
-  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png" />
-  <title>Dennis Kimutai Korir (Ryn) | Founder Profile</title>
+  <meta name="description" content="Meet Dennis Kimutai, founder of RyñCorp Innovatives, and explore his electrical engineering journey, projects, goals, and contact details." />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Founder Profile | Ryncorp Innovatives">
+  <meta property="og:description" content="Meet the founder of Ryncorp Innovatives and explore his electrical engineering journey, industrial experience, and projects.">
+  <meta property="og:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <meta property="og:url" content="https://ryntech.onrender.com/founder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Founder Profile | Ryncorp Innovatives">
+  <meta name="twitter:description" content="Electrical engineering, industrial experience, and project work from Ryncorp Innovatives' founder.">
+  <meta name="twitter:image" content="https://ryntech.onrender.com/images/ryncorp-og-banner.png">
+  <title>Founder | RyñCorp Innovatives</title>
   <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png" />
+  <link rel="stylesheet" href="ryncorp-home.css?v=portrait-centered-20261204" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="ryncorp-home.css" />
   <link rel="stylesheet" href="site-shell.css" />
   <script src="site-shell.js"></script>
 </head>
-<body class="founder-page">
-  <header class="navbar">
+<body>
+  <header class="navbar founder-navbar">
     <div class="container nav-inner">
       <a href="ryncorp-home.html" class="brand">
         <img src="images/RYNCORPLOGO.png" alt="Ryncorp Innovatives" class="brand-mark" />
         <span class="brand-text">RYNCORP <strong>INNOVATIVES</strong></span>
       </a>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+        </button>
+      </div>
     </div>
   </header>
-
-  <a href="ryncorp-home.html" class="founder-back-button">
-    <span aria-hidden="true">&#8592;</span> Back to Ryncorp Home
-  </a>
+  <a href="ryncorp-home.html" class="founder-back-button">← Back to Ryncorp Home</a>
 
   <main class="founder-main">
-    <!-- 1. Bio & Specialization Header -->
-    <section class="founder-hero" aria-labelledby="founderTitle">
-      <div class="founder-hero-copy">
-        <span class="eyebrow">FOUNDER PROFILE</span>
-        <h1 id="founderTitle">Dennis Kimutai Korir <span class="founder-alias">(Ryn)</span></h1>
-        <p class="founder-headline">
-          BSc Electrical &amp; Electronics Engineering (Heavy Current Option), Full-Stack Developer &amp; Founder of Ryncorp Innovatives
-        </p>
-        <p class="founder-bio">
-          Heavy-current and high-voltage fault discipline—where every interlock, protection margin, and sequence must hold under load—directly strengthens how I architect software systems, REST APIs, and automated workflows.
-        </p>
-        <div class="founder-focus-strip" aria-label="Availability and focus areas">
-          <span>Utility &amp; Plant Engineering</span>
-          <span>Graduate / Internship Tracks</span>
-          <span>Technical Consulting</span>
-          <span>Nakuru &amp; Remote</span>
+    <div class="container founder-content">
+      <section class="founder-chapter founder-identity" aria-labelledby="identityTitle">
+        <div class="founder-identity-copy">
+          <span class="eyebrow">CHAPTER 01 · ENGINEERING IDENTITY &amp; JOURNEY</span>
+          <h1 id="identityTitle">Building where power meets software.</h1>
+          <p class="founder-role">Dennis Kimutai · Founder of RyñCorp Innovatives · Electrical &amp; Electronics Engineer</p>
+          <p>
+            I am an electrical and electronics engineer specializing in heavy-current systems, building at the
+            intersection of dependable power infrastructure and practical software automation. My work brings
+            industrial electrical engineering together with digital platforms that solve everyday infrastructure needs.
+          </p>
+          <ul class="founder-highlights">
+            <li>Focus areas: power systems, motor control, automation, and full-stack applications.</li>
+            <li>Building RyñCorp services for resilient industry and accessible community connectivity.</li>
+          </ul>
         </div>
-      </div>
-
-      <button type="button" class="founder-portrait-link" id="founderPortraitBtn" aria-haspopup="dialog" aria-controls="founderPortraitModal">
         <figure class="founder-portrait">
-          <img src="images/dennis-kimutai-founder.jpg" alt="Dennis Kimutai Korir, founder of Ryncorp Innovatives" />
+          <button
+            type="button"
+            class="founder-portrait-link"
+            aria-haspopup="dialog"
+            aria-controls="founderPortraitModal"
+            aria-label="View a larger founder portrait"
+          >
+            <img src="images/dennis-kimutai-founder.jpg" alt="" aria-hidden="true" />
+          </button>
+          <figcaption>Dennis Kimutai · Founder &amp; Engineer</figcaption>
         </figure>
-      </button>
-    </section>
+        <dialog class="founder-portrait-modal" id="founderPortraitModal" aria-label="Founder portrait">
+          <button type="button" class="founder-portrait-modal-close" aria-label="Close portrait">&times;</button>
+          <img
+            src="images/dennis-kimutai-founder.jpg"
+            alt="Dennis Kimutai, founder of RyñCorp Innovatives"
+          />
+        </dialog>
+      </section>
 
-    <!-- 2. Education & Academic Milestones -->
-    <section class="founder-section" aria-labelledby="educationTitle">
-      <span class="eyebrow">EDUCATION &amp; ACADEMIC MILESTONES</span>
-      <h2 id="educationTitle">Academic Foundation</h2>
-      <div class="founder-facts-grid">
-        <article class="founder-fact-card">
-          <span class="build-meta">UNIVERSITY · 2021 – 2026</span>
-          <h3>South Eastern Kenya University (SEKU)</h3>
-          <p>
-            <strong>BSc in Electrical &amp; Electronics Engineering (Heavy Current Option)</strong><br />
-            Coursework completed May 2026 · November 2026 graduation track.<br />
-            Final-Year Project Supervisor: <strong>Dr. Wycliff Amolo</strong>.
-          </p>
-        </article>
-        <article class="founder-fact-card">
-          <span class="build-meta">HIGH SCHOOL · 2017 – 2020</span>
-          <h3>Kericho High School</h3>
-          <p>
-            Completed Kenya Certificate of Secondary Education (KCSE) with a strong foundation in mathematics, physics, and technical sciences.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. Industrial Attachments & Field Experience -->
-    <section class="founder-section" aria-labelledby="experienceTitle">
-      <span class="eyebrow">INDUSTRIAL ATTACHMENTS &amp; FIELD EXPERIENCE</span>
-      <h2 id="experienceTitle">Field Operations &amp; Maintenance</h2>
-      <div class="founder-facts-grid">
-        <article class="founder-fact-card">
-          <span class="build-meta">APR – AUG 2024 · NAKURU</span>
-          <h3>Kenya Power and Lighting Company (KPLC)</h3>
-          <p>
-            <strong>Operations &amp; Maintenance (O&amp;M):</strong> Hands-on power distribution installation, routine line and substation maintenance, and corrective fault-isolation work.
-          </p>
-        </article>
-        <article class="founder-fact-card">
-          <span class="build-meta">INDUSTRIAL PLANT · NAKURU</span>
-          <h3>Williamson Tea Factory</h3>
-          <p>
-            <strong>Plant Electrical Systems:</strong> Industrial three-phase motor inspection, preventive maintenance, and plant electrical equipment troubleshooting.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. Final-Year & Featured Engineering Projects -->
-    <section class="founder-section" id="projects" aria-labelledby="projectsTitle">
-      <span class="eyebrow">FINAL-YEAR &amp; FEATURED ENGINEERING PROJECTS</span>
-      <h2 id="projectsTitle">Hardware Builds &amp; Live Systems</h2>
-
-      <div class="founder-project-callout founder-final-project">
-        <div>
-          <span class="eyebrow">FINAL YEAR PROJECT · 5 kW – 27 kW SQUIRREL-CAGE INDUCTION MOTOR</span>
-          <h3 id="finalProjectTitle">Automatic Star-Delta Starter Using Relays &amp; Adjustable Electronic Timer</h3>
-          <p>
-            Addresses high inrush starting current in 5 kW–27 kW three-phase squirrel-cage induction motors. Designed and simulated in <strong>Proteus 8</strong> and <strong>LTspice</strong>, then built as a physical relay + 555-timer control prototype sequencing reduced-voltage star start to delta run.
-          </p>
-          <figure class="founder-schematic-slot">
-            <figcaption>Project Photo / Schematic Slot — Proteus 8 &amp; LTspice Control Circuit &amp; Physical Prototype</figcaption>
-          </figure>
+      <section class="founder-chapter" aria-labelledby="academicTitle">
+        <div class="founder-chapter-heading">
+          <span class="founder-chapter-number">02</span>
+          <div>
+            <span class="eyebrow">ACADEMIC QUALIFICATIONS &amp; FIELD PROGRESS</span>
+            <h2 id="academicTitle">Learning through study, simulation, and field work.</h2>
+          </div>
         </div>
-        <div class="founder-project-actions">
-          <a href="assets/technical-projects/final-year-project-report.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View Project Paper (PDF)</a>
+        <div class="founder-fact-grid">
+          <article class="founder-fact-card">
+            <h3>Academic foundation</h3>
+            <p>
+              B.Sc. in Electrical &amp; Electronics Engineering, Heavy-Current Option, at South Eastern Kenya University (SEKU).
+            </p>
+            <div class="founder-academic-actions">
+              <a href="Dennis_Kimutai_CV_.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View CV (PDF)</a>
+            </div>
+          </article>
+          <article class="founder-fact-card">
+            <h3>Motor-control build</h3>
+            <p>
+              Simulated a star-delta induction motor starter in Proteus 8 and LTspice, then built a physical three-phase
+              control prototype using a timer, relays, and transistor switching.
+            </p>
+          </article>
+          <article class="founder-fact-card">
+            <h3>Industrial exposure</h3>
+            <p>
+              Gained practical exposure to power distribution operations and maintenance at Kenya Power in Nakuru and
+              industrial plant systems at Williamson Tea Factory.
+            </p>
+          </article>
+        </div>
+        <div class="section-head" style="margin-top: 2rem;">
+          <h2>Records and Milestones</h2>
+        </div>
+        <div class="builds-grid" style="margin-bottom: 1.5rem;">
+          <article class="build-card">
+            <div class="build-meta">HARDWARE &amp; CONTROL SYSTEMS</div>
+            <h3>Automatic Star-Delta Induction Motor Starter</h3>
+            <p>
+              Designed, simulated in Proteus 8 &amp; LTspice, and built a physical 3-phase control
+              prototype utilizing step-down transformers, a 555 adjustable electronic timer, relays,
+              and transistor switching to reduce inrush starting current.
+            </p>
+            <a href="/proteus-projects" class="btn btn-outline btn-sm">View Engineering Log</a>
+          </article>
+
+          <article class="build-card">
+            <div class="build-meta">NODE.JS · DARAJA API · ISP AUTOMATION</div>
+            <h3>RynCorp Automated WiFi Billing Engine</h3>
+            <p>
+              Production Node.js backend integrated with Safaricom Daraja STK Push callbacks to
+              automate real-time payment verification, voucher generation, and hotspot session access.
+            </p>
+            <a href="ryncorp-wifi.html" class="btn btn-outline btn-sm">View Live System</a>
+          </article>
+        </div>
+        <div class="engineering-logs" aria-label="Structured engineering logs">
+          <article class="engineering-log-card">
+            <span class="build-meta">POWER &amp; CONTROL · CASE LOG 01</span>
+            <h3>Automatic Star-Delta Induction Motor Starter</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Explore a reduced-voltage starting sequence for a three-phase induction motor instead of direct-on-line starting.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Documented prototype components include a 555 adjustable timer, relay switching, a step-down transformer, and transistor switching. Confirm the contactor interlocking and motor-terminal arrangement against the project schematic.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>Documented as simulated in Proteus 8 and LTspice with a physical control prototype built. No measured current traces, voltage readings, or quantified results are available for this portfolio.</dd></div>
+              <div><dt>Real-world application</dt><dd>Motor-starting control is applicable only after motor nameplate, contactor ratings, overload protection, interlocking, and local requirements are reviewed.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">INDUSTRIAL SYSTEMS · CASE LOG 02</span>
+            <h3>Industrial Motor Maintenance</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Industrial drive faults and equipment wear can interrupt production and create electrical safety risks.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an assistant electrical engineering attachment at Williamson Tea Factory; equipment-specific schematics and work orders are not available here.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No insulation, vibration, repair, or before-and-after test measurements are published.</dd></div>
+              <div><dt>Real-world application</dt><dd>Use approved isolation, equipment-specific maintenance schedules, and qualified review when servicing industrial motors and their control circuits.</dd></div>
+            </dl>
+          </article>
+
+          <article class="engineering-log-card">
+            <span class="build-meta">DISTRIBUTION O&amp;M · CASE LOG 03</span>
+            <h3>Power Distribution Operations</h3>
+            <dl>
+              <div><dt>Problem</dt><dd>Distribution systems require coordinated operations and maintenance to support dependable supply and protect people and equipment.</dd></div>
+              <div><dt>Circuit / system topology</dt><dd>Portfolio experience includes an industrial attachment with Kenya Power in Nakuru; site-specific feeder layouts, asset IDs, and protection settings are not published.</dd></div>
+              <div><dt>Simulation / test results</dt><dd>No switching logs, fault records, commissioning results, or measured distribution data are available for publication.</dd></div>
+              <div><dt>Real-world application</dt><dd>Distribution work must follow utility authorization, approved switching instructions, isolation controls, and applicable safety procedures.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <div class="founder-project-callout founder-final-project">
+          <div>
+            <span class="eyebrow">FINAL YEAR PROJECT</span>
+            <h3 id="finalProjectTitle">Automatic Star-Delta Starter for an Induction Motor Using Relays and an Adjustable Electronic Timer</h3>
+            <p>
+              This project develops a relay-controlled star-delta starting system for an induction motor. An adjustable
+              electronic timer sequences the reduced-voltage star start and the transition to delta operation, with the
+              aim of limiting high starting current and providing a controlled changeover. The work focuses on the
+              control-circuit design, timing, and practical motor-starting application.
+            </p>
+          </div>
+          <a
+            class="btn btn-primary"
+            href="assets/technical-projects/final-year-project-report.pdf"
+            target="_blank"
+            rel="noopener"
+          >View Project Paper (PDF)</a>
           <a class="engineering-projects-link" href="/proteus-projects">Open engineering project resources &amp; full logs →</a>
         </div>
-      </div>
-
-      <div class="builds-grid" style="margin-top: 1.25rem;">
-        <article class="build-card">
-          <div class="build-meta">POWER ELECTRONICS · EV CHARGING</div>
-          <h3>DC-DC Converter &amp; Voltage Rectification for EV Battery Charging</h3>
-          <p>
-            Power-electronics design focusing on AC-to-DC rectification and regulated DC-DC conversion stages for safe, stable electric-vehicle battery charging profiles.
-          </p>
-        </article>
-
-        <article class="build-card">
-          <div class="build-meta">FULL-STACK · NODE.JS · DARAJA STK PUSH</div>
-          <h3>Ryncorp Innovatives Web Platform &amp; Daraja M-Pesa Integration</h3>
-          <p>
-            Production Node.js backend and responsive web/Android platform integrating Safaricom Daraja STK Push callbacks for automated bundle checkout and WiFi billing.
-          </p>
-          <div class="rync-eco-links">
-            <a href="network-offers.html" class="btn btn-outline btn-sm">Network Offers</a>
-            <a href="ryncorp-wifi.html" class="btn btn-outline btn-sm">RynCorp WiFi</a>
+        <div class="founder-project-callout">
+          <div>
+            <h3>Software &amp; automation in practice</h3>
+            <p>
+              The RynCorp WiFi billing system connects a Node.js service to Safaricom Daraja STK callbacks for payment
+              verification and automated access.
+            </p>
           </div>
-        </article>
-      </div>
-    </section>
+          <a href="ryncorp-home.html#proof" class="btn btn-outline btn-sm">See Project Details</a>
+        </div>
+      </section>
 
-    <!-- 5. Technical Toolkit & Skills Matrix (Two Columns) -->
-    <section class="founder-section" aria-labelledby="skillsTitle">
-      <span class="eyebrow">TECHNICAL TOOLKIT &amp; SKILLS MATRIX</span>
-      <h2 id="skillsTitle">Engineering &amp; Software Capabilities</h2>
-      <div class="founder-facts-grid">
-        <article class="founder-fact-card">
-          <span class="build-meta">COLUMN 01 · ELECTRICAL &amp; HARDWARE</span>
-          <h3>Power, Control &amp; Simulation</h3>
-          <ul class="founder-skill-list">
-            <li>Electrical wiring, panel assembly &amp; installation</li>
-            <li>Three-phase motor rewinding &amp; troubleshooting</li>
-            <li>Arc/gas welding &amp; workshop fabrication</li>
-            <li>Proteus 8, LTspice, AutoCAD 2020 &amp; MATLAB</li>
-          </ul>
-        </article>
-
-        <article class="founder-fact-card">
-          <span class="build-meta">COLUMN 02 · SOFTWARE &amp; WEB</span>
-          <h3>Full-Stack &amp; API Automation</h3>
-          <ul class="founder-skill-list">
-            <li>HTML5, CSS3 &amp; modern JavaScript</li>
-            <li>Node.js backend services &amp; C/C++</li>
-            <li>REST API design &amp; webhook handling</li>
-            <li>Safaricom Daraja M-Pesa STK Push integration</li>
-          </ul>
-        </article>
-      </div>
-      <p class="founder-ict-summary">
-        <strong>ICT, Field Safety &amp; Communication:</strong> Proficient in technical documentation, lockout/tagout (LOTO) &amp; PPE field-safety compliance, diagnostic reporting, and clear client/team coordination across both site and remote environments.
-      </p>
-    </section>
-
-    <!-- 6. CV, Referees & Return Routing -->
-    <section class="founder-section" aria-labelledby="cvRefTitle">
-      <span class="eyebrow">CREDENTIALS &amp; NEXT STEPS</span>
-      <h2 id="cvRefTitle">Curriculum Vitae &amp; Referees</h2>
-      <div class="founder-facts-grid">
-        <article class="founder-fact-card">
-          <h3>Curriculum Vitae</h3>
-          <p>Download or view my complete engineering and software development CV.</p>
-          <div class="founder-academic-actions">
-            <a href="Dennis_Kimutai_CV_.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View / Download CV (PDF)</a>
+      <section class="founder-chapter" aria-labelledby="ambitionsTitle">
+        <div class="founder-chapter-heading">
+          <span class="founder-chapter-number">03</span>
+          <div>
+            <span class="eyebrow">AMBITIONS &amp; GOALS</span>
+            <h2 id="ambitionsTitle">Growing reliable engineering into lasting infrastructure.</h2>
           </div>
-        </article>
+        </div>
+        <div class="founder-goals-grid">
+          <article class="founder-fact-card">
+            <h3>Short-term goals</h3>
+            <ul class="founder-highlights">
+              <li>Build and improve production-ready systems.</li>
+              <li>Sharpen engineering and software development workflows.</li>
+              <li>Deliver dependable local infrastructure and connectivity.</li>
+            </ul>
+          </article>
+          <article class="founder-fact-card">
+            <h3>Medium-term ambitions</h3>
+            <ul class="founder-highlights">
+              <li>Scale RyñCorp's technical services and systems.</li>
+              <li>Grow practical solutions across electrical engineering, automation, and digital services.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-        <article class="founder-fact-card">
-          <h3>Referees</h3>
-          <p><strong>Referees Available on Request</strong> — academic (SEKU) and industrial (KPLC / Williamson Tea Factory) references provided upon inquiry.</p>
-          <div class="founder-academic-actions">
-            <a href="ryncorp-home.html#contact" class="btn btn-outline btn-sm">Request via Contact Form</a>
+      <section class="founder-chapter founder-next-steps" aria-labelledby="nextStepsTitle">
+        <div class="founder-chapter-heading">
+          <span class="founder-chapter-number">04</span>
+          <div>
+            <span class="eyebrow">ASPIRATIONS &amp; NEXT STEPS</span>
+            <h2 id="nextStepsTitle">Ready for the next engineering challenge.</h2>
           </div>
-        </article>
-      </div>
-    </section>
+        </div>
+        <p>
+          I want to take on meaningful power-system and industrial automation challenges, work with teams that value
+          reliable execution, and build ventures that make useful infrastructure more accessible. I welcome conversations
+          about engineering opportunities, software projects, and collaboration.
+        </p>
+        <div class="founder-contact-links">
+          <a class="btn btn-primary contact-logo-btn" href="mailto:dennixrynx@gmail.com" aria-label="Email Dennis" title="Email Dennis">
+            <svg class="contact-brand-logo contact-brand-logo--gmail" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+            </svg>
+          </a>
+          <a class="btn btn-outline contact-logo-btn" href="https://wa.me/254715990127" target="_blank" rel="noopener noreferrer" aria-label="Contact Dennis on WhatsApp" title="WhatsApp">
+            <i class="fa-brands fa-whatsapp contact-brand-logo contact-brand-logo--whatsapp" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-outline contact-logo-btn" href="https://www.linkedin.com/in/eng-dennis-kimutai-korir-48b65b253" target="_blank" rel="noopener noreferrer" aria-label="View Dennis on LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin contact-brand-logo contact-brand-logo--linkedin" aria-hidden="true"></i>
+          </a>
+          <a class="btn btn-outline contact-logo-btn" href="tel:+254715990127" aria-label="Call Dennis" title="Call Dennis">
+            <img class="contact-brand-logo contact-brand-logo--truecaller" src="images/truecaller-logo.png" alt="" width="24" height="24" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <dialog class="founder-portrait-modal" id="founderPortraitModal" aria-label="Founder portrait preview">
-    <button type="button" class="founder-portrait-close" id="founderPortraitClose" aria-label="Close portrait">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-    </button>
-    <img src="images/dennis-kimutai-founder.jpg" alt="Dennis Kimutai Korir" />
-  </dialog>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RYNCORP INNOVATIVES</strong>
+        <p>Nakuru, Kenya · Heavy-Current Engineering &amp; Digital Infrastructure</p>
+      </div>
+      <div class="footer-links">
+        <a href="ryncorp-home.html">Ryncorp Home</a>
+        <a href="ryncorp-home.html#proof">Technical Projects</a>
+        <a href="mailto:dennixrynx@gmail.com">dennixrynx@gmail.com</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    (function () {
-      const btn = document.getElementById('founderPortraitBtn');
-      const modal = document.getElementById('founderPortraitModal');
-      const closeBtn = document.getElementById('founderPortraitClose');
-      if (!btn || !modal) return;
-      btn.addEventListener('click', () => modal.showModal());
-      closeBtn?.addEventListener('click', () => modal.close());
-      modal.addEventListener('click', event => {
-        if (event.target === modal) modal.close();
-      });
-    })();
+    const founderPortraitLink = document.querySelector('.founder-portrait-link');
+    const founderPortraitModal = document.getElementById('founderPortraitModal');
+    const founderPortraitClose = founderPortraitModal.querySelector('.founder-portrait-modal-close');
+
+    founderPortraitLink.addEventListener('click', () => founderPortraitModal.showModal());
+
+    founderPortraitLink.addEventListener('pointermove', event => {
+      const bounds = founderPortraitLink.getBoundingClientRect();
+      const ratio = (event.clientX - bounds.left) / bounds.width - 0.5;
+      founderPortraitLink.style.setProperty('--portrait-tilt', `${(ratio * 6).toFixed(2)}deg`);
+    });
+    founderPortraitLink.addEventListener('pointerleave', () => {
+      founderPortraitLink.style.setProperty('--portrait-tilt', '0deg');
+    });
+    founderPortraitClose.addEventListener('click', () => founderPortraitModal.close());
+    founderPortraitModal.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        founderPortraitModal.close();
+      }
+    });
+    founderPortraitModal.addEventListener('click', event => {
+      if (event.target === founderPortraitModal) founderPortraitModal.close();
+    });
+
+    const founderMain = document.querySelector('.founder-main');
+    founderMain.addEventListener('pointermove', event => {
+      const bounds = founderMain.getBoundingClientRect();
+      founderMain.style.setProperty('--founder-pointer-x', `${event.clientX - bounds.left}px`);
+      founderMain.style.setProperty('--founder-pointer-y', `${event.clientY - bounds.top}px`);
+    });
+    founderMain.addEventListener('pointerleave', () => {
+      founderMain.style.setProperty('--founder-pointer-x', '-1000px');
+      founderMain.style.setProperty('--founder-pointer-y', '-1000px');
+    });
   </script>
 </body>
 </html>

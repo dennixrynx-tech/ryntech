@@ -1979,29 +1979,3 @@ a {
 /* == LinkedIn channel button (added) == */
 .contact-tile-btn.linkedin { background: #0A66C2; }
 .contact-tile-grid { gap: 0.85rem; }
-
-/* Umbrella Hero, Ecosystem, Contact & Founder Extensions */
-.rync-umbrella-hero { padding: 3.5rem 0 2rem; text-align: center; }
-.rync-umbrella-hero-inner { max-width: 780px; margin: 0 auto; }
-.rync-umbrella-hero h1 { font-size: clamp(1.85rem, 4.5vw, 3rem); margin: 0.5rem 0 0.85rem; line-height: 1.15; }
-.rync-umbrella-lead { font-size: clamp(1rem, 2vw, 1.18rem); color: #e5d8bf; margin: 0 auto 1.4rem; max-width: 660px; line-height: 1.6; }
-.rync-umbrella-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
-.rync-ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
-.rync-eco-card { display: flex; flex-direction: column; gap: 0.65rem; }
-.rync-eco-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; }
-.rync-contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; align-items: start; }
-.rync-contact-meta { list-style: none; padding: 0; margin: 0.85rem 0 1.1rem; display: grid; gap: 0.45rem; font-size: 0.92rem; }
-.rync-inquiry-form { display: grid; gap: 0.75rem; }
-.rync-form-field { display: grid; gap: 0.3rem; }
-.rync-form-field label { font-size: 0.84rem; font-weight: 700; color: #f1cf67; }
-.rync-form-field input, .rync-form-field select, .rync-form-field textarea { width: 100%; padding: 0.65rem 0.8rem; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(12, 10, 9, 0.85); color: #fffaf0; font: inherit; font-size: 0.95rem; box-sizing: border-box; }
-.rync-inquiry-status { min-height: 1.2rem; font-size: 0.85rem; color: #f1cf67; margin: 0; }
-.founder-focus-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
-.founder-focus-strip span { padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.42); background: rgba(31, 24, 20, 0.78); font-size: 0.78rem; font-weight: 600; color: #f5e6c4; }
-.founder-schematic-slot { margin: 0.9rem 0 0; padding: 1.1rem; border: 1px dashed rgba(212, 175, 55, 0.45); border-radius: 12px; background: rgba(12, 10, 9, 0.55); text-align: center; font-size: 0.82rem; color: #d6c4a5; }
-.founder-skill-list { margin: 0.5rem 0 0; padding-left: 1.15rem; display: grid; gap: 0.35rem; font-size: 0.9rem; }
-.founder-ict-summary { margin-top: 1rem; padding: 0.95rem 1.1rem; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.28); background: rgba(31, 24, 20, 0.72); font-size: 0.92rem; line-height: 1.55; }
-[data-theme='light'] .rync-umbrella-lead, [data-theme='light'] .founder-ict-summary { color: #2f271f; }
-[data-theme='light'] .rync-form-field input, [data-theme='light'] .rync-form-field select, [data-theme='light'] .rync-form-field textarea { background: #fffdf8; color: #1f1814; }
-[data-theme='light'] .founder-focus-strip span { background: rgba(255, 250, 238, 0.92); color: #3a281c; }
-
