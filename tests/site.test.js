@@ -32,15 +32,19 @@ test('all root HTML pages publish absolute social metadata and load the shared s
 });
 
 test('engineering logs and motor estimator expose the required structure and safety limits', () => {
-  const home = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
+  const founder = fs.readFileSync(path.join(root, 'founder.html'), 'utf8');
   const projectPage = fs.readFileSync(path.join(root, 'proteus-projects.html'), 'utf8');
-  assert.match(home, /Automatic Star-Delta Induction Motor Starter/);
-  assert.match(home, /Industrial Motor Maintenance/);
-  assert.match(home, /Power Distribution Operations/);
-  assert.match(home, /id="motorEstimatorForm"/);
-  assert.match(home, /Educational screening only—not a cable or breaker selection/);
+  for (const page of [founder, projectPage]) {
+    assert.match(page, /Automatic Star-Delta Induction Motor Starter/);
+    assert.match(page, /Industrial Motor Maintenance/);
+    assert.match(page, /Power Distribution Operations/);
+    assert.match(page, /No measured current traces/);
+  }
   assert.match(projectPage, /Simulation \/ test results/);
-  assert.match(projectPage, /No measured current traces/);
+  for (const file of ['index.html', 'ryncorp-home.html', 'proteus-projects.html', 'founder.html']) {
+    const page = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(page, /id="motorEstimatorForm"/, `${file} still includes the removed motor estimator form`);
+  }
 
   const standardEstimate = calculateMotorEstimate({
     powerKw: 7.5,
@@ -63,18 +67,17 @@ test('engineering logs and motor estimator expose the required structure and saf
   }), RangeError);
 });
 
-test('main website includes the engineering logs and estimator without changing its service actions', () => {
+test('main website keeps its service actions without the engineering logs and estimator', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(html, /Automatic Star-Delta Induction Motor Starter/);
-  assert.match(html, /Industrial Motor Maintenance/);
-  assert.match(html, /Power Distribution Operations/);
-  assert.match(html, /id="motorEstimatorForm"/);
-  assert.match(html, /Educational screening only—not a cable or breaker selection/);
-  assert.match(html, /href="\/proteus-projects">Open engineering project resources/);
-  assert.match(html, /WiFi Customer Portal/);
+  assert.doesNotMatch(html, /Automatic Star-Delta Induction Motor Starter/);
+  assert.doesNotMatch(html, /id="motorEstimatorForm"/);
+  assert.doesNotMatch(html, /Educational screening only—not a cable or breaker selection/);
+  assert.match(html, /WiFi\s+Customer Portal/);
   assert.match(html, /Browse Data &amp; Minutes/);
   assert.match(html, /home-engineering\.css/);
   assert.match(html, /engineering-tools\.js/);
+  const founder = fs.readFileSync(path.join(root, 'founder.html'), 'utf8');
+  assert.match(founder, /href="\/proteus-projects">Open engineering project resources/);
 });
 
 test('shared subpage header is minimal and engineering logs provide the requested return button and typography', () => {
@@ -88,7 +91,7 @@ test('shared subpage header is minimal and engineering logs provide the requeste
   assert.match(shellCss, /\.site-topbar-inner\s*\{[^}]*width:\s*100%;/);
   assert.doesNotMatch(shell, /site-topbar-links|href="\/proteus-projects">Engineering/);
   assert.doesNotMatch(shellCss, /site-shell-mounted \.page-back-button,[\s\S]*?display:\s*none/);
-  assert.match(homePage, /class="btn btn-ghost btn-sm page-back-button"/);
+  assert.match(homePage, /class="btn btn-primary btn-sm page-back-button"/);
   assert.match(homePage, /class="founder-float-button">View Founder Profile/);
   assert.match(projectPage, /class="projects-back-link" href="\/ryncorp-home">← Back to Ryncorp Home/);
   assert.match(shellCss, /\.projects-page,\s*\.projects-page \.editorial-page\s*\{[^}]*font-family:\s*"Times New Roman", Times, serif;/);
@@ -172,13 +175,13 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   const html = fs.readFileSync(path.join(root, 'ryncorp-home.html'), 'utf8');
   assert.match(html, /href="ryncorp-home\.css\?v=safaricom-tile-hover-20261204"/);
   const sections = [
-    'About Ryncorp Innovatives',
-    'Our Mission',
-    'Our Vision',
+    'id="aboutRyncorpTitle"',
+    'data-text="Our Mission"',
+    'data-text="Our Vision"',
     '<strong>Network Solutions</strong>',
     '<strong>RynCorp WiFi Portal</strong>',
     '<strong>Ryncorp Exchange</strong>',
-    'One Hub. Four Integrated Capabilities.'
+    '<strong>RynCorp Web Solutions</strong>'
   ];
   let previousIndex = -1;
 
@@ -191,7 +194,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
 
   assert.doesNotMatch(html, /Customer Portal|theme-toggle-label/);
   assert.doesNotMatch(html, /class="btn btn-primary btn-sm">View Bundles/);
-  assert.match(html, /class="btn btn-ghost btn-sm page-back-button"/);
+  assert.match(html, /class="btn btn-primary btn-sm page-back-button"/);
   assert.match(html, /href="founder\.html" class="founder-float-button">View Founder Profile<\/a>/);
   assert.match(html, /href="founder\.html">Founder<\/a>/);
   assert.match(html, /<canvas id="homeAmbientCanvas" class="home-ambient-canvas"/);
@@ -200,7 +203,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /rgba\(56, 38, 23, 0\.2\)/);
   assert.match(html, /rgba\(241, 207, 103, 0\.18\)/);
   assert.match(html, /pointerPosition\.x = event\.clientX/);
-  assert.match(html, /highlightRadius = 235/);
+  assert.match(html, /highlightRadius = 45/);
   assert.match(html, /rgba\(56, 38, 23, 0\.88\)/);
   assert.match(html, /rgba\(255, 220, 118, 0\.9\)/);
   assert.match(html, /const driftX = \(timestamp \* 0\.012\)/);
@@ -210,7 +213,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(html, /Contact RynCorp/);
   assert.doesNotMatch(html, /Contact Dennis/);
   assert.match(html, /class="about-vision-card about-intro-card"/);
-  assert.match(html, /<h3>RynCorp P2P Exchange<\/h3>/);
+  assert.match(html, /id="fold-network"[\s\S]*id="fold-wifi"[\s\S]*id="fold-exchange"[\s\S]*id="fold-web"/);
 
   const css = fs.readFileSync(path.join(root, 'ryncorp-home.css'), 'utf8');
   assert.match(css, /\.page-back-button\s*\{[\s\S]*?position:\s*fixed;/);
@@ -225,9 +228,9 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?transform:\s*translateY\(3px\) scale\(0\.97\)/);
   assert.match(css, /\.quick-routes \.network-solutions-route:hover,[\s\S]*?background:\s*linear-gradient\(135deg,\s*#14532d,\s*#166534\)/);
   assert.match(css, /\.quick-routes a:hover,[\s\S]*?rgba\(232,\s*121,\s*199,/);
-  assert.match(css, /--bg-carbon:\s*#0b0a0a;/i);
-  assert.match(css, /--bg-espresso:\s*#16110e;/i);
-  assert.match(css, /--bg-espresso-elevated:\s*#1f1814;/i);
+  assert.match(css, /--bg-carbon:\s*#1c1c1c;/i);
+  assert.match(css, /--bg-espresso:\s*#2a2a2a;/i);
+  assert.match(css, /--bg-espresso-elevated:\s*#363636;/i);
   assert.match(css, /--accent-gold:\s*#d4af37;/i);
   assert.match(css, /--accent-gold-muted:\s*#c6a45e;/i);
   assert.match(css, /body\s*\{[\s\S]*?background-color:\s*var\(--bg-carbon\)/);
@@ -238,7 +241,7 @@ test('Ryncorp Home orders its introduction, ecosystem, and core pillars as reque
   assert.match(css, /\.about-intro-card\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
   assert.match(css, /\.ecosystem-container\s*\{[^}]*max-width:\s*1160px/);
   assert.match(css, /\.ecosystem-card\s*\{[^}]*max-width:\s*1160px/);
-  assert.match(css, /\.quick-routes\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.quick-routes\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css, /\.ecosystem-card,[\s\S]*?mask-image:\s*radial-gradient\(ellipse at center,\s*#000 82%/);
 });
 
@@ -250,7 +253,7 @@ test('founder profile provides the four requested chapters and verification link
     'AMBITIONS &amp; GOALS',
     'ASPIRATIONS &amp; NEXT STEPS',
     'Automatic Star-Delta Starter for an Induction Motor Using Relays and an Adjustable Electronic Timer',
-    'View Project Paper (PDF)',
+    'Records and Milestones',
     'View CV (PDF)',
     'Back to Ryncorp Home'
   ]) {
@@ -265,7 +268,9 @@ test('founder profile provides the four requested chapters and verification link
 
   assert.doesNotMatch(html, /Download Proteus Simulation|Requires Proteus Design Suite to open/);
   assert.doesNotMatch(html, /Download Project Paper \(PDF\)|download="automatic-star-delta-starter-project-paper\.pdf"/);
-  assert.match(html, /<a[^>]*href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>View Project Paper \(PDF\)<\/a>/);
+  assert.match(html, /<a class="engineering-projects-link" href="\/proteus-projects">Open engineering project resources &amp; full logs →<\/a>/);
+  const projectPage = fs.readFileSync(path.join(root, 'proteus-projects.html'), 'utf8');
+  assert.match(projectPage, /<a[^>]*href="assets\/technical-projects\/final-year-project-report\.pdf"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>View Project Paper \(PDF\)<\/a>/);
   assert.doesNotMatch(html, /projectPaperViewer|projectPaperCanvas|projectPaperToggle|pdf\.js/);
   const academicCard = html.match(/<article class="founder-fact-card">([\s\S]*?)<\/article>/);
   assert.ok(academicCard, 'Academic foundation card should be present');
