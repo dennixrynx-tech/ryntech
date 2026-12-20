@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initThemeToggle, 'ThemeToggle');
   safeInit(initMobileNavigation, 'MobileNavigation');
   safeInit(initSettingsPanel, 'SettingsPanel');
-  safeInit(initAuthModal, 'AuthModal');
   safeInit(initLogoModal, 'LogoModal');
   safeInit(initNavbarScroll, 'NavbarScroll');
   safeInit(initServicesDropdown, 'ServicesDropdown');
@@ -1387,68 +1386,6 @@ function initSettingsPanel() {
   // Close panel when a quick-nav link is clicked
   panel.querySelectorAll('.settings-nav-link').forEach(link => {
     link.addEventListener('click', closePanel);
-  });
-}
-
-/* ----------------------------------------------------
-   Sign Up / Login Auth Modal
-   ---------------------------------------------------- */
-function initAuthModal() {
-  const overlay      = document.getElementById('signupModal');
-  const closeBtn     = document.getElementById('closeSignupModal');
-  const signupNavBtn = document.getElementById('signupNavBtn');
-  const tabs         = document.querySelectorAll('.auth-tab');
-  const switchLinks  = document.querySelectorAll('.auth-switch-link');
-
-  if (!overlay) return;
-
-  function openModal(tab = 'signup') {
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    switchTab(tab);
-  }
-
-  function closeModal() {
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function switchTab(target) {
-    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === target));
-    document.querySelectorAll('.auth-form-block').forEach(b => {
-      b.classList.toggle('active', b.id === 'auth-' + target);
-    });
-  }
-
-  // Open on Sign Up button click
-  if (signupNavBtn) {
-    signupNavBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal('signup');
-    });
-  }
-
-  // Close button
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-  // Click outside to close
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeModal();
-  });
-
-  // Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
-  });
-
-  // Tab buttons
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
-  });
-
-  // Switch links inside forms
-  switchLinks.forEach(link => {
-    link.addEventListener('click', () => switchTab(link.dataset.target));
   });
 }
 
