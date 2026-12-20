@@ -2471,7 +2471,7 @@ input[type="range"] {
   align-items: baseline;
   gap: 0.65rem;
   margin: 0 0 0.45rem;
-  color: #f1f5f9;
+  color: #132238;
   font-size: 0.9rem;
   font-weight: 700;
   flex-wrap: wrap;
@@ -2499,9 +2499,13 @@ input[type="range"] {
 
 .network-purchase-panel p:last-child {
   margin: 0;
-  color: #f1f5f9;
+  background: linear-gradient(90deg, #5c3317 0%, #800020 35%, #b8860b 68%, #5c3317 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #5c3317;
   font-size: clamp(1rem, 1.7vw, 1.2rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.55;
 }
 
