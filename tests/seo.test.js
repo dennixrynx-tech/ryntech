@@ -24,7 +24,7 @@ function readPage(file) {
   };
 }
 
-const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && file !== '404.html');
+const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && file !== '404.html' && !/^google[0-9a-f]+.html$/i.test(file));
 
 test('robots.txt allows crawling and names the sitemap', () => {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');

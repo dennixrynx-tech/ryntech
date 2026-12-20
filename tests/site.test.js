@@ -16,7 +16,7 @@ test('sitemap lists the main public pages', () => {
 });
 
 test('all root HTML pages publish absolute social metadata and load the shared site shell', () => {
-  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html'));
+  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+.html$/i.test(file));
   assert.ok(pages.length > 0);
 
   for (const file of pages) {
