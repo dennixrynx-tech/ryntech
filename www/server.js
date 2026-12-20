@@ -13,6 +13,7 @@ const routeAliases = {
   '/proteus-projects': '/proteus-projects.html',
   '/ryncorp-wifi': '/ryncorp-wifi.html',
   '/network-offers': '/network-offers.html',
+  '/network-payment': '/network-payment.html',
   '/exchange': '/exchange.html',
   '/terms': '/terms.html',
   '/privacy': '/privacy.html',

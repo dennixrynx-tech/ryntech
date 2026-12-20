@@ -4009,6 +4009,121 @@ input[type="range"] {
   outline: none;
 }
 
+[data-theme="light"] .network-offers-page {
+  background: linear-gradient(180deg, #edf3fa 0%, #f8f5ee 100%);
+  color: #132238;
+}
+
+[data-theme="light"] .network-offers-page::after {
+  opacity: 0.16;
+  filter: none;
+}
+
+[data-theme="light"] .network-offers-intro,
+[data-theme="light"] .offers-ticker,
+[data-theme="light"] .network-purchase-panel {
+  border-color: rgba(30, 60, 120, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 32px rgba(18, 38, 72, 0.08);
+  color: #132238;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offers-intro .network-brand-name {
+  color: #9a6510;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offers-intro .network-brand-solutions {
+  color: #1d5fa8;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offers-lead,
+[data-theme="light"] .offers-ticker,
+[data-theme="light"] .network-purchase-panel p:last-child {
+  color: #334155;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offers-lead:hover,
+[data-theme="light"] .network-offers-lead:focus-visible {
+  background: rgba(29, 95, 168, 0.08);
+  color: #0f172a;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-purchase-panel .network-till-display,
+[data-theme="light"] .network-purchase-panel h2 {
+  color: #132238;
+}
+
+[data-theme="light"] .network-purchase-panel p:last-child strong {
+  color: #8a5a16;
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offer-panel {
+  border-color: rgba(180, 138, 46, 0.34);
+  background: linear-gradient(135deg, rgba(255, 252, 244, 0.95), rgba(242, 232, 208, 0.9));
+  box-shadow: 0 12px 28px rgba(18, 38, 72, 0.08);
+}
+
+[data-theme="light"] .network-offer-panel:nth-child(1),
+[data-theme="light"] .network-offer-panel:nth-child(4) {
+  background: linear-gradient(135deg, rgba(255, 250, 235, 0.96), rgba(245, 226, 176, 0.88));
+}
+
+[data-theme="light"] .network-offer-panel:nth-child(2),
+[data-theme="light"] .network-offer-panel:nth-child(3) {
+  background: linear-gradient(135deg, rgba(243, 248, 255, 0.96), rgba(220, 233, 250, 0.9));
+  border-color: rgba(45, 95, 170, 0.25);
+}
+
+[data-theme="light"] .network-offer-toggle {
+  color: #132238;
+}
+
+[data-theme="light"] .network-offer-toggle small,
+[data-theme="light"] .network-offer-chevron,
+[data-theme="light"] .network-offer-icon {
+  color: #8a5a16;
+}
+
+[data-theme="light"] .network-offer-card {
+  border-top-color: rgba(30, 60, 120, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offer-note {
+  color: #8a5a16 !important;
+}
+
+[data-theme="light"] .network-offer-list li {
+  border-color: rgba(30, 60, 120, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  text-shadow: none;
+}
+
+[data-theme="light"] .network-offer-list span {
+  color: #0f172a;
+}
+
+[data-theme="light"] .network-offer-list strong {
+  color: #8a5a16;
+}
+
+[data-theme="light"] .network-offer-list small {
+  color: #475569;
+}
+
+[data-theme="light"] .network-offer-selectable:hover,
+[data-theme="light"] .network-offer-selectable:focus-visible {
+  border-color: rgba(180, 138, 46, 0.65);
+  background: rgba(255, 248, 225, 0.98);
+}
+
 .network-checkout-page {
   min-height: 100vh;
   background: #080707;

@@ -35,15 +35,40 @@
       <article class="network-payment-card">
         <p class="network-offer-label">Secure M-Pesa payment</p>
         <h1 id="checkoutBundleName">Internet bundle</h1>
-        <p class="network-payment-subtitle">Enter the M-Pesa number to charge. When you confirm, RynCorp Network Solutions will send an STK prompt to that phone. Check the amount, then enter your M-Pesa PIN to approve.</p>
+        <p class="network-payment-subtitle">We&rsquo;ll send the M-Pesa prompt to the paying number and deliver the bundle to the receiving number. Use Same number if they&rsquo;re the same.</p>
 
-        <form id="mpesaCheckoutForm">
-          <label for="mpesaPhone">M-Pesa phone number</label>
-          <input id="mpesaPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-            placeholder="0712 345 678" maxlength="12" required>
+        <form id="mpesaCheckoutForm" novalidate>
+          <div class="network-field">
+            <label for="payingPhone">Paying number</label>
+            <input id="payingPhone" name="payingPhone" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
+              data-error="payingPhoneError">
+            <p class="network-field-error" id="payingPhoneError" hidden></p>
+          </div>
 
-          <label for="mpesaAmount">Amount (KSh)</label>
-          <input id="mpesaAmount" name="amount" type="number" inputmode="numeric" min="1" max="70000" required>
+          <div class="network-same-number-row">
+            <button type="button" id="sameNumberButton" class="network-same-number" aria-pressed="false">
+              <i class="fa-solid fa-link" aria-hidden="true"></i>
+              <span>Same Number</span>
+              <span class="network-same-number-badge" aria-hidden="true">Off</span>
+            </button>
+          </div>
+
+          <div class="network-field">
+            <label for="receivingPhone">Receiving number</label>
+            <input id="receivingPhone" name="receivingPhone" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
+              data-error="receivingPhoneError">
+            <p class="network-field-error" id="receivingPhoneError" hidden></p>
+          </div>
+
+          <div class="network-field">
+            <label for="mpesaAmount">Amount (KSh)</label>
+            <input id="mpesaAmount" name="amount" type="number" inputmode="numeric"
+              min="1" max="70000" step="1" placeholder="e.g. 50" required enterkeyhint="done"
+              data-error="mpesaAmountError">
+            <p class="network-field-error" id="mpesaAmountError" hidden></p>
+          </div>
 
           <button class="network-confirm-payment" id="mpesaSubmitButton" type="submit">
             <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>

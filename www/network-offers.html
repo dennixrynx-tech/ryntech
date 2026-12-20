@@ -55,6 +55,11 @@
     </div>
   </header>
 
+  <a href="index.html" class="page-back-button">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <span>Back to Portfolio</span>
+  </a>
+
   <main class="network-offers-main">
     <section class="network-offers-intro" aria-labelledby="offersTitle">
       <h1 id="offersTitle"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> <span class="network-brand-name">RynCorp</span> <span class="network-brand-solutions">Network Solutions</span></h1>
@@ -182,13 +187,43 @@
       <button class="network-checkout-close" id="networkCheckoutClose" type="button" aria-label="Close payment window">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
-      <p class="network-offer-label">RynCorp Internet Checkout</p>
+      <p class="network-offer-label">RynCorp Network Solutions Checkout</p>
       <h2 id="networkDialogBundleName">Internet bundle</h2>
-      <p class="network-dialog-amount">Amount to pay: <strong id="networkDialogAmount">KSh 0</strong></p>
-      <form id="networkDialogCheckoutForm">
-        <label for="networkDialogPhone">M-Pesa phone number</label>
-        <input id="networkDialogPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-          placeholder="0712 345 678" maxlength="12" required>
+      <p class="network-dialog-validity" id="networkDialogValidity" hidden></p>
+      <p class="network-payment-helper network-dialog-helper">We&rsquo;ll send the M-Pesa prompt to the paying number and deliver the bundle to the receiving number.</p>
+      <form id="networkDialogCheckoutForm" novalidate>
+        <div class="network-field">
+          <label for="networkDialogPayingPhone">Paying number</label>
+          <input id="networkDialogPayingPhone" name="payingPhone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
+            data-error="networkDialogPayingError">
+          <p class="network-field-error" id="networkDialogPayingError" hidden></p>
+        </div>
+
+        <div class="network-same-number-row">
+          <button type="button" id="networkDialogSameNumber" class="network-same-number" aria-pressed="false">
+            <i class="fa-solid fa-link" aria-hidden="true"></i>
+            <span>Same Number</span>
+            <span class="network-same-number-badge" aria-hidden="true">Off</span>
+          </button>
+        </div>
+
+        <div class="network-field">
+          <label for="networkDialogReceivingPhone">Receiving number</label>
+          <input id="networkDialogReceivingPhone" name="receivingPhone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
+            data-error="networkDialogReceivingError">
+          <p class="network-field-error" id="networkDialogReceivingError" hidden></p>
+        </div>
+
+        <div class="network-field">
+          <label for="networkDialogAmountInput">Amount (KSh)</label>
+          <input id="networkDialogAmountInput" name="amount" type="number" inputmode="numeric"
+            min="1" max="70000" step="1" required enterkeyhint="done"
+            data-error="networkDialogAmountError">
+          <p class="network-field-error" id="networkDialogAmountError" hidden></p>
+        </div>
+
         <button class="network-dialog-submit" id="networkDialogSubmit" type="submit">
           <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
           Send M-Pesa prompt
