@@ -3545,6 +3545,10 @@ input[type="range"] {
   background: transparent;
 }
 
+:root:not([data-theme="light"]) .network-offers-page::after {
+  display: none;
+}
+
 .network-offers-page::after {
   position: fixed;
   z-index: 0;
@@ -4014,7 +4018,11 @@ input[type="range"] {
   color: #132238;
 }
 
-[data-theme="light"] .network-offers-page::after {
+[data-theme="light"] :root:not([data-theme="light"]) .network-offers-page::after {
+  display: none;
+}
+
+.network-offers-page::after {
   opacity: 0.16;
   filter: none;
 }
