@@ -185,6 +185,10 @@
   font-family: "Times New Roman", Times, serif;
 }
 
+.site-shell-mounted .projects-back-link {
+  margin-top: 4.75rem;
+}
+
 .projects-back-link {
   display: inline-flex;
   align-items: center;
@@ -352,6 +356,12 @@ body.exchange-page .exchange-main {
   padding-top: 2.5rem;
 }
 
+@media (max-width: 900px) {
+  body.exchange-page .exchange-main {
+    padding-top: 6rem;
+  }
+}
+
 @media (max-width: 720px) {
   .site-topbar-inner {
     flex-wrap: wrap;
@@ -385,6 +395,27 @@ body.wifi-offers-page .wifi-offers-back,
 body.wifi-installation-request-page .wifi-installation-page-back,
 body.wifi-customer-dashboard .wifi-back-link {
   top: 6rem;
+}
+
+/* On narrow screens let the navigation buttons flow above content instead of covering headings */
+@media (max-width: 900px) {
+  body.wifi-offers-page .wifi-offers-back,
+  body.wifi-installation-request-page .wifi-installation-page-back,
+  body.wifi-customer-dashboard .wifi-back-link {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 4.75rem 0.75rem 0;
+  }
+
+  .wifi-offers-main,
+  .wifi-installation-page-main,
+  .wifi-help-main {
+    padding-top: 1.25rem;
+  }
 }
 
 .bg-slideshow,.bg-slide,.bg-scrim{position:fixed;inset:0;pointer-events:none;}.bg-slideshow{z-index:-2;overflow:hidden;}.bg-slide{background-image:var(--bg-mobile);background-size:contain;background-position:center center;background-repeat:no-repeat;opacity:0;transition:opacity 900ms ease-in-out;will-change:opacity;}.bg-slide.active{opacity:1;}@media (min-width:768px) and (orientation:landscape){.bg-slide{background-image:var(--bg-desktop);}}.bg-scrim{z-index:-1;background:linear-gradient(180deg,rgba(10,22,40,.45) 0%,rgba(10,22,40,.62) 100%);}

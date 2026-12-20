@@ -610,10 +610,8 @@ a {
   line-height: 1.8;
 }
 
-.about-vision-card.brand-name-blue {
+.about-name-blue {
   color: #3b82f6;
-  text-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
-}
   text-shadow: 0 0 12px rgba(59, 130, 246, 0.6), 0 0 24px rgba(59, 130, 246, 0.35);
   position: relative;
   display: inline-block;
@@ -633,6 +631,11 @@ a {
 .about-name-maroon {
   color: #800020;
   text-shadow: 0 0 12px rgba(128, 0, 32, 0.5), 0 0 24px rgba(128, 0, 32, 0.3);
+}
+
+html[data-theme="dark"] .about-name-maroon {
+  color: #d1607a;
+  text-shadow: 0 0 12px rgba(209, 96, 122, 0.45), 0 0 24px rgba(209, 96, 122, 0.25);
 }
 
 @keyframes sparkle {
@@ -1979,3 +1982,12 @@ a {
 /* == LinkedIn channel button (added) == */
 .contact-tile-btn.linkedin { background: #0A66C2; }
 .contact-tile-grid { gap: 0.85rem; }
+
+/* Readable body copy on small screens: no stretched word gaps from justified paragraphs */
+@media (max-width: 640px) {
+  .about-intro-para,
+  .mission-vision-para,
+  .about-vision-card p {
+    text-align: left;
+  }
+}

@@ -7930,3 +7930,14 @@ img, svg, video, canvas, dialog { max-width: 100%; }
 .container, main, section { max-width: 100%; box-sizing: border-box; }
 @media (max-width: 640px) { .container { padding-left: 1rem; padding-right: 1rem; } .rync-home-services { grid-template-columns: 1fr; } .rync-home-footer-actions { flex-direction: column; align-items: stretch; } .rync-home-footer-actions > a { width: 100%; text-align: center; justify-content: center; } }
 
+
+/* Keep the checkout grid readable on small screens: the earlier 768px rule sits above the base grid rule and was being overridden */
+@media (max-width: 768px) {
+  .network-checkout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .network-checkout-main {
+    padding-top: 6.25rem;
+  }
+}
