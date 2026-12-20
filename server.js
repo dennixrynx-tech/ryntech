@@ -53,6 +53,45 @@ const mimeTypes = {
   '.apk': 'application/vnd.android.package-archive'
 };
 
+// Only site files are published. The server runs from the project root, so
+// without this guard it also serves the source, tests, git history and .env.
+const publicFileExtensions = new Set([
+  '.html', '.css', '.js', '.mjs', '.json', '.xml', '.webmanifest',
+  '.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.ico', '.avif',
+  '.pdf', '.vcf', '.apk', '.mp4', '.webm', '.mp3', '.txt',
+  '.woff', '.woff2', '.ttf'
+]);
+
+const privateDirectories = new Set(['node_modules', 'tests', 'android', 'supabase', 'www']);
+
+const privateFiles = new Set([
+  'server.js', 'package.json', 'package-lock.json', 'opencode.json',
+  'capacitor.config.json', 'render.yaml', 'readme.md', 'context.md'
+]);
+
+function isPrivateRequest(relativePath, filePath) {
+  const normalized = relativePath.toLowerCase().replace(/\\/g, '/');
+  const segments = normalized.split('/');
+  if (segments.some(segment => segment === '' || segment.startsWith('.'))) return true;
+  if (privateDirectories.has(segments[0])) return true;
+  if (privateFiles.has(normalized)) return true;
+  return !publicFileExtensions.has(path.extname(filePath).toLowerCase());
+}
+
+function sendNotFound(response) {
+  fs.readFile(path.join(root, '404.html'), (error, content) => {
+    if (error) {
+      sendJson(response, 404, { success: false, message: 'Page not found.' });
+      return;
+    }
+    response.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-cache'
+    });
+    response.end(content);
+  });
+}
+
 function sendJson(response, status, payload) {
   response.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -352,20 +391,15 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
+  if (isPrivateRequest(cleanRelativePath, filePath)) {
+    sendNotFound(response);
+    return;
+  }
+
   fs.readFile(filePath, (error, content) => {
     if (error) {
       if (error.code === 'ENOENT') {
-        fs.readFile(path.join(root, '404.html'), (notFoundError, notFoundContent) => {
-          if (notFoundError) {
-            sendJson(response, 404, { success: false, message: 'Page not found.' });
-            return;
-          }
-          response.writeHead(404, {
-            'Content-Type': 'text/html; charset=utf-8',
-            'Cache-Control': 'no-cache'
-          });
-          response.end(notFoundContent);
-        });
+        sendNotFound(response);
         return;
       }
       sendJson(response, 500, { success: false, message: 'Could not read the requested file.' });
