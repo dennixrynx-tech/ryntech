@@ -66,7 +66,7 @@
     document.body.classList.add('site-shell-mounted');
     const header = document.createElement('header');
     header.className = 'navbar site-topbar';
-    const showThemeToggle = !document.body.classList.contains('wifi-customer-dashboard');
+    const showThemeToggle = !document.body.classList.contains('wifi-customer-dashboard') && !document.body.classList.contains('network-offers-page');
     header.innerHTML = `
       <div class="site-topbar-inner">
         <a class="site-topbar-brand" href="/home">
