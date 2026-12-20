@@ -408,7 +408,7 @@
         <li>Safaricom Daraja M-Pesa Express payment integrations</li>
         <li>Responsive design and SEO</li>
       </ul>
-      <a href="web-development-request.html" class="btn btn-primary">Request a Quotation</a>
+      <a href="web-development-request.html" class="btn btn-primary">Request Web Development</a>
     </div>
   </div>
 
@@ -439,6 +439,10 @@
     // Dev quote modal
     const devQuoteBtn = document.querySelector('.fold-quote-btn');
     const devQuoteModal = document.getElementById('devQuoteModal');
+    if (devQuoteModal && new URLSearchParams(window.location.search).get('openQuote') === '1') {
+      devQuoteModal.classList.add('open');
+      devQuoteModal.setAttribute('aria-hidden', 'false');
+    }
     if (devQuoteBtn && devQuoteModal) {
       devQuoteBtn.addEventListener('click', (e) => {
         e.preventDefault();
