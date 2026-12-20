@@ -1,0 +1,27 @@
+name: IndexNow
+
+# Pings Bing, Yandex, Seznam and Naver with every URL in sitemap.xml on each
+# push to main. Google does not use IndexNow; its sitemap stays in Search Console.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    # A submission failure must never look like a broken deploy.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Submit sitemap URLs
+        run: node scripts/indexnow.js
+        env:
+          INDEXNOW_WAIT_SECONDS: '240'
