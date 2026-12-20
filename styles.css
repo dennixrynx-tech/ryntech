@@ -7919,3 +7919,10 @@ input[type="range"] {
 .rync-dev-quote-cta { width: 100%; justify-content: center; text-align: center; border-radius: 999px; background: #1d63ed; color: #fff; font-weight: 800; padding: 0.85rem 1.25rem; text-decoration: none; }
 .rync-dev-quote-cta:hover { background: #1552cc; color: #fff; }
 
+
+/* Mobile & Capacitor WebView Alignment Safeguards */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, video, canvas, dialog { max-width: 100%; }
+.container, main, section { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) { .container { padding-left: 1rem; padding-right: 1rem; } .rync-home-services { grid-template-columns: 1fr; } .rync-home-footer-actions { flex-direction: column; align-items: stretch; } .rync-home-footer-actions > a { width: 100%; text-align: center; justify-content: center; } }
+
