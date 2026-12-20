@@ -50,13 +50,13 @@ function normalizeKenyanMobile(value) {
 function validateKenyanPhoneField(input) {
   const raw = String(input?.value || '').trim();
   if (!raw) {
-    return { valid: false, message: 'Enter a Kenyan mobile number (e.g. 0712345678 or +254712345678).' };
+    return { valid: false, message: 'Enter the phone number, e.g. 0712 345 678.' };
   }
   const normalized = normalizeKenyanMobile(raw);
   if (!normalized) {
     return {
       valid: false,
-      message: 'Use a valid Kenyan mobile format: 07XXXXXXXX, 01XXXXXXXX, +2547XXXXXXXX, +2541XXXXXXXX, 2547XXXXXXXX, or 2541XXXXXXXX.'
+      message: 'That doesn\u2019t look like a Kenyan mobile number \u2014 try 0712 345 678 or +254 712 345 678.'
     };
   }
   return { valid: true, value: normalized };
@@ -65,11 +65,11 @@ function validateKenyanPhoneField(input) {
 function validateNetworkAmountField(input) {
   const raw = String(input?.value || '').trim();
   if (!raw) {
-    return { valid: false, message: 'Enter an amount in KSh (1 to 70,000).' };
+    return { valid: false, message: 'Enter the bundle amount in KSh (1 to 70,000).' };
   }
   const amount = Number(raw);
   if (!Number.isInteger(amount) || amount < 1 || amount > 70000) {
-    return { valid: false, message: 'Amount must be a whole number between KSh 1 and KSh 70,000.' };
+    return { valid: false, message: 'Enter a whole amount between KSh 1 and KSh 70,000.' };
   }
   return { valid: true, value: amount };
 }
@@ -312,7 +312,12 @@ function initNetworkOfferLinks() {
     const openCheckout = () => {
       const dialog = document.getElementById('networkCheckoutDialog');
       if (dialog && typeof dialog.showModal === 'function') {
-        document.getElementById('networkDialogBundleName').textContent = `${name}${validity ? ` · ${validity}` : ''}`;
+        document.getElementById('networkDialogBundleName').textContent = name;
+        const validityEl = document.getElementById('networkDialogValidity');
+        if (validityEl) {
+          validityEl.textContent = validity || '';
+          validityEl.hidden = !validity;
+        }
         const form = document.getElementById('networkDialogCheckoutForm');
         form.dataset.bundle = `${name}${validity ? ` - ${validity}` : ''}`;
         const payingInput = document.getElementById('networkDialogPayingPhone');
@@ -426,7 +431,7 @@ function initNetworkCheckout() {
     const code = new FormData(voucherForm).get('voucherCode');
     const voucherStatus = document.getElementById('voucherStatus');
     voucherStatus.textContent = code
-      ? 'Voucher verification is not connected yet. The code is ready for backend validation.'
+      ? 'Voucher login is not available right now \u2014 call 0715 991 037 for help with your voucher.'
       : 'Enter a voucher code.';
     voucherStatus.dataset.state = code ? 'pending' : 'error';
   });

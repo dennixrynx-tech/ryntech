@@ -4062,16 +4062,17 @@ input[type="range"] {
 
 .network-checkout-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
   gap: 1rem;
 }
 
 .network-payment-card,
 .network-voucher-card {
-  border: 1px solid rgba(226, 182, 72, 0.58);
+  border: 1px solid rgba(226, 182, 72, 0.4);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(46, 28, 16, 0.95), rgba(24, 15, 9, 0.97) 55%, rgba(8, 7, 6, 0.98));
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 232, 168, 0.14);
+  background: linear-gradient(145deg, rgba(46, 28, 16, 0.93), rgba(24, 15, 9, 0.95) 55%, rgba(8, 7, 6, 0.96));
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 168, 0.1);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 1.25rem;
@@ -4079,8 +4080,8 @@ input[type="range"] {
 }
 
 .network-voucher-card {
-  border-color: rgba(218, 175, 68, 0.4);
-  background: linear-gradient(155deg, rgba(28, 18, 11, 0.94), rgba(10, 8, 7, 0.97));
+  border-color: rgba(218, 175, 68, 0.3);
+  background: linear-gradient(155deg, rgba(28, 18, 11, 0.9), rgba(10, 8, 7, 0.94));
 }
 
 .network-payment-card .network-offer-label,
@@ -4118,10 +4119,10 @@ input[type="range"] {
 .network-payment-card label,
 .network-voucher-card label,
 .network-checkout-modal label {
-  color: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  color: #f8efe0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 .network-payment-helper {
@@ -4137,9 +4138,9 @@ input[type="range"] {
   width: 100%;
   min-height: 48px;
   box-sizing: border-box;
-  border: 1.5px solid rgba(245, 207, 107, 0.55);
+  border: 1.5px solid rgba(245, 207, 107, 0.4);
   border-radius: 11px;
-  background: rgba(10, 7, 4, 0.94);
+  background: rgba(12, 8, 5, 0.86);
   color: #ffffff;
   padding: 0.65rem 0.9rem;
   font: inherit;
@@ -4192,9 +4193,9 @@ input[type="range"] {
   gap: 0.45rem;
   min-height: 38px;
   padding: 0.35rem 0.82rem;
-  border: 1.5px solid rgba(226, 182, 72, 0.56);
+  border: 1.5px solid rgba(226, 182, 72, 0.42);
   border-radius: 999px;
-  background: rgba(64, 40, 22, 0.86);
+  background: rgba(64, 40, 22, 0.72);
   color: #ffffff;
   cursor: pointer;
   font: inherit;
@@ -4275,14 +4276,18 @@ input[type="range"] {
 }
 
 .network-voucher-button {
-  background: #ffffff;
-  border-color: rgba(218, 175, 68, 0.6);
-  color: #1a1008;
+  background: rgba(245, 207, 107, 0.1);
+  border-color: rgba(245, 207, 107, 0.55);
+  color: #f7d987;
 }
 
-.network-confirm-payment:hover,
-.network-voucher-button:hover {
+.network-confirm-payment:hover {
   filter: brightness(1.06);
+}
+
+.network-voucher-button:hover {
+  background: rgba(245, 207, 107, 0.18);
+  border-color: rgba(245, 207, 107, 0.75);
 }
 
 .network-confirm-payment:focus-visible,
@@ -4360,10 +4365,10 @@ input[type="range"] {
 .network-checkout-modal {
   position: relative;
   padding: 0.95rem 0.95rem 0.85rem;
-  border: 1px solid rgba(226, 182, 72, 0.68);
+  border: 1px solid rgba(226, 182, 72, 0.48);
   border-radius: inherit;
-  background: linear-gradient(145deg, rgba(46, 28, 16, 0.98), rgba(24, 15, 9, 0.99) 54%, rgba(8, 7, 6, 0.99));
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 232, 168, 0.14);
+  background: linear-gradient(145deg, rgba(46, 28, 16, 0.96), rgba(24, 15, 9, 0.98) 54%, rgba(8, 7, 6, 0.98));
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 232, 168, 0.1);
   color: #ffffff;
 }
 
@@ -4375,9 +4380,9 @@ input[type="range"] {
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgba(226, 182, 72, 0.45);
+  border: 1px solid rgba(226, 182, 72, 0.34);
   border-radius: 50%;
-  background: rgba(34, 21, 13, 0.92);
+  background: rgba(34, 21, 13, 0.82);
   color: #ffffff;
   cursor: pointer;
   font-size: 0.95rem;
@@ -4397,10 +4402,24 @@ input[type="range"] {
 }
 
 .network-checkout-modal h2 {
-  margin: 0 2.25rem 0.65rem 0;
+  margin: 0 2.25rem 0.2rem 0;
   color: #ffffff;
   font-size: clamp(1.06rem, 3.4vw, 1.32rem);
   line-height: 1.25;
+}
+
+.network-dialog-validity {
+  margin: 0 2.25rem 0.35rem 0;
+  color: #f5cf6b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.network-dialog-helper {
+  margin: 0 0 0.55rem;
+  color: #ead8ba;
+  font-size: 0.76rem;
 }
 
 .network-dialog-submit {

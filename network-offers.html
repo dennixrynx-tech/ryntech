@@ -189,9 +189,11 @@
       </button>
       <p class="network-offer-label">RynCorp Network Solutions Checkout</p>
       <h2 id="networkDialogBundleName">Internet bundle</h2>
+      <p class="network-dialog-validity" id="networkDialogValidity" hidden></p>
+      <p class="network-payment-helper network-dialog-helper">We&rsquo;ll send the M-Pesa prompt to the paying number and deliver the bundle to the receiving number.</p>
       <form id="networkDialogCheckoutForm" novalidate>
         <div class="network-field">
-          <label for="networkDialogPayingPhone">PAYING NUMBER</label>
+          <label for="networkDialogPayingPhone">Paying number</label>
           <input id="networkDialogPayingPhone" name="payingPhone" type="tel" inputmode="tel" autocomplete="tel"
             placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
             data-error="networkDialogPayingError">
@@ -207,7 +209,7 @@
         </div>
 
         <div class="network-field">
-          <label for="networkDialogReceivingPhone">bundle/minutes receining Number</label>
+          <label for="networkDialogReceivingPhone">Receiving number</label>
           <input id="networkDialogReceivingPhone" name="receivingPhone" type="tel" inputmode="tel" autocomplete="tel"
             placeholder="0712 345 678" maxlength="18" required enterkeyhint="next"
             data-error="networkDialogReceivingError">
