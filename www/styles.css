@@ -5311,7 +5311,7 @@ input[type="range"] {
   justify-content: space-between;
   gap: 1rem;
   margin: 0;
-  padding: 0.65rem max(3.75rem, clamp(1rem, 4vw, 3rem)) 0.65rem clamp(1rem, 4vw, 3rem);
+  padding: 0.65rem clamp(1rem, 4vw, 3rem);
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0;

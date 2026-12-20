@@ -31,8 +31,8 @@
       } else {
         const sunIcon = button.querySelector('.fa-sun');
         const moonIcon = button.querySelector('.fa-moon');
-        if (sunIcon) sunIcon.hidden = isLight;
-        if (moonIcon) moonIcon.hidden = !isLight;
+        if (sunIcon) sunIcon.hidden = !isLight;
+        if (moonIcon) moonIcon.hidden = isLight;
       }
     });
   }
@@ -66,15 +66,16 @@
     document.body.classList.add('site-shell-mounted');
     const header = document.createElement('header');
     header.className = 'navbar site-topbar';
+    const showThemeToggle = !document.body.classList.contains('wifi-customer-dashboard');
     header.innerHTML = `
       <div class="site-topbar-inner">
         <a class="site-topbar-brand" href="/home">
           <img src="/images/RYNCORPLOGO.png" alt="" width="52" height="52">
           <span>RYNCORP <strong>INNOVATIVES</strong></span>
         </a>
-        <button class="site-theme-toggle" id="themeToggleBtn" data-site-theme-toggle type="button" aria-label="Switch to light mode">
+        ${showThemeToggle ? `<button class="site-theme-toggle" id="themeToggleBtn" data-site-theme-toggle type="button" aria-label="Switch to light mode">
           <span data-theme-icon aria-hidden="true">☼</span>
-        </button>
+        </button>` : ''}
       </div>
     `;
 

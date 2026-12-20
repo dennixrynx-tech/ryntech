@@ -3553,13 +3553,13 @@ input[type="range"] {
   color: transparent;
   content: "1944467";
   background: linear-gradient(110deg,
-    #62b6ff 0%, #62b6ff 14.28%,
-    #b8794e 14.28%, #b8794e 28.56%,
-    #62c98b 28.56%, #62c98b 42.84%,
-    #62b6ff 42.84%, #62b6ff 57.12%,
-    #b8794e 57.12%, #b8794e 71.4%,
-    #62c98b 71.4%, #62c98b 85.68%,
-    #62b6ff 85.68%, #62b6ff 100%);
+      #62b6ff 0%, #62b6ff 14.28%,
+      #b8794e 14.28%, #b8794e 28.56%,
+      #62c98b 28.56%, #62c98b 42.84%,
+      #62b6ff 42.84%, #62b6ff 57.12%,
+      #b8794e 57.12%, #b8794e 71.4%,
+      #62c98b 71.4%, #62c98b 85.68%,
+      #62b6ff 85.68%, #62b6ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -3964,13 +3964,13 @@ input[type="range"] {
 
 .network-purchase-panel .network-till-display strong {
   background: linear-gradient(110deg,
-    #62b6ff 0%, #62b6ff 14.28%,
-    #b8794e 14.28%, #b8794e 28.56%,
-    #62c98b 28.56%, #62c98b 42.84%,
-    #62b6ff 42.84%, #62b6ff 57.12%,
-    #b8794e 57.12%, #b8794e 71.4%,
-    #62c98b 71.4%, #62c98b 85.68%,
-    #62b6ff 85.68%, #62b6ff 100%);
+      #62b6ff 0%, #62b6ff 14.28%,
+      #b8794e 14.28%, #b8794e 28.56%,
+      #62c98b 28.56%, #62c98b 42.84%,
+      #62b6ff 42.84%, #62b6ff 57.12%,
+      #b8794e 57.12%, #b8794e 71.4%,
+      #62c98b 71.4%, #62c98b 85.68%,
+      #62b6ff 85.68%, #62b6ff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -5311,7 +5311,7 @@ input[type="range"] {
   justify-content: space-between;
   gap: 1rem;
   margin: 0;
-  padding: 0.65rem max(3.75rem, clamp(1rem, 4vw, 3rem)) 0.65rem clamp(1rem, 4vw, 3rem);
+  padding: 0.65rem clamp(1rem, 4vw, 3rem);
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 0;
@@ -8675,9 +8675,12 @@ input[type="range"] {
 }
 
 @keyframes ryncTitleLens {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.6);
     color: #D4AF37;
@@ -8899,7 +8902,7 @@ input[type="range"] {
   object-fit: contain;
 }
 
-.home-page .logo > span {
+.home-page .logo>span {
   font-size: 1.45rem;
   letter-spacing: -0.025em;
 }
@@ -9038,6 +9041,7 @@ input[type="range"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .home-page .rync-home-service-card,
   .home-page .rync-home-service-icon {
     transition: none;
@@ -9050,8 +9054,8 @@ input[type="range"] {
   color: rgba(43, 32, 23, 0.64);
 }
 
-.home-page .rync-home-footer-actions > a.rync-home-install-button,
-.home-page .rync-home-footer-actions > a.rync-home-contact-button {
+.home-page .rync-home-footer-actions>a.rync-home-install-button,
+.home-page .rync-home-footer-actions>a.rync-home-contact-button {
   min-height: 50px;
   padding: 0.8rem 1.35rem;
   border: 1px solid rgba(225, 187, 119, 0.72);
@@ -9070,8 +9074,8 @@ input[type="range"] {
   background: linear-gradient(115deg, #3b291d, #100e0d);
 }
 
-.home-page .rync-home-footer-actions > a.rync-home-install-button:hover,
-.home-page .rync-home-footer-actions > a.rync-home-contact-button:hover {
+.home-page .rync-home-footer-actions>a.rync-home-install-button:hover,
+.home-page .rync-home-footer-actions>a.rync-home-contact-button:hover {
   filter: brightness(1.18);
   transform: translateY(-2px);
 }
@@ -9124,7 +9128,7 @@ input[type="range"] {
   gap: 0.3rem;
 }
 
-.web-development-request-page .web-development-panel form > label {
+.web-development-request-page .web-development-panel form>label {
   font-size: 0.8rem;
 }
 
@@ -9325,12 +9329,14 @@ input[type="range"] {
 .rync-home-portfolio-link {
   font-size: 1.08rem;
 }
+
 .rync-home-primary {
   background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
   border: none !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
 }
+
 .rync-home-primary:hover {
   background: linear-gradient(135deg, #2563eb, #1e40af) !important;
 }
@@ -9340,18 +9346,47 @@ input[type="range"] {
   cursor: pointer;
   transition: color 0.25s ease, text-underline-offset 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
 }
+
 .rync-home-portfolio-link:hover {
   color: #E7BD61;
   text-underline-offset: 6px;
   transform: translateY(-2px);
   text-shadow: 0 0 12px rgba(231, 189, 97, 0.45);
 }
+
 .rync-home-portfolio-link:active {
   transform: translateY(0);
   color: #F7E8BD;
 }
 
-.rync-home-app-install { display: flex; justify-content: center; margin-top: 0.9rem; }
-.rync-home-app-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.65rem 1.35rem; border: 1px solid rgba(226, 182, 72, 0.68); border-radius: 999px; background: linear-gradient(135deg, rgba(246, 213, 122, 0.18), rgba(46, 28, 16, 0.85)); color: #f6d57a; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
-.rync-home-app-button:hover, .rync-home-app-button:focus-visible { background: linear-gradient(105deg, #f6d57a, #d49d2a); border-color: #f6d57a; color: #0b0805; transform: translateY(-1px); outline: none; }
+.rync-home-app-install {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
 
+.rync-home-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid rgba(226, 182, 72, 0.68);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(246, 213, 122, 0.18), rgba(46, 28, 16, 0.85));
+  color: #f6d57a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.rync-home-app-button:hover,
+.rync-home-app-button:focus-visible {
+  background: linear-gradient(105deg, #f6d57a, #d49d2a);
+  border-color: #f6d57a;
+  color: #0b0805;
+  transform: translateY(-1px);
+  outline: none;
+}
