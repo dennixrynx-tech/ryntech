@@ -34,7 +34,13 @@
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  pointer-events: none;
   z-index: 2000;
+}
+
+.site-topbar-brand,
+.site-theme-toggle {
+  pointer-events: auto;
 }
 
 .site-topbar-inner {
