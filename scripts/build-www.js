@@ -4,6 +4,9 @@
 //   node scripts/build-www.js             rebuild www/
 //   node scripts/build-www.js --check     fail if www/ is out of date
 //   node scripts/build-www.js --out DIR   build somewhere else (used by tests)
+//
+// The app has no Node server behind it, so the clean routes the site uses
+// (/founder, /terms) are pointed at their .html files in the copy only.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -50,10 +53,41 @@ function collect() {
   return files.sort();
 }
 
+const SITE = 'https://ryntech.onrender.com';
+const routes = new Map([['/home', '/index.html']]);
+
+function buildRouteMap(files) {
+  for (const file of files) {
+    if (!file.endsWith('.html') || file.includes('/')) continue;
+    routes.set('/' + file.slice(0, -'.html'.length), '/' + file);
+  }
+}
+
+// "Open the founder page" is href="/founder" on the web; inside the app the
+// same link has to name the file. Only quoted single-segment paths are touched,
+// so image and asset paths are left alone.
+function localise(text) {
+  const withPages = text.replace(/(["'])\/([a-z0-9-]+)(?=["'?#])/g, (match, quote, name) => {
+    const target = routes.get('/' + name);
+    return target ? quote + target : match;
+  });
+  // The apk is left out of the app, so its download button points at the site.
+  return withPages.replace(/(["'])assets\/downloads\/([^"']+)\1/g, (match, quote, name) => `${quote}${SITE}/assets/downloads/${name}${quote}`);
+}
+
+function contentFor(file) {
+  const bytes = fs.readFileSync(path.join(root, file));
+  if (!/\.(html|js)$/i.test(file)) return bytes;
+  const text = bytes.toString('utf8');
+  const localised = localise(text);
+  return localised === text ? bytes : Buffer.from(localised, 'utf8');
+}
+
 const argument = process.argv.indexOf('--out');
 const outDir = argument === -1 ? path.join(root, 'www') : path.resolve(process.argv[argument + 1]);
 const checkOnly = process.argv.includes('--check');
 const files = collect();
+buildRouteMap(files);
 
 if (checkOnly) {
   const stale = [];
@@ -63,7 +97,7 @@ if (checkOnly) {
       stale.push(`${file} (missing)`);
       continue;
     }
-    if (!fs.readFileSync(target).equals(fs.readFileSync(path.join(root, file)))) stale.push(`${file} (differs)`);
+    if (!fs.readFileSync(target).equals(contentFor(file))) stale.push(`${file} (differs)`);
   }
   const expected = new Set(files);
   for (const full of walk(outDir)) {
@@ -80,9 +114,12 @@ if (checkOnly) {
 }
 
 fs.rmSync(outDir, { recursive: true, force: true });
+let rewrote = 0;
 for (const file of files) {
+  const content = contentFor(file);
+  if (!content.equals(fs.readFileSync(path.join(root, file)))) rewrote += 1;
   const target = path.join(outDir, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, fs.readFileSync(path.join(root, file)));
+  fs.writeFileSync(target, content);
 }
-console.log(`Built ${outDir} from ${files.length} site files`);
+console.log(`Built ${outDir} from ${files.length} site files (${rewrote} with routes pointed at the page files)`);

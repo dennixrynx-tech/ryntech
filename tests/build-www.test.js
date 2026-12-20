@@ -60,3 +60,28 @@ test('package.json offers the build and the sync', () => {
   assert.match(scripts['android:sync'], /build-www\.js/);
   assert.match(scripts['android:sync'], /cap sync android/);
 });
+
+test('the app copy names page files where the site uses routes, and the site keeps the routes', () => {
+  const target = buildInto(fs.mkdtempSync(path.join(os.tmpdir(), 'ryncorp-www-')));
+  const read = (dir, file) => fs.readFileSync(path.join(dir, file), 'utf8');
+
+  const notFound = read(target, '404.html');
+  assert.match(notFound, /href="\/index\.html"/, 'the home link should name the file in the app');
+  assert.doesNotMatch(notFound, /href="\/(home|founder|ryncorp-wifi)"/);
+
+  assert.match(read(target, 'founder.html'), /href="\/proteus-projects\.html"/);
+  const shell = read(target, 'site-shell.js');
+  for (const file of ['index.html', 'terms.html', 'privacy.html', 'refund-support.html']) {
+    assert.ok(shell.includes(`href="/${file}"`), `the shared footer should link to ${file} in the app`);
+  }
+  assert.match(read(target, 'index.html'), /href="https:\/\/ryntech\.onrender\.com\/assets\/downloads\/ryncorp-innovatives\.apk"/, 'the download button should point at the site');
+
+  const routes = /(["'])\/(home|founder|ryncorp-home|ryncorp-wifi|proteus-projects|network-offers|network-payment|exchange|terms|privacy|refund-support|wifi-offers|wifi-installation|wifi-help|wifi-devices|wifi-rewards|web-development-request)(?=["'?#])/;
+  const leftovers = fs.readdirSync(target)
+    .filter(file => /\.(html|js)$/.test(file))
+    .filter(file => routes.test(read(target, file)));
+  assert.deepEqual(leftovers, [], 'no route the app cannot answer should survive');
+
+  assert.match(read(root, 'founder.html'), /href="\/proteus-projects"/, 'the site itself should keep its clean routes');
+  assert.match(read(root, 'site-shell.js'), /href="\/terms"/);
+});
