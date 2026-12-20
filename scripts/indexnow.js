@@ -6,6 +6,7 @@
 //
 // Usage: node scripts/indexnow.js [--dry-run]
 // Env:   INDEXNOW_WAIT_SECONDS  how long to wait for the key file to go live (default 180)
+//        INDEXNOW_ENDPOINT      override the shared endpoint (testing only)
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,7 +14,14 @@ const path = require('node:path');
 const KEY = '369c4b5a7ccc167c3579950b17ad078d';
 const SITE = 'https://ryntech.onrender.com';
 const KEY_LOCATION = `${SITE}/${KEY}.txt`;
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
+const SHARED_ENDPOINT = process.env.INDEXNOW_ENDPOINT || 'https://api.indexnow.org/indexnow';
+// The shared endpoint fans out to every engine. If the machine posting cannot
+// reach it (some consumer lines drop that IP range), submit to the engines direct.
+const ENGINE_ENDPOINTS = [
+  ['Bing', 'https://www.bing.com/indexnow'],
+  ['Yandex', 'https://yandex.com/indexnow'],
+  ['Seznam', 'https://search.seznam.cz/indexnow'],
+];
 const WAIT_SECONDS = Number(process.env.INDEXNOW_WAIT_SECONDS || 180);
 const POLL_MS = 5000;
 
@@ -41,6 +49,14 @@ async function keyIsLive() {
   return false;
 }
 
+function post(endpoint, body) {
+  return fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(body),
+  });
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const urls = [...new Set([...sitemapUrls(), `${SITE}/`])];
@@ -63,19 +79,37 @@ async function main() {
     return 1;
   }
 
-  const res = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host, key: KEY, keyLocation: KEY_LOCATION, urlList: urls }),
-  });
+  const body = { host, key: KEY, keyLocation: KEY_LOCATION, urlList: urls };
 
-  // 200 = accepted, 202 = accepted and key validated, 400/403/422 = request or key rejected.
-  if (res.ok) {
-    console.log(`IndexNow: accepted (HTTP ${res.status}) for ${urls.length} URLs.`);
-    return 0;
+  // 200 = accepted, 202 = accepted and key validated, 400/403/422 = rejected.
+  try {
+    const res = await post(SHARED_ENDPOINT, body);
+    if (res.ok) {
+      console.log(`IndexNow: accepted (HTTP ${res.status}) for ${urls.length} URLs via the shared endpoint.`);
+      return 0;
+    }
+    console.warn(`IndexNow: shared endpoint answered HTTP ${res.status} — ${(await res.text()).slice(0, 200)}`);
+  } catch (error) {
+    const reason = error.cause?.code || error.message;
+    console.warn(`IndexNow: shared endpoint unreachable (${reason}); submitting to each engine directly.`);
   }
-  console.error(`IndexNow: rejected with HTTP ${res.status} — ${(await res.text()).slice(0, 300)}`);
-  return 1;
+
+  let delivered = 0;
+  for (const [name, endpoint] of ENGINE_ENDPOINTS) {
+    try {
+      const res = await post(endpoint, body);
+      if (res.ok) {
+        delivered++;
+        console.log(`IndexNow: ${name} accepted (HTTP ${res.status}).`);
+      } else {
+        console.warn(`IndexNow: ${name} answered HTTP ${res.status}.`);
+      }
+    } catch (error) {
+      console.warn(`IndexNow: ${name} unreachable (${error.cause?.code || error.message}).`);
+    }
+  }
+
+  return delivered ? 0 : 1;
 }
 
 main().then(
