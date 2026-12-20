@@ -184,7 +184,7 @@
           <span class="rync-home-service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
           <h2>Custom Web Development</h2>
           <p>Get a tailored website or web application built for your business.</p>
-          <a href="ryncorp-home.html?openQuote=1">View Dev Quotation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <button type="button" id="openDevQuoteBtn" class="rync-home-quote-trigger">View Dev Quotation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </article>
       </div>
 
@@ -236,6 +236,28 @@
 
     <!-- JavaScript -->
   <script src="engineering-tools.js"></script>
+  <dialog id="devQuoteModal" class="rync-dev-quote-dialog" aria-label="Web Development Plans and Pricing">
+    <div class="rync-dev-quote-card">
+      <button type="button" id="closeDevQuoteModal" class="rync-dev-quote-close" aria-label="Close quotation">&times;</button>
+      <img src="images/webdev-plans-2026.jpg" alt="RynCorp Innovatives Web Development Plans and Pricing" class="rync-dev-quote-img" loading="lazy">
+      <a href="web-development-request.html" class="btn btn-primary rync-dev-quote-cta">Request Web Development</a>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('openDevQuoteBtn');
+      const modal = document.getElementById('devQuoteModal');
+      const closeBtn = document.getElementById('closeDevQuoteModal');
+      if (!openBtn || !modal) return;
+      openBtn.addEventListener('click', () => modal.showModal());
+      closeBtn?.addEventListener('click', () => modal.close());
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+    })();
+  </script>
+
   <script src="app.js"></script>
   <script>
     // Letter-by-letter lens animation for the landing page title
