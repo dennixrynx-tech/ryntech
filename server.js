@@ -49,7 +49,8 @@ const mimeTypes = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.pdf': 'application/pdf',
-  '.mp4': 'video/mp4'
+  '.mp4': 'video/mp4',
+  '.apk': 'application/vnd.android.package-archive'
 };
 
 function sendJson(response, status, payload) {

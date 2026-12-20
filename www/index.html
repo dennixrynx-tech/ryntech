@@ -208,7 +208,7 @@
         <span>RYNCORP <strong>INNOVATIVES</strong></span>
       </div>
       <p class="rync-home-eyebrow">CONNECTIVITY · NETWORKS · DIGITAL SERVICES</p>
-      <h1>Welcome to <span>Ryncorp</span></h1>
+      <h1 class="rync-title">Welcome to <span>Ryncorp</span></h1>
       <p class="rync-home-lead">Connectivity, network services, and practical digital solutions for homes and businesses.</p>
 
       <div class="rync-home-primary-actions">
@@ -251,6 +251,11 @@
         <a class="rync-home-contact-button" href="ryncorp-home.html#contact">Contact Us</a>
       </div>
       <a class="rync-home-portfolio-link" href="ryncorp-home.html#brand">View RynCorp Home</a>
+      <div class="rync-home-app-install">
+        <a class="rync-home-app-button" href="assets/downloads/ryncorp-innovatives.apk" download="RynCorp-Innovatives.apk">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Install Application
+        </a>
+      </div>
     </div>
   </section>
 
@@ -290,6 +295,31 @@
     <!-- JavaScript -->
   <script src="engineering-tools.js"></script>
   <script src="app.js"></script>
+  <script>
+    // Letter-by-letter lens animation for the landing page title
+    (function () {
+      const heading = document.querySelector('.rync-home-inner > h1');
+      if (!heading) return;
+      let letterIndex = 0;
+      const wrapNode = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const fragment = document.createDocumentFragment();
+          Array.from(node.textContent).forEach((char) => {
+            const span = document.createElement('span');
+            span.className = 'rync-title-letter';
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            span.style.animationDelay = (letterIndex * 0.12) + 's';
+            letterIndex += 1;
+            fragment.appendChild(span);
+          });
+          node.replaceWith(fragment);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          Array.from(node.childNodes).forEach(wrapNode);
+        }
+      };
+      Array.from(heading.childNodes).forEach(wrapNode);
+    })();
+  </script>
 </body>
 
 </html>

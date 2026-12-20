@@ -9350,3 +9350,8 @@ input[type="range"] {
   transform: translateY(0);
   color: #F7E8BD;
 }
+
+.rync-home-app-install { display: flex; justify-content: center; margin-top: 0.9rem; }
+.rync-home-app-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.65rem 1.35rem; border: 1px solid rgba(226, 182, 72, 0.68); border-radius: 999px; background: linear-gradient(135deg, rgba(246, 213, 122, 0.18), rgba(46, 28, 16, 0.85)); color: #f6d57a; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
+.rync-home-app-button:hover, .rync-home-app-button:focus-visible { background: linear-gradient(105deg, #f6d57a, #d49d2a); border-color: #f6d57a; color: #0b0805; transform: translateY(-1px); outline: none; }
+
