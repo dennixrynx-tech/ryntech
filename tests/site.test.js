@@ -74,7 +74,7 @@ test('main website keeps its service actions without the engineering logs and es
   assert.doesNotMatch(html, /Educational screening only—not a cable or breaker selection/);
   assert.match(html, /WiFi\s+Customer Portal/);
   assert.match(html, /Browse Data &amp; Minutes/);
-  assert.match(html, /home-engineering\.css/);
+  assert.doesNotMatch(html, /home-engineering\.css/);
   assert.match(html, /engineering-tools\.js/);
   const founder = fs.readFileSync(path.join(root, 'founder.html'), 'utf8');
   assert.match(founder, /href="\/proteus-projects">Open engineering project resources/);

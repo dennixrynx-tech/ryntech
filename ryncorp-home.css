@@ -266,15 +266,6 @@ a {
   border-color: var(--text-primary);
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text-secondary);
-}
-
-.btn-ghost:hover {
-  color: var(--text-primary);
-}
-
 /* =========================================================
    Ecosystem Tile
    ========================================================= */
@@ -687,12 +678,6 @@ html[data-theme="dark"] .about-name-maroon {
   color: #6b4c23;
 }
 
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.25rem;
-}
-
 .card {
   display: flex;
   flex-direction: column;
@@ -733,45 +718,9 @@ html[data-theme="dark"] .about-name-maroon {
   flex-grow: 1;
 }
 
-.card-link {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.card-link:hover {
-  text-decoration: underline;
-}
-
 /* =========================================================
    Credentials & Flagship Builds
    ========================================================= */
-.credentials-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-
-.cred-item {
-  background: transparent;
-  border: 1px solid transparent;
-  border-top-color: transparent;
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
-  box-shadow: none;
-}
-
-.cred-item strong {
-  display: block;
-  font-size: 0.96rem;
-  margin-bottom: 0.25rem;
-}
-
-.cred-item span {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
 
 .builds-grid {
   display: grid;
@@ -1508,9 +1457,7 @@ html[data-theme="dark"] .about-name-maroon {
    Responsive Breakpoints
    ========================================================= */
 @media (max-width: 992px) {
-  .pillars-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  
 
   .founder-identity {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 0.75fr);
@@ -1520,9 +1467,7 @@ html[data-theme="dark"] .about-name-maroon {
     grid-template-columns: 1fr;
   }
 
-  .credentials-bar {
-    grid-template-columns: 1fr;
-  }
+  
 
   .cta-banner {
     flex-direction: column;
@@ -1683,82 +1628,6 @@ html[data-theme="dark"] .about-name-maroon {
   color: var(--text-secondary);
 }
 
-.engineering-estimator-card {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: clamp(1rem, 3vw, 1.6rem);
-}
-
-.motor-estimator-fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.motor-estimator-fields label {
-  display: grid;
-  gap: 0.4rem;
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  font-weight: 700;
-}
-
-.motor-estimator-fields input,
-.motor-estimator-fields select {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 9px;
-  background: var(--bg-carbon);
-  color: var(--text-primary);
-  font: inherit;
-}
-
-.motor-estimator-fields input:focus-visible,
-.motor-estimator-fields select:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
-}
-
-.motor-estimator-result {
-  padding: 1rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--bg-espresso-elevated);
-}
-
-.motor-estimator-result h3 {
-  margin: 0 0 0.85rem;
-  color: var(--text-primary);
-}
-
-.motor-estimator-result dl {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.motor-estimator-error {
-  color: #b42318;
-  font-weight: 700;
-}
-
-.motor-estimator-caveat {
-  padding: 0.9rem 1rem;
-  border-left: 3px solid var(--accent-gold);
-  background: var(--bg-espresso-elevated);
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-
-[data-theme="light"] .motor-estimator-fields input,
-[data-theme="light"] .motor-estimator-fields select {
-  color-scheme: light;
-}
-
 @media (max-width: 900px) {
   .engineering-logs {
     grid-template-columns: 1fr;
@@ -1766,10 +1635,7 @@ html[data-theme="dark"] .about-name-maroon {
 }
 
 @media (max-width: 640px) {
-  .motor-estimator-fields,
-  .motor-estimator-result dl {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 .founder-back-button {
