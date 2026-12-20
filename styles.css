@@ -2189,13 +2189,15 @@ input[type="range"] {
   max-width: 760px;
   margin: 0 auto 2.5rem;
   padding: 1.25rem 1.35rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(30, 60, 120, 0.16);
   border-radius: 18px;
-  background: rgba(18, 18, 20, 0.38);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 32px rgba(18, 38, 72, 0.12);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  color: #132238;
   text-align: center;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
+  text-shadow: none;
 }
 
 .network-offers-eyebrow,
@@ -2225,7 +2227,7 @@ input[type="range"] {
 }
 
 .network-offers-lead {
-  color: var(--text-muted);
+  color: #334155;
   font-size: 1.05rem;
   border-radius: 10px;
   padding: 0.45rem 0.65rem;
@@ -2234,10 +2236,10 @@ input[type="range"] {
 
 .network-offers-lead:hover,
 .network-offers-lead:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background: rgba(29, 95, 168, 0.08);
+  color: #0f172a;
   outline: none;
-  text-shadow: 0 0 14px rgba(105, 183, 255, 0.5);
+  text-shadow: none;
   transform: translateY(-2px);
 }
 
@@ -2248,14 +2250,15 @@ input[type="range"] {
   gap: 0.75rem;
   margin: 0 auto 2rem;
   padding: 1rem 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(30, 60, 120, 0.16);
   border-radius: 14px;
-  background: rgba(18, 18, 20, 0.34);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 32px rgba(18, 38, 72, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: var(--text-muted);
+  color: #334155;
   text-align: center;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  text-shadow: none;
 }
 
 .offers-ticker i {
@@ -2274,34 +2277,23 @@ input[type="range"] {
 
 .network-offer-panel {
   overflow: hidden;
-  border: 1px solid rgba(255, 236, 193, 0.28);
+  border: 1px solid rgba(180, 138, 46, 0.38);
   border-radius: 16px;
-  background: linear-gradient(125deg,
-      rgba(218, 165, 32, 0.34),
-      rgba(111, 67, 34, 0.38) 38%,
-      rgba(8, 8, 8, 0.5) 68%,
-      rgba(255, 250, 240, 0.22));
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+  background: linear-gradient(135deg, rgba(255, 252, 244, 0.96), rgba(242, 232, 208, 0.92));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .network-offer-panel:nth-child(1),
 .network-offer-panel:nth-child(4) {
-  background: linear-gradient(125deg,
-      rgba(224, 177, 53, 0.48),
-      rgba(160, 111, 48, 0.42) 42%,
-      rgba(13, 12, 10, 0.48) 72%,
-      rgba(255, 248, 225, 0.26));
+  background: linear-gradient(135deg, rgba(255, 250, 235, 0.97), rgba(245, 226, 176, 0.92));
 }
 
 .network-offer-panel:nth-child(2),
 .network-offer-panel:nth-child(3) {
-  background: linear-gradient(125deg,
-      rgba(137, 83, 42, 0.48),
-      rgba(91, 55, 33, 0.48) 42%,
-      rgba(13, 12, 11, 0.5) 72%,
-      rgba(225, 201, 165, 0.2));
+  background: linear-gradient(135deg, rgba(243, 248, 255, 0.97), rgba(220, 233, 250, 0.92));
+  border-color: rgba(45, 95, 170, 0.28);
 }
 
 .network-offer-toggle {
@@ -2314,7 +2306,7 @@ input[type="range"] {
   padding: 0.8rem 0.7rem;
   border: 0;
   background: transparent;
-  color: var(--text-main);
+  color: #132238;
   cursor: pointer;
   font: inherit;
   text-align: left;
@@ -2349,9 +2341,9 @@ input[type="range"] {
 
 .network-offer-card {
   padding: 0 0.75rem 1.1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(18, 18, 20, 0.24);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  border-top: 1px solid rgba(30, 60, 120, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  text-shadow: none;
   animation: networkOfferUnfold 0.25s ease-out;
 }
 
@@ -2426,29 +2418,29 @@ input[type="range"] {
   gap: 0.15rem 0.5rem;
   align-items: baseline;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(30, 60, 120, 0.14);
   border-radius: 12px;
-  background: rgba(18, 18, 20, 0.42);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  text-shadow: none;
 }
 
 .network-offer-list span {
-  color: var(--text-main);
+  color: #0f172a;
   font-size: 0.74rem;
   font-weight: 700;
 }
 
 .network-offer-list strong {
-  color: #d8bd68;
+  color: #8a5a16;
   font-size: 0.8rem;
   white-space: nowrap;
 }
 
 .network-offer-list small {
   grid-column: 1 / -1;
-  color: var(--text-muted);
+  color: #475569;
   font-size: 0.62rem;
 }
 
@@ -2459,13 +2451,14 @@ input[type="range"] {
   gap: 1rem;
   margin-top: 1.25rem;
   padding: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(30, 60, 120, 0.16);
   border-radius: 16px;
-  background: rgba(18, 18, 20, 0.38);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+  color: #132238;
+  text-shadow: none;
 }
 
 .network-purchase-panel h2 {
