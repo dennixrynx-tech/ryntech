@@ -17,7 +17,13 @@ const routeAliases = {
   '/exchange': '/exchange.html',
   '/terms': '/terms.html',
   '/privacy': '/privacy.html',
-  '/refund-support': '/refund-support.html'
+  '/refund-support': '/refund-support.html',
+  '/wifi-offers': '/wifi-offers.html',
+  '/wifi-installation': '/wifi-installation.html',
+  '/wifi-help': '/wifi-help.html',
+  '/wifi-devices': '/wifi-devices.html',
+  '/wifi-rewards': '/wifi-rewards.html',
+  '/web-development-request': '/web-development-request.html'
 };
 
 function loadEnvFile() {
