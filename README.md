@@ -6,6 +6,10 @@ Personal engineering portfolio for Dennis Kimutai.
 
 Run `npm start` and open `http://localhost:5000/home` in a modern browser. Using the local server enables clean routes and the branded 404 page. Internet access is required for the Google Fonts and Font Awesome resources used by the site.
 
+## Hosting and API
+
+The site runs on Vercel from the `main` branch of this repository, at https://ryncorp.tech. The static pages deploy as they are using `vercel.json` (`cleanUrls` plus the `/home` rewrite). The M-Pesa endpoints are serverless functions under `api/mpesa/` that call the same handlers as `server.js`, so `node server.js` and Vercel behave identically. Set the `MPESA_*` variables in the Vercel project; `MPESA_CALLBACK_URL` must be `https://ryncorp.tech/api/mpesa/callback`.
+
 ## Main files
 
 - `index.html` — website content and structure
