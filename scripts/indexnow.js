@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const KEY = '369c4b5a7ccc167c3579950b17ad078d';
-const SITE = 'https://ryntech.onrender.com';
+const SITE = 'https://ryncorp.tech';
 const KEY_LOCATION = `${SITE}/${KEY}.txt`;
 const SHARED_ENDPOINT = process.env.INDEXNOW_ENDPOINT || 'https://api.indexnow.org/indexnow';
 // The shared endpoint fans out to every engine. If the machine posting cannot

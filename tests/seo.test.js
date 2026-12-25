@@ -31,7 +31,7 @@ test('robots.txt allows crawling and names the sitemap', () => {
   assert.match(robots, /User-agent: \*/);
   assert.match(robots, /Allow: \//);
   assert.doesNotMatch(robots, /Disallow:\s*\/\s*$/m, 'nothing should be blocked wholesale');
-  assert.match(robots, /Sitemap: https:\/\/ryntech\.onrender\.com\/sitemap\.xml/);
+  assert.match(robots, /Sitemap: https:\/\/ryncorp\.tech\/sitemap\.xml/);
 });
 
 test('the sitemap lists every indexable page once, and no page twice', () => {

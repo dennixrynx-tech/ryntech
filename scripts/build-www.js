@@ -53,7 +53,7 @@ function collect() {
   return files.sort();
 }
 
-const SITE = 'https://ryntech.onrender.com';
+const SITE = 'https://ryncorp.tech';
 const routes = new Map([['/home', '/index.html']]);
 
 function buildRouteMap(files) {

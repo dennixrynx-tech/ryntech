@@ -359,7 +359,7 @@ function handleMpesaCallback(request, response) {
   }).catch(() => sendJson(response, 400, { success: false, message: 'Invalid callback JSON.' }));
 }
 
-const server = http.createServer(async (request, response) => {
+async function handleRequest(request, response) {
   const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
   if (request.method === 'POST' && requestUrl.pathname === '/api/mpesa/stk-push') {
@@ -418,7 +418,9 @@ const server = http.createServer(async (request, response) => {
     });
     response.end(content);
   });
-});
+}
+
+const server = http.createServer(handleRequest);
 
 if (require.main === module) {
   server.listen(port, '0.0.0.0', () => {
@@ -428,6 +430,11 @@ if (require.main === module) {
 
 module.exports = {
   server,
+  handleRequest,
+  handleStkPush,
+  handleMpesaCallback,
+  checkTransactionStatus,
+  sendJson,
   normalizePhone,
   darajaUrls,
   timestampNow,

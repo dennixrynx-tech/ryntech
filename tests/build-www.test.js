@@ -74,7 +74,7 @@ test('the app copy names page files where the site uses routes, and the site kee
   for (const file of ['index.html', 'terms.html', 'privacy.html', 'refund-support.html']) {
     assert.ok(shell.includes(`href="/${file}"`), `the shared footer should link to ${file} in the app`);
   }
-  assert.match(read(target, 'index.html'), /href="https:\/\/ryntech\.onrender\.com\/assets\/downloads\/ryncorp-innovatives\.apk"/, 'the download button should point at the site');
+  assert.match(read(target, 'index.html'), /href="https:\/\/ryncorp\.tech\/assets\/downloads\/ryncorp-innovatives\.apk"/, 'the download button should point at the site');
 
   const routes = /(["'])\/(home|founder|ryncorp-home|ryncorp-wifi|proteus-projects|network-offers|network-payment|exchange|terms|privacy|refund-support|wifi-offers|wifi-installation|wifi-help|wifi-devices|wifi-rewards|web-development-request)(?=["'?#])/;
   const leftovers = fs.readdirSync(target)

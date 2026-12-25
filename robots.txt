@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ryntech.onrender.com/sitemap.xml
+Sitemap: https://ryncorp.tech/sitemap.xml

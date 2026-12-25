@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
-const ORIGIN = 'https://ryntech.onrender.com';
+const ORIGIN = 'https://ryncorp.tech';
 
 // Loads sw.js in a sandbox with a stand-in for caches, fetch and the events
 // API, so the worker's real code decides what is served and from where.

@@ -27,7 +27,7 @@ Run `npm start` and open `http://localhost:5000/home` in a modern browser. Using
 
 `WEBSITE.HTML` is retained as the original early version for reference. The active website entry point is `index.html`.
 
-The public clean routes include `/home`, `/founder`, `/ryncorp-home`, `/proteus-projects`, and `/ryncorp-wifi`. Social preview metadata uses `https://ryntech.onrender.com` and the branded image at `/images/ryncorp-og-banner.png`.
+The public clean routes include `/home`, `/founder`, `/ryncorp-home`, `/proteus-projects`, and `/ryncorp-wifi`. Social preview metadata uses `https://ryncorp.tech` and the branded image at `/images/ryncorp-og-banner.png`.
 
 The motor estimator is an educational screening aid only. It does not check cable ampacity, installation conditions, fault levels, protective-device coordination, or local code requirements; every real design needs qualified review.
 
@@ -39,7 +39,7 @@ Customer accounts use Supabase Auth and Postgres. To activate them:
 
 1. Create a Supabase project and run `supabase/wifi-auth.sql` in its SQL Editor.
 2. Set the project URL and public anon/publishable key in `supabase-config.js`. After the SQL script succeeds, change `RYNCORP_SUPABASE_SCHEMA_READY` to `true`. Never put a `service_role` key in browser code.
-3. In Supabase Auth URL configuration, set the Site URL to `https://ryntech.onrender.com` and allow `http://localhost:5000/ryncorp-wifi`, `http://localhost:5000/ryncorp-wifi.html`, `https://ryntech.onrender.com/ryncorp-wifi`, and `https://ryntech.onrender.com/ryncorp-wifi.html` as redirect URLs. Keep email confirmation enabled.
+3. In Supabase Auth URL configuration, set the Site URL to `https://ryncorp.tech` and allow `http://localhost:5000/ryncorp-wifi`, `http://localhost:5000/ryncorp-wifi.html`, `https://ryncorp.tech/ryncorp-wifi`, and `https://ryncorp.tech/ryncorp-wifi.html` as redirect URLs. Keep email confirmation enabled.
 4. Configure a working SMTP provider and verified sender under Supabase Auth email settings. The built-in email service has delivery limits and may not deliver to arbitrary addresses; check Supabase Auth logs and the recipient's spam folder if a confirmation message is missing.
 5. Run the website with `npm start` or deploy it to HTTPS; authentication will not work from a `file://` URL.
 

@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 test('sitemap lists the main public pages', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   for (const route of ['/home', '/founder', '/proteus-projects', '/network-offers', '/ryncorp-wifi', '/exchange', '/terms', '/privacy', '/refund-support']) {
-    assert.ok(sitemap.includes(`https://ryntech.onrender.com${route}</loc>`), `Missing sitemap route: ${route}`);
+    assert.ok(sitemap.includes(`https://ryncorp.tech${route}</loc>`), `Missing sitemap route: ${route}`);
   }
 });
 
@@ -23,8 +23,8 @@ test('all root HTML pages publish absolute social metadata and load the shared s
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(html, /property="og:title"/, `${file} is missing Open Graph title`);
     assert.match(html, /property="og:description"/, `${file} is missing Open Graph description`);
-    assert.match(html, /property="og:image" content="https:\/\/ryntech\.onrender\.com\/images\/ryncorp-og-banner\.png"/, `${file} is missing the branded Open Graph image`);
-    assert.match(html, /property="og:url" content="https:\/\/ryntech\.onrender\.com\//, `${file} is missing an absolute Open Graph URL`);
+    assert.match(html, /property="og:image" content="https:\/\/ryncorp\.tech\/images\/ryncorp-og-banner\.png"/, `${file} is missing the branded Open Graph image`);
+    assert.match(html, /property="og:url" content="https:\/\/ryncorp\.tech\//, `${file} is missing an absolute Open Graph URL`);
     assert.match(html, /name="twitter:card" content="summary_large_image"/, `${file} is missing a large Twitter preview`);
     assert.match(html, /rel="icon" type="image\/png" href="\/images\/RYNCORPLOGO\.png"/, `${file} is missing the shared favicon`);
     assert.match(html, /site-shell\.js/, `${file} is missing shared theme and navigation behavior`);
@@ -365,7 +365,7 @@ test('WiFi email verification supports callback success, errors, and resend requ
   const portal = fs.readFileSync(path.join(root, 'ryncorp-wifi.html'), 'utf8');
 
   assert.match(auth, /searchParams\.has\('code'\)/);
-  assert.match(auth, /if \(\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(url\.hostname\)\)\s*\{\s*return 'https:\/\/ryntech\.onrender\.com\/ryncorp-wifi\.html'/);
+  assert.match(auth, /if \(\['localhost', '127\.0\.0\.1', '\[::1\]'\]\.includes\(url\.hostname\)\)\s*\{\s*return 'https:\/\/ryncorp\.tech\/ryncorp-wifi\.html'/);
   assert.match(auth, /Your email has been verified\./);
   assert.match(auth, /This verification link is invalid or has expired/);
   assert.match(auth, /client\.auth\.resend\(\{[\s\S]*?type:\s*'signup'[\s\S]*?emailRedirectTo:\s*redirectUrl\(\)/);
