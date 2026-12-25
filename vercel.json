@@ -3,9 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.ryncorp.tech" }],
-      "destination": "https://ryncorp.tech/:path*",
+      "destination": "https://ryncorp.tech/$1",
       "permanent": true
     }
   ],
