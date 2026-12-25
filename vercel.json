@@ -1,6 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.ryncorp.tech" }],
+      "destination": "https://ryncorp.tech/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/home", "destination": "/" }
   ]
