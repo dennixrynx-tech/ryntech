@@ -6976,3 +6976,6 @@ img, svg, video, canvas, dialog { max-width: 100%; }
     padding-top: 6.25rem;
   }
 }
+
+.network-offer-note-green { color: #15803d !important; font-weight: 800; }
+
