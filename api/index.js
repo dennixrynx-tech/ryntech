@@ -1,5 +1,4 @@
 const { server } = require('../server/server');
+const handler = server.listeners('request')[0];
 
-module.exports = (req, res) => {
-  server.emit('request', req, res);
-};
+module.exports = (req, res) => handler(req, res);

@@ -108,6 +108,9 @@ function sendJson(response, status, payload) {
 }
 
 function readJson(request) {
+  if (request.body && typeof request.body === 'object') {
+    return Promise.resolve(request.body);
+  }
   return new Promise((resolve, reject) => {
     let body = '';
     request.on('data', chunk => {
