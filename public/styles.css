@@ -6979,3 +6979,7 @@ img, svg, video, canvas, dialog { max-width: 100%; }
 
 .network-offer-note-green { color: #15803d !important; font-weight: 800; }
 
+
+.network-offer-panel { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.network-offer-panel:hover { transform: scale(0.97); box-shadow: 0 14px 30px rgba(236, 72, 153, 0.42), 0 0 22px rgba(239, 68, 68, 0.28); }
+
