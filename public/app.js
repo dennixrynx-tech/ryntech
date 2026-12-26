@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initNetworkOfferLinks, 'NetworkOfferLinks');
   safeInit(initNetworkCheckoutPrompt, 'NetworkCheckoutPrompt');
   safeInit(initNetworkCheckout, 'NetworkCheckout');
+  safeInit(initOfflineGate, 'OfflineGate');
 });
 
 function normalizeKenyanMobile(value) {
@@ -2174,3 +2175,20 @@ function initCliTerminal() {
     }
   });
 }
+
+function initOfflineGate() {
+  const allowed = ['network-offers.html', '/network-offers', 'network-payment.html', '/network-payment', 'index.html', '/home', '/'];
+  document.addEventListener('click', (event) => {
+    if (navigator.onLine) return;
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:')) return;
+    const isAllowed = allowed.some((path) => href === path || href.startsWith(path + '?') || href.startsWith(path + '#'));
+    if (!isAllowed) {
+      event.preventDefault();
+      alert('Internet connection required for this section. RynCorp Network Solutions is available offline to buy data bundles.');
+    }
+  });
+}
+
