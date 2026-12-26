@@ -179,6 +179,12 @@
       </article>
     </section>
 
+    <div class="network-offers-badge-trigger-wrap">
+      <button type="button" id="openOffersBadgeBtn" class="network-offers-badge-btn">
+        <i class="fa-solid fa-image" aria-hidden="true"></i> Generate Offers Badge
+      </button>
+    </div>
+
     <section class="network-purchase-panel" aria-labelledby="networkPurchaseTitle">
       <div>
         <p class="network-offer-label">Automated M-PESA</p>
@@ -247,6 +253,29 @@
       <p class="network-payment-status" id="networkDialogStatus" role="status" aria-live="polite"></p>
     </section>
   </dialog>
+
+  <dialog id="networkOffersBadgeDialog" class="network-offers-badge-dialog" aria-label="RynCorp Networks Solutions Offers Badge">
+    <div class="network-offers-badge-stage">
+      <button type="button" id="closeOffersBadgeBtn" class="network-offers-badge-back">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back
+      </button>
+      <img src="images/network-offers-badge.jpg" alt="RynCorp Networks Solutions Offers" class="network-offers-badge-img">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('openOffersBadgeBtn');
+      const dialog = document.getElementById('networkOffersBadgeDialog');
+      const closeBtn = document.getElementById('closeOffersBadgeBtn');
+      if (!openBtn || !dialog) return;
+      openBtn.addEventListener('click', () => dialog.showModal());
+      closeBtn?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
 
   <script src="app.js"></script>
 </body>
