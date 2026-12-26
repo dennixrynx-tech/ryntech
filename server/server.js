@@ -1,9 +1,10 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const wifiOffers = require('./wifi-offers.json');
+const wifiOffers = require('../public/wifi-offers.json');
 
-const root = __dirname;
+const projectRoot = path.resolve(__dirname, '..');
+const root = path.join(projectRoot, 'public');
 const port = Number(process.env.PORT || 5000);
 const transactions = new Map();
 const routeAliases = {
@@ -27,7 +28,7 @@ const routeAliases = {
 };
 
 function loadEnvFile() {
-  const envPath = path.join(root, '.env');
+  const envPath = path.join(projectRoot, '.env');
   if (!fs.existsSync(envPath)) return;
   for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
     const trimmed = line.trim();

@@ -4,7 +4,7 @@
   "description": "Personal Engineering Portfolio for Dennis Kimutai - Electrical & Electronics Engineer and Web Developer",
   "main": "index.html",
   "scripts": {
-    "start": "node server.js",
+    "start": "node server/server.js",
     "test": "node --test tests/*.test.js",
     "deploy": "vercel --prod",
     "build:www": "node scripts/build-www.js",
