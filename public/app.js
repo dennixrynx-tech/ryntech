@@ -2192,3 +2192,13 @@ function initOfflineGate() {
   });
 }
 
+
+document.addEventListener('click', (event) => {
+  const mpesaBtn = event.target.closest('.network-purchase-button');
+  if (!mpesaBtn) return;
+  if (window.Capacitor?.isNativePlatform?.()) {
+    event.preventDefault();
+    window.open('tel:*334%23', '_system');
+  }
+});
+
