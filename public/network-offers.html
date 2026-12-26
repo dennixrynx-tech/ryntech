@@ -259,18 +259,56 @@
       <button type="button" id="closeOffersBadgeBtn" class="network-offers-badge-back">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back
       </button>
-      <img src="images/network-offers-badge.jpg" alt="RynCorp Networks Solutions Offers" class="network-offers-badge-img">
+      <span id="offersBadgeCounter" class="network-offers-badge-counter">1 / 6</span>
+      <button type="button" id="prevOffersBadgeBtn" class="network-offers-badge-nav network-offers-badge-prev" aria-label="Previous offer badge">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <img id="offersBadgeImg" src="images/network-offers-badge.jpg" alt="RynCorp Networks Solutions Offers" class="network-offers-badge-img">
+      <button type="button" id="nextOffersBadgeBtn" class="network-offers-badge-nav network-offers-badge-next" aria-label="Next offer badge">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
     </div>
   </dialog>
 
   <script>
     (function () {
+      const badges = [
+        'images/network-offers-badge.jpg',
+        'images/network-offers-badge-2.jpg',
+        'images/network-offers-badge-3.jpg',
+        'images/network-offers-badge-4.jpg',
+        'images/network-offers-badge-5.jpg',
+        'images/network-offers-badge-6.jpg'
+      ];
+      let index = 0;
       const openBtn = document.getElementById('openOffersBadgeBtn');
       const dialog = document.getElementById('networkOffersBadgeDialog');
       const closeBtn = document.getElementById('closeOffersBadgeBtn');
-      if (!openBtn || !dialog) return;
-      openBtn.addEventListener('click', () => dialog.showModal());
+      const img = document.getElementById('offersBadgeImg');
+      const counter = document.getElementById('offersBadgeCounter');
+      const prevBtn = document.getElementById('prevOffersBadgeBtn');
+      const nextBtn = document.getElementById('nextOffersBadgeBtn');
+      if (!openBtn || !dialog || !img) return;
+
+      const render = () => {
+        img.src = badges[index];
+        if (counter) counter.textContent = `${index + 1} / ${badges.length}`;
+      };
+
+      openBtn.addEventListener('click', () => {
+        index = 0;
+        render();
+        dialog.showModal();
+      });
       closeBtn?.addEventListener('click', () => dialog.close());
+      prevBtn?.addEventListener('click', () => {
+        index = (index - 1 + badges.length) % badges.length;
+        render();
+      });
+      nextBtn?.addEventListener('click', () => {
+        index = (index + 1) % badges.length;
+        render();
+      });
       dialog.addEventListener('click', (e) => {
         if (e.target === dialog) dialog.close();
       });
