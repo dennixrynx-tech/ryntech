@@ -199,11 +199,13 @@ function setupCheckoutFieldController({ payingInput, receivingInput, amountInput
   return { reset, isSameNumberEnabled: () => sameNumberEnabled };
 }
 
+const API_BASE = window.Capacitor?.isNativePlatform?.() ? 'https://ryncorp.tech' : '';
+
 async function pollMpesaStatus(checkoutRequestId, status, submitButton) {
-  for (let attempt = 0; attempt < 24; attempt += 1) {
-    await new Promise(resolve => window.setTimeout(resolve, 3000));
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    await new Promise(resolve => window.setTimeout(resolve, attempt === 0 ? 1500 : 2500));
     try {
-      const response = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
+      const response = await fetch(`${API_BASE}/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
       const transaction = await response.json();
       if (transaction.status === 'SUCCESS') {
         status.textContent = `Payment received${transaction.receipt ? ` — receipt ${transaction.receipt}` : ''}.`;
@@ -257,7 +259,7 @@ async function submitMpesaCheckout({ payingInput, receivingInput, amountInput, s
   status.dataset.state = 'pending';
 
   try {
-    const response = await fetch('/api/mpesa/stk-push', {
+    const response = await fetch(`${API_BASE}/api/mpesa/stk-push`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
