@@ -201,7 +201,7 @@ function setupCheckoutFieldController({ payingInput, receivingInput, amountInput
 
 async function pollMpesaStatus(checkoutRequestId, status, submitButton) {
   for (let attempt = 0; attempt < 24; attempt += 1) {
-    await new Promise(resolve => window.setTimeout(resolve, 5000));
+    await new Promise(resolve => window.setTimeout(resolve, 3000));
     try {
       const response = await fetch(`/api/mpesa/status/${encodeURIComponent(checkoutRequestId)}`);
       const transaction = await response.json();

@@ -155,7 +155,13 @@ function darajaUrls() {
   };
 }
 
+let cachedAccessToken = null;
+let cachedAccessTokenExpiresAt = 0;
+
 async function getAccessToken() {
+  if (cachedAccessToken && Date.now() < cachedAccessTokenExpiresAt) {
+    return cachedAccessToken;
+  }
   const urls = darajaUrls();
   const credentials = Buffer.from(
     `${process.env.MPESA_CONSUMER_KEY}:${process.env.MPESA_CONSUMER_SECRET}`
@@ -167,6 +173,9 @@ async function getAccessToken() {
   if (!response.ok || !data.access_token) {
     throw new Error(data.errorMessage || data.error || 'Could not authenticate with Safaricom Daraja.');
   }
+  const expiresInSec = Number(data.expires_in || 3599);
+  cachedAccessToken = data.access_token;
+  cachedAccessTokenExpiresAt = Date.now() + Math.max(60, expiresInSec - 60) * 1000;
   return data.access_token;
 }
 
