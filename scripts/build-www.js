@@ -11,17 +11,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const sourceRoot = path.join(root, 'public');
 
 // Site files that are not picked up by extension.
 const EXTRA_FILES = ['manifest.json', 'wifi-offers.json', 'Dennis_Kimutai_CV_.pdf', 'contact.vcf'];
 
 // Folders the pages actually use. Deliberately left out: assets/downloads (the
-// 25 MB apk, pointless inside the app itself), assets/wallpapers and
+// apk, pointless inside the app itself), assets/wallpapers and
 // assetswallpapers (not referenced by any page), plus everything else in the
-// project: server.js, tests, supabase, node_modules, android, .env.
-const FOLDERS = ['images', 'assets/technical-projects'];
+// project: server/, tests, supabase, node_modules, android, .env.
+const FOLDERS = ['images', 'assets/fonts', 'assets/technical-projects'];
 
-// server.js runs the site on Render; WEBSITE.HTML is a stray old page nothing links to.
+// WEBSITE.HTML is a stray old page nothing links to.
 const SKIP_FILES = new Set(['server.js', 'WEBSITE.HTML']);
 
 function walk(dir) {
@@ -39,16 +40,16 @@ function relative(full, base) {
 
 function collect() {
   const files = [];
-  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(sourceRoot, { withFileTypes: true })) {
     if (!entry.isFile() || SKIP_FILES.has(entry.name)) continue;
     const extension = path.extname(entry.name).toLowerCase();
     if (extension === '.html' || extension === '.css' || extension === '.js') files.push(entry.name);
   }
   for (const name of EXTRA_FILES) {
-    if (fs.existsSync(path.join(root, name))) files.push(name);
+    if (fs.existsSync(path.join(sourceRoot, name))) files.push(name);
   }
   for (const folder of FOLDERS) {
-    for (const full of walk(path.join(root, folder))) files.push(relative(full, root));
+    for (const full of walk(path.join(sourceRoot, folder))) files.push(relative(full, sourceRoot));
   }
   return files.sort();
 }
@@ -76,7 +77,7 @@ function localise(text) {
 }
 
 function contentFor(file) {
-  const bytes = fs.readFileSync(path.join(root, file));
+  const bytes = fs.readFileSync(path.join(sourceRoot, file));
   if (!/\.(html|js)$/i.test(file)) return bytes;
   const text = bytes.toString('utf8');
   const localised = localise(text);
@@ -117,7 +118,7 @@ fs.rmSync(outDir, { recursive: true, force: true });
 let rewrote = 0;
 for (const file of files) {
   const content = contentFor(file);
-  if (!content.equals(fs.readFileSync(path.join(root, file)))) rewrote += 1;
+  if (!content.equals(fs.readFileSync(path.join(sourceRoot, file)))) rewrote += 1;
   const target = path.join(outDir, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, content);

@@ -1,5 +1,5 @@
 // Vercel serverless entry for M-Pesa payment status polling.
-const { checkTransactionStatus, sendJson } = require('../../../server.js');
+const { checkTransactionStatus, sendJson } = require('../../../server/server.js');
 
 module.exports = async function handler(request, response) {
   const url = new URL(request.url, `http://${request.headers.host || 'localhost'}`);

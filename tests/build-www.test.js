@@ -82,6 +82,6 @@ test('the app copy names page files where the site uses routes, and the site kee
     .filter(file => routes.test(read(target, file)));
   assert.deepEqual(leftovers, [], 'no route the app cannot answer should survive');
 
-  assert.match(read(root, 'founder.html'), /href="\/proteus-projects"/, 'the site itself should keep its clean routes');
-  assert.match(read(root, 'site-shell.js'), /href="\/terms"/);
+  assert.match(read(path.join(root, 'public'), 'founder.html'), /href="\/proteus-projects"/, 'the site itself should keep its clean routes');
+  assert.match(read(path.join(root, 'public'), 'site-shell.js'), /href="\/terms"/);
 });

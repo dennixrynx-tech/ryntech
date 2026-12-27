@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { normalizePhone, server, transactions } = require('../server.js');
+const { normalizePhone, server, transactions } = require('../server/server.js');
 
 test('normalizePhone handles various Kenyan phone number formats', () => {
   assert.equal(normalizePhone('0712345678'), '254712345678');
