@@ -385,6 +385,11 @@ async function handleRequest(request, response) {
     return;
   }
 
+  if (request.method === 'GET' && requestUrl.pathname === '/api/health') {
+    sendJson(response, 200, { ok: true, timestamp: Date.now() });
+    return;
+  }
+
   if (request.method === 'GET' && requestUrl.pathname.startsWith('/api/mpesa/status/')) {
     const checkoutRequestId = decodeURIComponent(requestUrl.pathname.split('/').pop());
     const transaction = await checkTransactionStatus(checkoutRequestId);
