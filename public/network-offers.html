@@ -264,7 +264,17 @@
           </svg>
           <span>Back</span>
         </button>
-        <span id="offersBadgeCounter" class="network-offers-badge-counter">1 / 10</span>
+        <div class="network-offers-badge-topbar-right">
+          <a id="downloadOffersBadgeBtn" class="network-offers-badge-download" href="images/network-offers-badge.jpg" download="ryncorp-offer-badge-1.jpg" aria-label="Download current offer badge">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M12 15V3"></path>
+            </svg>
+            <span>Download</span>
+          </a>
+          <span id="offersBadgeCounter" class="network-offers-badge-counter">1 / 10</span>
+        </div>
       </div>
 
       <div class="network-offers-badge-viewport">
@@ -328,6 +338,7 @@
       const closeBtn = document.getElementById('closeOffersBadgeBtn');
       const img = document.getElementById('offersBadgeImg');
       const counter = document.getElementById('offersBadgeCounter');
+      const downloadBtn = document.getElementById('downloadOffersBadgeBtn');
       const dotsContainer = document.getElementById('offersBadgeDots');
       const prevBtn = document.getElementById('prevOffersBadgeBtn');
       const nextBtn = document.getElementById('nextOffersBadgeBtn');
@@ -362,6 +373,11 @@
         }
         img.src = badges[index];
         img.alt = `RynCorp Networks Solutions Offers Badge ${index + 1} of ${badges.length}`;
+        if (downloadBtn) {
+          downloadBtn.href = badges[index];
+          downloadBtn.setAttribute('download', `ryncorp-offer-badge-${index + 1}.jpg`);
+          downloadBtn.setAttribute('aria-label', `Download offer badge ${index + 1}`);
+        }
         if (counter) counter.textContent = `${index + 1} / ${badges.length}`;
         dotButtons.forEach((dot, i) => {
           const active = i === index;
@@ -385,6 +401,13 @@
         dialog.showModal();
       });
       closeBtn?.addEventListener('click', () => dialog.close());
+      downloadBtn?.addEventListener('click', (e) => {
+        if (window.Capacitor?.isNativePlatform?.()) {
+          e.preventDefault();
+          const url = `https://ryncorp.tech/${badges[index]}`;
+          window.open(url, '_system');
+        }
+      });
       prevBtn?.addEventListener('click', goPrev);
       nextBtn?.addEventListener('click', goNext);
       prevBarBtn?.addEventListener('click', goPrev);
