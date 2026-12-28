@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orders Admin | RynCorp Innovatives</title>
+  <link rel="icon" type="image/png" href="/images/RYNCORPLOGO.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e1116;
+      --card: #161b22;
+      --border: #2b3340;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #e5be5c;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.25rem;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 { margin: 0; font-size: 1.35rem; color: var(--gold); }
+    .sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #1f2733;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-primary { background: var(--gold); color: #111; border-color: var(--gold); }
+    .btn-success { background: #14532d; border-color: #16a34a; color: #dcfce7; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+    .auth-card {
+      max-width: 440px;
+      margin: 4rem auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .auth-card label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .auth-card input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .error { color: #fca5a5; font-size: 0.86rem; margin-top: 0.5rem; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .stat small { display: block; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat strong { display: block; margin-top: 0.25rem; font-size: 1.35rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn.is-active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: 0; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-success { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .badge-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge-failed { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .diff-num { color: var(--gold); font-weight: 700; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .empty { padding: 2rem; text-align: center; color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="authCard" class="auth-card">
+      <h1>RynCorp Orders Admin</h1>
+      <p class="sub">Enter your <code>ADMIN_DASHBOARD_TOKEN</code> from Vercel to view and fulfill orders.</p>
+      <form id="authForm">
+        <label for="adminTokenInput">Admin Token</label>
+        <input id="adminTokenInput" type="password" autocomplete="off" placeholder="Paste admin token" required>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Unlock Orders</button>
+      </form>
+      <p id="authError" class="error" hidden></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <header>
+        <div>
+          <h1>RynCorp Orders &amp; Fulfillment</h1>
+          <p class="sub" id="dataSourceNote">Loading transactions…</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" id="refreshBtn" class="btn">Refresh</button>
+          <button type="button" id="logoutBtn" class="btn">Lock</button>
+        </div>
+      </header>
+
+      <div class="summary">
+        <div class="stat"><small>Paid Orders</small><strong id="statPaid">0</strong></div>
+        <div class="stat"><small>Paid Revenue</small><strong id="statRevenue">KSh 0</strong></div>
+        <div class="stat"><small>Needs Fulfillment</small><strong id="statUnfulfilled" style="color:var(--gold);">0</strong></div>
+        <div class="stat"><small>Pending</small><strong id="statPending">0</strong></div>
+        <div class="stat"><small>Failed</small><strong id="statFailed">0</strong></div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter orders">
+        <button type="button" class="btn filter-btn is-active" data-filter="ALL">All</button>
+        <button type="button" class="btn filter-btn" data-filter="UNFULFILLED">Needs Fulfillment</button>
+        <button type="button" class="btn filter-btn" data-filter="SUCCESS">Paid</button>
+        <button type="button" class="btn filter-btn" data-filter="PENDING">Pending</button>
+        <button type="button" class="btn filter-btn" data-filter="FAILED">Failed</button>
+      </div>
+
+      <p id="dashError" class="error" hidden></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Bundle / Amount</th>
+              <th>Paying #</th>
+              <th>Receiving #</th>
+              <th>Receipt</th>
+              <th>Fulfillment</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody">
+            <tr><td colspan="7" class="empty">No orders yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ryncorp_admin_token';
+      let currentFilter = 'ALL';
+      let allOrders = [];
+
+      const authCard = document.getElementById('authCard');
+      const authForm = document.getElementById('authForm');
+      const tokenInput = document.getElementById('adminTokenInput');
+      const authError = document.getElementById('authError');
+      const dashboard = document.getElementById('dashboard');
+      const dashError = document.getElementById('dashError');
+      const ordersBody = document.getElementById('ordersBody');
+      const dataSourceNote = document.getElementById('dataSourceNote');
+
+      const getToken = () => sessionStorage.getItem(STORAGE_KEY) || '';
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+
+      function showError(el, msg) {
+        el.textContent = msg;
+        el.hidden = !msg;
+      }
+
+      function renderSummary(summary) {
+        document.getElementById('statPaid').textContent = summary.paid ?? 0;
+        document.getElementById('statRevenue').textContent = `KSh ${Number(summary.revenuePaid || 0).toLocaleString()}`;
+        document.getElementById('statUnfulfilled').textContent = summary.unfulfilledPaid ?? 0;
+        document.getElementById('statPending').textContent = summary.pending ?? 0;
+        document.getElementById('statFailed').textContent = summary.failed ?? 0;
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '—';
+        return d.toLocaleString('en-KE', { dateStyle: 'short', timeStyle: 'short' });
+      }
+
+      function renderOrders() {
+        const filtered = allOrders.filter(o => {
+          if (currentFilter === 'UNFULFILLED') return o.status === 'SUCCESS' && !o.fulfilled;
+          if (currentFilter === 'ALL') return true;
+          return o.status === currentFilter;
+        });
+
+        if (!filtered.length) {
+          ordersBody.innerHTML = '<tr><td colspan="7" class="empty">No matching orders.</td></tr>';
+          return;
+        }
+
+        ordersBody.innerHTML = filtered.map(o => {
+          const badgeClass = o.status === 'SUCCESS' ? 'badge-success' : (o.status === 'FAILED' ? 'badge-failed' : 'badge-pending');
+          const diff = o.receivingPhone && o.payingPhone && o.receivingPhone !== o.payingPhone;
+          const canFulfill = o.status === 'SUCCESS';
+          const fulfillCell = !canFulfill
+            ? '<span style="color:var(--muted);">—</span>'
+            : `<button type="button" class="btn btn-sm ${o.fulfilled ? '' : 'btn-success'}" data-id="${esc(o.checkoutRequestId)}" data-next="${o.fulfilled ? 'false' : 'true'}">${o.fulfilled ? 'Fulfilled (Undo)' : 'Mark Fulfilled'}</button>`;
+
+          return `
+            <tr>
+              <td>${esc(formatTime(o.createdAt || o.updatedAt))}</td>
+              <td><span class="badge ${badgeClass}">${esc(o.status)}</span></td>
+              <td><strong>${esc(o.bundle || 'Bundle')}</strong><br><span style="color:var(--muted);">KSh ${esc(o.amount ?? '—')}</span></td>
+              <td class="mono">${esc(o.payingPhone || o.phone || '—')}</td>
+              <td class="mono ${diff ? 'diff-num' : ''}">${esc(o.receivingPhone || o.payingPhone || '—')}${diff ? '<br><small>Different #</small>' : ''}</td>
+              <td class="mono">${esc(o.receipt || '—')}</td>
+              <td>${fulfillCell}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      async function loadOrders() {
+        showError(dashError, '');
+        const token = getToken();
+        if (!token) {
+          authCard.hidden = false;
+          dashboard.hidden = true;
+          return;
+        }
+        try {
+          const res = await fetch('/api/admin/orders?limit=150', {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (res.status === 401 || res.status === 503) {
+            sessionStorage.removeItem(STORAGE_KEY);
+            authCard.hidden = false;
+            dashboard.hidden = true;
+            showError(authError, data.message || 'Unauthorized.');
+            return;
+          }
+          if (!res.ok || !data.success) {
+            showError(dashError, data.message || 'Could not load orders.');
+            return;
+          }
+          authCard.hidden = true;
+          dashboard.hidden = false;
+          allOrders = data.orders || [];
+          renderSummary(data.summary || {});
+          dataSourceNote.textContent = data.source === 'supabase'
+            ? `Live from Supabase · ${allOrders.length} orders loaded`
+            : `In-memory fallback (set SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY in Vercel) · ${allOrders.length} orders`;
+          renderOrders();
+        } catch {
+          showError(dashError, 'Network error loading orders.');
+        }
+      }
+
+      ordersBody.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+        const checkoutRequestId = btn.dataset.id;
+        const fulfilled = btn.dataset.next === 'true';
+        btn.disabled = true;
+        try {
+          const res = await fetch('/api/admin/orders/fulfill', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${getToken()}`
+            },
+            body: JSON.stringify({ checkoutRequestId, fulfilled })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            showError(dashError, data.message || 'Could not update order.');
+            btn.disabled = false;
+            return;
+          }
+          await loadOrders();
+        } catch {
+          showError(dashError, 'Network error updating order.');
+          btn.disabled = false;
+        }
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentFilter = btn.dataset.filter;
+          renderOrders();
+        });
+      });
+
+      document.getElementById('refreshBtn')?.addEventListener('click', loadOrders);
+      document.getElementById('logoutBtn')?.addEventListener('click', () => {
+        sessionStorage.removeItem(STORAGE_KEY);
+        authCard.hidden = false;
+        dashboard.hidden = true;
+        tokenInput.value = '';
+      });
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showError(authError, '');
+        sessionStorage.setItem(STORAGE_KEY, tokenInput.value.trim());
+        await loadOrders();
+      });
+
+      if (getToken()) loadOrders();
+    })();
+  </script>
+</body>
+</html>

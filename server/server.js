@@ -1,7 +1,9 @@
 const http = require('node:http');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const wifiOffers = require('../public/wifi-offers.json');
+const networkOffers = require('../public/network-offers.json');
 
 const projectRoot = path.resolve(__dirname, '..');
 const root = path.join(projectRoot, 'public');
@@ -24,8 +26,94 @@ const routeAliases = {
   '/wifi-help': '/wifi-help.html',
   '/wifi-devices': '/wifi-devices.html',
   '/wifi-rewards': '/wifi-rewards.html',
-  '/web-development-request': '/web-development-request.html'
+  '/web-development-request': '/web-development-request.html',
+  '/admin': '/admin.html'
 };
+
+const ipRateBuckets = new Map();
+const phoneRateBuckets = new Map();
+const IP_RATE_LIMIT = { max: 8, windowMs: 10 * 60 * 1000 };
+const PHONE_RATE_LIMIT = { max: 4, windowMs: 5 * 60 * 1000 };
+
+function pruneAndRecord(buckets, key, { max, windowMs }) {
+  const now = Date.now();
+  const cutoff = now - windowMs;
+  const recent = (buckets.get(key) || []).filter(ts => ts > cutoff);
+  if (recent.length >= max) {
+    buckets.set(key, recent);
+    const retryAfterSec = Math.max(1, Math.ceil((recent[0] + windowMs - now) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  recent.push(now);
+  buckets.set(key, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function getClientIp(request) {
+  const forwarded = String(request.headers?.['x-forwarded-for'] || '').split(',')[0].trim();
+  return forwarded || request.socket?.remoteAddress || 'unknown';
+}
+
+function checkStkRateLimit(ip, phone) {
+  const ipCheck = pruneAndRecord(ipRateBuckets, String(ip || 'unknown'), IP_RATE_LIMIT);
+  if (!ipCheck.allowed) return ipCheck;
+  if (phone) {
+    return pruneAndRecord(phoneRateBuckets, String(phone), PHONE_RATE_LIMIT);
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function resetRateLimits() {
+  ipRateBuckets.clear();
+  phoneRateBuckets.clear();
+}
+
+function normalizeBundleLabel(label) {
+  return String(label || '')
+    .toLowerCase()
+    .replace(/[·–—-]/g, ' ')
+    .replace(/[^a-z0-9+]+/g, ' ')
+    .trim();
+}
+
+function findNetworkOffer(offerId, bundleLabel, requestedAmount) {
+  if (offerId) {
+    const byId = networkOffers.find(offer => offer.id === offerId);
+    if (byId) return byId;
+    return null;
+  }
+  const normalizedInput = normalizeBundleLabel(bundleLabel);
+  if (!normalizedInput) return null;
+  const matches = networkOffers.filter(offer => {
+    const full = normalizeBundleLabel(`${offer.name} ${offer.validity}`);
+    const shortName = normalizeBundleLabel(offer.name);
+    return normalizedInput === full || normalizedInput === shortName;
+  });
+  if (matches.length === 1) return matches[0];
+  if (matches.length > 1 && Number.isInteger(requestedAmount)) {
+    return matches.find(offer => offer.price === requestedAmount) || null;
+  }
+  return null;
+}
+
+function verifyAdminToken(request) {
+  const configured = String(process.env.ADMIN_DASHBOARD_TOKEN || '').trim();
+  if (!configured) {
+    return { ok: false, status: 503, message: 'Admin dashboard is not configured. Set ADMIN_DASHBOARD_TOKEN in server environment.' };
+  }
+  const authHeader = String(request.headers?.authorization || '');
+  const bearer = authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
+  const provided = bearer || String(request.headers?.['x-admin-token'] || '').trim();
+  if (!provided) {
+    return { ok: false, status: 401, message: 'Missing admin token.' };
+  }
+  const expectedHash = crypto.createHash('sha256').update(configured).digest();
+  const providedHash = crypto.createHash('sha256').update(provided).digest();
+  if (!crypto.timingSafeEqual(expectedHash, providedHash)) {
+    return { ok: false, status: 401, message: 'Invalid admin token.' };
+  }
+  return { ok: true };
+}
 
 function loadEnvFile() {
   const envPath = path.join(projectRoot, '.env');
@@ -229,7 +317,9 @@ function dbRowToRecord(row) {
     resultDescription: row.result_description || null,
     transactionDate: row.transaction_date || null,
     fulfilled: Boolean(row.fulfilled),
-    fulfilledAt: row.fulfilled_at || null
+    fulfilledAt: row.fulfilled_at || null,
+    createdAt: row.created_at || null,
+    updatedAt: row.updated_at || null
   };
 }
 
@@ -328,10 +418,18 @@ async function handleStkPush(request, response) {
       sendJson(response, 400, { success: false, message: 'Choose a valid RynCorp WiFi bundle.' });
       return;
     }
-    const amount = isWifiPurchase ? wifiOffer.price : Number(body.amount);
+    const requestedAmount = Number(body.amount);
+    const networkOffer = isWifiPurchase
+      ? null
+      : findNetworkOffer(body.offerId, body.bundle, requestedAmount);
+    if (!isWifiPurchase && !networkOffer) {
+      sendJson(response, 400, { success: false, message: 'Choose a valid RynCorp Network Solutions bundle.' });
+      return;
+    }
+    const amount = isWifiPurchase ? wifiOffer.price : networkOffer.price;
     const bundle = isWifiPurchase
       ? `RynCorp WiFi ${wifiOffer.name} (${wifiOffer.duration})`
-      : String(body.bundle || 'RynCorp Internet Bundle').slice(0, 80);
+      : `${networkOffer.name} - ${networkOffer.validity}`.slice(0, 80);
 
     if (!phone) {
       sendJson(response, 400, { success: false, message: 'Enter a valid Kenyan M-Pesa phone number.' });
@@ -339,6 +437,19 @@ async function handleStkPush(request, response) {
     }
     if (!Number.isInteger(amount) || amount < 1 || amount > 70000) {
       sendJson(response, 400, { success: false, message: 'Enter a valid payment amount.' });
+      return;
+    }
+    const rateCheck = checkStkRateLimit(getClientIp(request), phone);
+    if (!rateCheck.allowed) {
+      response.writeHead(429, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(rateCheck.retryAfterSec)
+      });
+      response.end(JSON.stringify({
+        success: false,
+        message: 'Too many payment requests. Please wait a minute and try again.'
+      }));
       return;
     }
     if (!process.env.MPESA_CONSUMER_KEY || !process.env.MPESA_CONSUMER_SECRET ||
@@ -404,12 +515,13 @@ async function handleStkPush(request, response) {
         receipt: null,
         bundle,
         productType: isWifiPurchase ? 'wifi' : 'network',
-        offerId: wifiOffer ? wifiOffer.id : null,
+        offerId: isWifiPurchase ? wifiOffer.id : networkOffer.id,
         amount,
         phone,
         payingPhone: phone,
         receivingPhone,
-        fulfilled: false
+        fulfilled: false,
+        createdAt: new Date().toISOString()
       });
     }
 
@@ -517,6 +629,110 @@ async function handleMpesaCallback(request, response) {
   }
 }
 
+async function handleAdminOrders(request, response) {
+  if (request.method !== 'GET') {
+    sendJson(response, 405, { success: false, message: 'Method not allowed.' });
+    return;
+  }
+  const auth = verifyAdminToken(request);
+  if (!auth.ok) {
+    sendJson(response, auth.status, { success: false, message: auth.message });
+    return;
+  }
+
+  const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
+  const limit = Math.min(500, Math.max(1, Number(requestUrl.searchParams.get('limit') || 150)));
+  let orders = [];
+  let source = 'memory';
+
+  const cfg = supabaseConfig();
+  if (cfg) {
+    try {
+      const res = await fetch(
+        `${cfg.url}/rest/v1/mpesa_transactions?select=*&order=created_at.desc&limit=${limit}`,
+        {
+          headers: {
+            apikey: cfg.serviceKey,
+            Authorization: `Bearer ${cfg.serviceKey}`
+          }
+        }
+      );
+      if (res.ok) {
+        const rows = await res.json();
+        orders = Array.isArray(rows) ? rows.map(dbRowToRecord) : [];
+        source = 'supabase';
+      } else {
+        console.error('Supabase handleAdminOrders error:', res.status, await res.text());
+      }
+    } catch (error) {
+      console.error('Supabase handleAdminOrders failed:', error);
+    }
+  }
+
+  if (source === 'memory') {
+    orders = Array.from(transactions.values())
+      .map(record => ({ ...record }))
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')))
+      .slice(0, limit);
+  }
+
+  const summary = {
+    total: orders.length,
+    paid: 0,
+    pending: 0,
+    failed: 0,
+    unfulfilledPaid: 0,
+    revenuePaid: 0
+  };
+  for (const order of orders) {
+    if (order.status === 'SUCCESS') {
+      summary.paid += 1;
+      summary.revenuePaid += Number(order.amount || 0);
+      if (!order.fulfilled) summary.unfulfilledPaid += 1;
+    } else if (order.status === 'FAILED') {
+      summary.failed += 1;
+    } else {
+      summary.pending += 1;
+    }
+  }
+
+  sendJson(response, 200, { success: true, source, summary, orders });
+}
+
+async function handleAdminFulfill(request, response) {
+  if (request.method !== 'POST') {
+    sendJson(response, 405, { success: false, message: 'Method not allowed.' });
+    return;
+  }
+  const auth = verifyAdminToken(request);
+  if (!auth.ok) {
+    sendJson(response, auth.status, { success: false, message: auth.message });
+    return;
+  }
+
+  try {
+    const body = await readJson(request);
+    const checkoutRequestId = String(body.checkoutRequestId || '').trim();
+    if (!checkoutRequestId) {
+      sendJson(response, 400, { success: false, message: 'Missing checkoutRequestId.' });
+      return;
+    }
+    const existing = await loadTransaction(checkoutRequestId);
+    if (!existing) {
+      sendJson(response, 404, { success: false, message: 'Order not found.' });
+      return;
+    }
+    const fulfilled = Boolean(body.fulfilled);
+    const updated = await saveTransaction(checkoutRequestId, {
+      fulfilled,
+      fulfilledAt: fulfilled ? new Date().toISOString() : null
+    });
+    sendJson(response, 200, { success: true, order: updated });
+  } catch {
+    sendJson(response, 400, { success: false, message: 'Invalid JSON request.' });
+  }
+}
+
 async function handleRequest(request, response) {
   const requestUrl = new URL(request.url, `http://${request.headers.host || 'localhost'}`);
 
@@ -527,6 +743,16 @@ async function handleRequest(request, response) {
 
   if (request.method === 'POST' && requestUrl.pathname === '/api/mpesa/callback') {
     await handleMpesaCallback(request, response);
+    return;
+  }
+
+  if (request.method === 'GET' && requestUrl.pathname === '/api/admin/orders') {
+    await handleAdminOrders(request, response);
+    return;
+  }
+
+  if (request.method === 'POST' && requestUrl.pathname === '/api/admin/orders/fulfill') {
+    await handleAdminFulfill(request, response);
     return;
   }
 
@@ -596,7 +822,12 @@ module.exports = {
   handleRequest,
   handleStkPush,
   handleMpesaCallback,
+  handleAdminOrders,
+  handleAdminFulfill,
   checkTransactionStatus,
+  findNetworkOffer,
+  checkStkRateLimit,
+  resetRateLimits,
   sendJson,
   normalizePhone,
   darajaUrls,

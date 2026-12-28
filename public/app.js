@@ -231,7 +231,7 @@ async function pollMpesaStatus(checkoutRequestId, status, submitButton) {
   submitButton.removeAttribute('aria-busy');
 }
 
-async function submitMpesaCheckout({ payingInput, receivingInput, amountInput, status, submitButton, bundle }) {
+async function submitMpesaCheckout({ payingInput, receivingInput, amountInput, status, submitButton, bundle, offerId }) {
   const payingCheck = validateKenyanPhoneField(payingInput);
   const receivingCheck = validateKenyanPhoneField(receivingInput);
   const amountCheck = validateNetworkAmountField(amountInput);
@@ -267,7 +267,8 @@ async function submitMpesaCheckout({ payingInput, receivingInput, amountInput, s
         payingPhone: payingCheck.value,
         receivingPhone: receivingCheck.value,
         amount: amountCheck.value,
-        bundle
+        bundle,
+        offerId: offerId || undefined
       })
     });
     const result = await response.json();
@@ -304,6 +305,7 @@ function initNetworkOfferLinks() {
     const amountText = row.querySelector('strong')?.textContent || '';
     const validity = row.querySelector('small')?.textContent.trim();
     const amount = amountText.replace(/[^\d]/g, '');
+    const offerId = row.dataset.offerId || '';
     if (!name || !amount) return;
 
     row.setAttribute('role', 'link');
@@ -322,6 +324,7 @@ function initNetworkOfferLinks() {
         }
         const form = document.getElementById('networkDialogCheckoutForm');
         form.dataset.bundle = `${name}${validity ? ` - ${validity}` : ''}`;
+        form.dataset.offerId = offerId;
         const payingInput = document.getElementById('networkDialogPayingPhone');
         const receivingInput = document.getElementById('networkDialogReceivingPhone');
         const amountInput = document.getElementById('networkDialogAmountInput');
@@ -340,6 +343,7 @@ function initNetworkOfferLinks() {
         bundle: `${name} ${validity ? `- ${validity}` : ''}`,
         amount
       });
+      if (offerId) params.set('offerId', offerId);
       window.location.href = `network-payment.html?${params.toString()}`;
     };
 
@@ -385,7 +389,8 @@ function initNetworkCheckoutPrompt() {
       amountInput,
       status,
       submitButton,
-      bundle: form.dataset.bundle || 'RynCorp Internet Bundle'
+      bundle: form.dataset.bundle || 'RynCorp Internet Bundle',
+      offerId: form.dataset.offerId || ''
     });
   });
 }
@@ -397,6 +402,7 @@ function initNetworkCheckout() {
   const params = new URLSearchParams(window.location.search);
   const bundle = params.get('bundle') || 'RynCorp Internet Bundle';
   const amount = params.get('amount') || '';
+  const offerId = params.get('offerId') || '';
   document.getElementById('checkoutBundleName').textContent = bundle;
 
   const payingInput = document.getElementById('payingPhone');
@@ -423,7 +429,8 @@ function initNetworkCheckout() {
       amountInput,
       status,
       submitButton,
-      bundle
+      bundle,
+      offerId
     });
   });
 

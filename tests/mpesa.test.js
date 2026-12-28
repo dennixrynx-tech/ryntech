@@ -3,7 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { normalizePhone, server, transactions } = require('../server/server.js');
+const {
+  normalizePhone,
+  server,
+  transactions,
+  findNetworkOffer,
+  checkStkRateLimit,
+  resetRateLimits
+} = require('../server/server.js');
 
 test('normalizePhone handles various Kenyan phone number formats', () => {
   assert.equal(normalizePhone('0712345678'), '254712345678');
@@ -206,6 +213,111 @@ test('Supabase persistence preserves receivingPhone and status endpoint omits ph
     else process.env.SUPABASE_URL = originalUrl;
     if (originalKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
     else process.env.SUPABASE_SERVICE_ROLE_KEY = originalKey;
+    testServer.close();
+  }
+});
+
+test('findNetworkOffer resolves official catalog prices and rejects unknown offers', () => {
+  const data1gb = findNetworkOffer('data-1gb-1hr');
+  assert.equal(data1gb.price, 19);
+
+  const tunukiwa1gb = findNetworkOffer('tunukiwa-1gb-1hr');
+  assert.equal(tunukiwa1gb.price, 24);
+
+  // Legacy client fallback (no offerId) disambiguates identical labels using amount
+  assert.equal(findNetworkOffer(null, '1GB - 1 hour · Available 11PM–7PM', 19)?.id, 'data-1gb-1hr');
+  assert.equal(findNetworkOffer(null, '1GB - 1 hour · Available 11PM–7PM', 24)?.id, 'tunukiwa-1gb-1hr');
+  assert.equal(findNetworkOffer(null, '1GB - 1 hour · Available 11PM–7PM', 1), null);
+  assert.equal(findNetworkOffer('non-existent-offer'), null);
+});
+
+test('STK rate limiter throttles repeated attempts per phone number', () => {
+  resetRateLimits();
+  for (let i = 0; i < 4; i++) {
+    assert.equal(checkStkRateLimit('127.0.0.10', '254712111222').allowed, true);
+  }
+  const blocked = checkStkRateLimit('127.0.0.10', '254712111222');
+  assert.equal(blocked.allowed, false);
+  assert.ok(blocked.retryAfterSec >= 1);
+  resetRateLimits();
+});
+
+test('handleAdminOrders and handleAdminFulfill enforce token auth and update fulfillment', async () => {
+  const originalToken = process.env.ADMIN_DASHBOARD_TOKEN;
+  const testServer = http.createServer(server.listeners('request')[0]);
+  await new Promise(resolve => testServer.listen(0, '127.0.0.1', resolve));
+  const testPort = testServer.address().port;
+  const checkoutId = 'ws_TEST_ADMIN_' + Date.now();
+  transactions.set(checkoutId, {
+    checkoutRequestId: checkoutId,
+    status: 'SUCCESS',
+    bundle: '1GB - 1 hour',
+    amount: 19,
+    payingPhone: '254712000010',
+    receivingPhone: '254799000020',
+    receipt: 'ADM123',
+    fulfilled: false,
+    createdAt: new Date().toISOString()
+  });
+
+  try {
+    delete process.env.ADMIN_DASHBOARD_TOKEN;
+    const unconf = await fetch(`http://127.0.0.1:${testPort}/api/admin/orders`);
+    assert.equal(unconf.status, 503);
+
+    process.env.ADMIN_DASHBOARD_TOKEN = 'secret-test-token-123';
+    const badAuth = await fetch(`http://127.0.0.1:${testPort}/api/admin/orders`, {
+      headers: { Authorization: 'Bearer wrong-token' }
+    });
+    assert.equal(badAuth.status, 401);
+
+    const listRes = await fetch(`http://127.0.0.1:${testPort}/api/admin/orders`, {
+      headers: { Authorization: 'Bearer secret-test-token-123' }
+    });
+    assert.equal(listRes.status, 200);
+    const listJson = await listRes.json();
+    assert.equal(listJson.success, true);
+    assert.ok(listJson.orders.some(o => o.checkoutRequestId === checkoutId));
+
+    const fulfillRes = await fetch(`http://127.0.0.1:${testPort}/api/admin/orders/fulfill`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer secret-test-token-123'
+      },
+      body: JSON.stringify({ checkoutRequestId: checkoutId, fulfilled: true })
+    });
+    assert.equal(fulfillRes.status, 200);
+    assert.equal((await fulfillRes.json()).order.fulfilled, true);
+    assert.equal(transactions.get(checkoutId).fulfilled, true);
+  } finally {
+    transactions.delete(checkoutId);
+    if (originalToken === undefined) delete process.env.ADMIN_DASHBOARD_TOKEN;
+    else process.env.ADMIN_DASHBOARD_TOKEN = originalToken;
+    testServer.close();
+  }
+});
+
+test('handleStkPush rejects unknown network offers before calling Daraja', async () => {
+  resetRateLimits();
+  const testServer = http.createServer(server.listeners('request')[0]);
+  await new Promise(resolve => testServer.listen(0, '127.0.0.1', resolve));
+  const testPort = testServer.address().port;
+  try {
+    const res = await fetch(`http://127.0.0.1:${testPort}/api/mpesa/stk-push`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        payingPhone: '0712345678',
+        receivingPhone: '0712345678',
+        amount: 1,
+        bundle: 'Fake tampered bundle'
+      })
+    });
+    assert.equal(res.status, 400);
+    const json = await res.json();
+    assert.equal(json.success, false);
+  } finally {
     testServer.close();
   }
 });

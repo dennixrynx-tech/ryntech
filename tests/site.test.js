@@ -3,10 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { server } = require('../server');
-const { calculateMotorEstimate } = require('../engineering-tools');
+const { server } = require('../server/server.js');
+const { calculateMotorEstimate } = require('../public/engineering-tools.js');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'public');
 
 test('sitemap lists the main public pages', () => {
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -16,7 +16,7 @@ test('sitemap lists the main public pages', () => {
 });
 
 test('all root HTML pages publish absolute social metadata and load the shared site shell', () => {
-  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+.html$/i.test(file));
+  const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+.html$/i.test(file) && file !== 'admin.html');
   assert.ok(pages.length > 0);
 
   for (const file of pages) {
@@ -128,29 +128,28 @@ test('main HTML pages contain viewport and stylesheet metadata', () => {
   }
 });
 
-test('Network Solutions includes the flyer bundles and corrected offer prices', () => {
+test('Network Solutions includes the flyer bundles and matches network-offers.json', () => {
   const html = fs.readFileSync(path.join(root, 'network-offers.html'), 'utf8');
-  const flyerOffers = [
-    '<span>45 minutes</span><strong>KSh 23</strong>',
-    '<span>50 minutes</span><strong>KSh 51</strong>',
-    '<span>250MB + 50 SMS</span><strong>KSh 26</strong>',
-    '<span>750MB + SMS</span><strong>KSh 56</strong>',
-    '<span>2GB</span><strong>KSh 110</strong>',
-    '<span>3,000 minutes</span><strong>KSh 501</strong>',
-    '<span>21GB</span><strong>KSh 1,001</strong>',
-    '<span>800 minutes</span><strong>KSh 1,002</strong>',
-    '<span>250 SMS</span><strong>KSh 20</strong>',
-    '<span>1,500 SMS</span><strong>KSh 101</strong>',
-    '<span>3,500 SMS</span><strong>KSh 201</strong>'
-  ];
-
-  for (const offer of flyerOffers) {
-    assert.ok(html.includes(offer), `Missing flyer offer: ${offer}`);
+  const catalog = JSON.parse(fs.readFileSync(path.join(root, 'network-offers.json'), 'utf8'));
+  for (const offer of catalog) {
+    assert.ok(html.includes(`data-offer-id="${offer.id}"`), `Missing data-offer-id for ${offer.id}`);
+    const formattedPrice = `KSh ${offer.price.toLocaleString('en-US')}`;
+    assert.ok(
+      html.includes(`<span>${offer.name}</span><strong>${formattedPrice}</strong>`),
+      `Missing or mismatched offer row for ${offer.id}: ${offer.name} / ${formattedPrice}`
+    );
   }
 
   assert.match(html, /KSh 19 and KSh 24 1GB, 1-hour bundles are available 11PM–7PM/);
   assert.doesNotMatch(html, /<span>60 minutes<\/span><strong>KSh 51<\/strong>/);
   assert.doesNotMatch(html, /<span>21GB<\/span><strong>KSh 999<\/strong>/);
+});
+
+test('robots.txt references sitemap and blocks private paths', () => {
+  const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+  assert.match(robots, /Disallow:\s*\/api\//);
+  assert.match(robots, /Disallow:\s*\/admin/);
+  assert.match(robots, /Sitemap:\s*https:\/\/ryncorp\.tech\/sitemap\.xml/);
 });
 
 test('Explore Services presents separate animated pills with a warm light palette', () => {

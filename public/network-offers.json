@@ -1,0 +1,30 @@
+[
+  { "id": "data-1gb-1hr", "category": "data", "name": "1GB", "validity": "1 hour · Available 11PM–7PM", "price": 19 },
+  { "id": "data-250mb-24hr", "category": "data", "name": "250MB", "validity": "24 hours", "price": 20 },
+  { "id": "data-400mb-7d", "category": "data", "name": "400MB", "validity": "7 days", "price": 49 },
+  { "id": "data-1gb-midnight", "category": "data", "name": "1GB", "validity": "Until midnight", "price": 55 },
+  { "id": "data-750mb-50sms-24hr", "category": "data", "name": "750MB + 50 SMS", "validity": "24 hours", "price": 50 },
+  { "id": "data-1-5gb-3hr", "category": "data", "name": "1.5GB", "validity": "3 hours · Available 11PM–7PM", "price": 52 },
+  { "id": "data-1-5gb-24hr", "category": "data", "name": "1.5GB", "validity": "24 hours", "price": 99 },
+
+  { "id": "voice-45min-3hr", "category": "minutes", "name": "45 minutes", "validity": "3 hours", "price": 23 },
+  { "id": "voice-50min-midnight", "category": "minutes", "name": "50 minutes", "validity": "Until midnight", "price": 51 },
+  { "id": "voice-250min-7d", "category": "minutes", "name": "250 minutes", "validity": "7 days", "price": 199 },
+
+  { "id": "tunukiwa-1gb-1hr", "category": "tunukiwa", "name": "1GB", "validity": "1 hour · Available 11PM–7PM", "price": 24 },
+  { "id": "tunukiwa-250mb-50sms-24hr", "category": "tunukiwa", "name": "250MB + 50 SMS", "validity": "24 hours", "price": 26 },
+  { "id": "tunukiwa-750mb-50sms-24hr", "category": "tunukiwa", "name": "750MB + 50 SMS", "validity": "24 hours", "price": 56 },
+  { "id": "tunukiwa-1-5gb-24hr", "category": "tunukiwa", "name": "1.5GB", "validity": "24 hours", "price": 110 },
+
+  { "id": "monthly-7gb-30d", "category": "monthly", "name": "7GB", "validity": "30 days", "price": 500 },
+  { "id": "monthly-3000min-30d", "category": "monthly", "name": "3,000 minutes", "validity": "30 days", "price": 501 },
+  { "id": "monthly-8gb-400min-30d", "category": "monthly", "name": "8GB + 400 minutes", "validity": "30 days", "price": 999 },
+  { "id": "monthly-21gb-30d", "category": "monthly", "name": "21GB", "validity": "30 days", "price": 1001 },
+  { "id": "monthly-800min-30d", "category": "monthly", "name": "800 minutes", "validity": "30 days", "price": 1002 },
+
+  { "id": "sms-20-24hr", "category": "sms", "name": "20 SMS", "validity": "24 hours", "price": 5 },
+  { "id": "sms-200-24hr", "category": "sms", "name": "200 SMS", "validity": "24 hours", "price": 10 },
+  { "id": "sms-1000-7d", "category": "sms", "name": "1,000 SMS", "validity": "7 days", "price": 30 },
+  { "id": "sms-1500-30d", "category": "sms", "name": "1,500 SMS", "validity": "30 days", "price": 101 },
+  { "id": "sms-3500-30d", "category": "sms", "name": "3,500 SMS", "validity": "30 days", "price": 201 }
+]

@@ -14,7 +14,7 @@ const root = path.resolve(__dirname, '..');
 const sourceRoot = path.join(root, 'public');
 
 // Site files that are not picked up by extension.
-const EXTRA_FILES = ['manifest.json', 'wifi-offers.json', 'Dennis_Kimutai_CV_.pdf', 'contact.vcf'];
+const EXTRA_FILES = ['manifest.json', 'wifi-offers.json', 'network-offers.json', 'Dennis_Kimutai_CV_.pdf', 'contact.vcf'];
 
 // Folders the pages actually use. Deliberately left out: assets/downloads (the
 // apk, pointless inside the app itself), assets/wallpapers and
@@ -22,8 +22,8 @@ const EXTRA_FILES = ['manifest.json', 'wifi-offers.json', 'Dennis_Kimutai_CV_.pd
 // project: server/, tests, supabase, node_modules, android, .env.
 const FOLDERS = ['images', 'assets/fonts', 'assets/technical-projects'];
 
-// WEBSITE.HTML is a stray old page nothing links to.
-const SKIP_FILES = new Set(['server.js', 'WEBSITE.HTML']);
+// Private or web-only files that should not ship inside the Android app.
+const SKIP_FILES = new Set(['server.js', 'WEBSITE.HTML', 'admin.html', 'robots.txt', 'sw.js']);
 
 function walk(dir) {
   if (!fs.existsSync(dir)) return [];
