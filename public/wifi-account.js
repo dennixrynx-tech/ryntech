@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       `M-Pesa number: ${phone}`,
       `M-Pesa receipt: ${receipt || 'I will provide the receipt from my M-Pesa SMS'}`
     ].join('\n');
-    activationContact.href = `https://wa.me/254715990127?text=${encodeURIComponent(message)}`;
+    activationContact.href = `https://wa.me/254715992618?text=${encodeURIComponent(message)}`;
     activationContact.hidden = false;
   }
 

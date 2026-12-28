@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Landlord or caretaker approval: Yes',
       `Location: ${mapsLink}`
     ].join('\n');
-    const whatsappUrl = `https://wa.me/254715990127?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/254715992618?text=${encodeURIComponent(message)}`;
     whatsappLink.href = whatsappUrl;
     whatsappLink.hidden = false;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
