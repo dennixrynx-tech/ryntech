@@ -185,10 +185,141 @@ function timestampNow() {
   return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
 }
 
+function supabaseConfig() {
+  const url = String(process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!url || !serviceKey) return null;
+  return { url, serviceKey };
+}
+
+function recordToDbRow(checkoutRequestId, record) {
+  const row = { checkout_request_id: checkoutRequestId };
+  if (record.merchantRequestId !== undefined) row.merchant_request_id = record.merchantRequestId;
+  if (record.status !== undefined) row.status = record.status;
+  if (record.productType !== undefined) row.product_type = record.productType;
+  if (record.offerId !== undefined) row.offer_id = record.offerId;
+  if (record.bundle !== undefined) row.bundle = record.bundle;
+  if (record.amount !== undefined && record.amount !== null) row.amount = Number(record.amount);
+  const paying = record.payingPhone !== undefined ? record.payingPhone : record.phone;
+  if (paying !== undefined) row.paying_phone = paying;
+  if (record.receivingPhone !== undefined) row.receiving_phone = record.receivingPhone;
+  if (record.receipt !== undefined) row.receipt = record.receipt;
+  if (record.resultCode !== undefined) row.result_code = Number(record.resultCode);
+  if (record.resultDescription !== undefined) row.result_description = record.resultDescription;
+  if (record.transactionDate !== undefined) row.transaction_date = String(record.transactionDate);
+  if (record.fulfilled !== undefined) row.fulfilled = Boolean(record.fulfilled);
+  if (record.fulfilledAt !== undefined) row.fulfilled_at = record.fulfilledAt;
+  return row;
+}
+
+function dbRowToRecord(row) {
+  return {
+    checkoutRequestId: row.checkout_request_id,
+    merchantRequestId: row.merchant_request_id || null,
+    status: row.status || 'PENDING',
+    productType: row.product_type || 'network',
+    offerId: row.offer_id || null,
+    bundle: row.bundle || 'RynCorp Internet Bundle',
+    amount: row.amount ?? null,
+    phone: row.paying_phone || null,
+    payingPhone: row.paying_phone || null,
+    receivingPhone: row.receiving_phone || null,
+    receipt: row.receipt || null,
+    resultCode: row.result_code ?? null,
+    resultDescription: row.result_description || null,
+    transactionDate: row.transaction_date || null,
+    fulfilled: Boolean(row.fulfilled),
+    fulfilledAt: row.fulfilled_at || null
+  };
+}
+
+async function saveTransaction(checkoutRequestId, record) {
+  if (!checkoutRequestId) return record;
+  const existing = transactions.get(checkoutRequestId) || {};
+  const merged = { ...existing, ...record, checkoutRequestId };
+  transactions.set(checkoutRequestId, merged);
+
+  const cfg = supabaseConfig();
+  if (!cfg) return merged;
+
+  try {
+    const dbRow = recordToDbRow(checkoutRequestId, record);
+    const res = await fetch(`${cfg.url}/rest/v1/mpesa_transactions?on_conflict=checkout_request_id`, {
+      method: 'POST',
+      headers: {
+        apikey: cfg.serviceKey,
+        Authorization: `Bearer ${cfg.serviceKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=representation'
+      },
+      body: JSON.stringify(dbRow)
+    });
+    if (res.ok) {
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows[0]) {
+        const persisted = dbRowToRecord(rows[0]);
+        transactions.set(checkoutRequestId, persisted);
+        return persisted;
+      }
+    } else {
+      console.error('Supabase saveTransaction error:', res.status, await res.text());
+    }
+  } catch (error) {
+    console.error('Supabase saveTransaction failed:', error);
+  }
+
+  return merged;
+}
+
+async function loadTransaction(checkoutRequestId) {
+  if (!checkoutRequestId) return null;
+  const cfg = supabaseConfig();
+  if (cfg) {
+    try {
+      const res = await fetch(
+        `${cfg.url}/rest/v1/mpesa_transactions?checkout_request_id=eq.${encodeURIComponent(checkoutRequestId)}&select=*&limit=1`,
+        {
+          headers: {
+            apikey: cfg.serviceKey,
+            Authorization: `Bearer ${cfg.serviceKey}`
+          }
+        }
+      );
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0]) {
+          const loaded = dbRowToRecord(rows[0]);
+          transactions.set(checkoutRequestId, loaded);
+          return loaded;
+        }
+      } else {
+        console.error('Supabase loadTransaction error:', res.status, await res.text());
+      }
+    } catch (error) {
+      console.error('Supabase loadTransaction failed:', error);
+    }
+  }
+
+  return transactions.get(checkoutRequestId) || null;
+}
+
+function publicTransactionView(record) {
+  return {
+    checkoutRequestId: record.checkoutRequestId,
+    status: record.status || 'PENDING',
+    receipt: record.receipt || null,
+    amount: record.amount ?? null,
+    bundle: record.bundle || null,
+    resultCode: record.resultCode ?? null,
+    resultDescription: record.resultDescription || null
+  };
+}
+
 async function handleStkPush(request, response) {
   try {
     const body = await readJson(request);
-    const phone = normalizePhone(body.phone);
+    const phone = normalizePhone(body.payingPhone || body.phone);
+    const receivingPhone = normalizePhone(body.receivingPhone) || phone;
     const isWifiPurchase = body.productType === 'wifi';
     const wifiOffer = isWifiPurchase
       ? wifiOffers.find(offer => offer.id === body.offerId)
@@ -267,14 +398,18 @@ async function handleStkPush(request, response) {
 
     const checkoutRequestId = data.CheckoutRequestID;
     if (checkoutRequestId) {
-      transactions.set(checkoutRequestId, {
+      await saveTransaction(checkoutRequestId, {
+        merchantRequestId: data.MerchantRequestID || null,
         status: 'PENDING',
         receipt: null,
         bundle,
         productType: isWifiPurchase ? 'wifi' : 'network',
         offerId: wifiOffer ? wifiOffer.id : null,
         amount,
-        phone
+        phone,
+        payingPhone: phone,
+        receivingPhone,
+        fulfilled: false
       });
     }
 
@@ -290,13 +425,13 @@ async function handleStkPush(request, response) {
 }
 
 async function checkTransactionStatus(checkoutRequestId) {
-  let record = transactions.get(checkoutRequestId);
+  let record = await loadTransaction(checkoutRequestId);
   if (!record) {
     record = { status: 'PENDING', checkoutRequestId };
   }
 
   if (record.status !== 'PENDING') {
-    return record;
+    return publicTransactionView(record);
   }
 
   try {
@@ -323,37 +458,38 @@ async function checkTransactionStatus(checkoutRequestId) {
     const queryData = await queryResponse.json();
     if (queryData && queryData.ResultCode !== undefined) {
       const code = Number(queryData.ResultCode);
-      record.resultCode = code;
-      record.resultDescription = queryData.ResultDesc;
-      record.status = code === 0 ? 'SUCCESS' : 'FAILED';
-      transactions.set(checkoutRequestId, record);
+      record = await saveTransaction(checkoutRequestId, {
+        resultCode: code,
+        resultDescription: queryData.ResultDesc,
+        status: code === 0 ? 'SUCCESS' : 'FAILED'
+      });
     }
   } catch (error) {
     console.error('M-Pesa STK status query error:', error);
   }
 
-  return record;
+  return publicTransactionView(record);
 }
 
-function handleMpesaCallback(request, response) {
-  readJson(request).then(body => {
+async function handleMpesaCallback(request, response) {
+  try {
+    const body = await readJson(request);
     const callback = body.Body && body.Body.stkCallback;
     if (!callback || !callback.CheckoutRequestID) {
       sendJson(response, 400, { success: false, message: 'Invalid Safaricom callback.' });
       return;
     }
 
-    let record = transactions.get(callback.CheckoutRequestID);
-    if (!record) {
-      record = {
-        checkoutRequestId: callback.CheckoutRequestID,
-        bundle: 'RynCorp Internet Bundle'
-      };
+    const existing = await loadTransaction(callback.CheckoutRequestID);
+    const patch = {
+      merchantRequestId: callback.MerchantRequestID || existing?.merchantRequestId || null,
+      status: Number(callback.ResultCode) === 0 ? 'SUCCESS' : 'FAILED',
+      resultCode: Number(callback.ResultCode),
+      resultDescription: callback.ResultDesc
+    };
+    if (!existing) {
+      patch.bundle = 'RynCorp Internet Bundle';
     }
-
-    record.status = callback.ResultCode === 0 ? 'SUCCESS' : 'FAILED';
-    record.resultCode = callback.ResultCode;
-    record.resultDescription = callback.ResultDesc;
 
     if (Array.isArray(callback.CallbackMetadata?.Item)) {
       const metadata = Object.fromEntries(
@@ -361,15 +497,24 @@ function handleMpesaCallback(request, response) {
           .filter(item => item && item.Name)
           .map(item => [item.Name, item.Value])
       );
-      record.receipt = metadata.MpesaReceiptNumber || record.receipt || null;
-      if (metadata.Amount) record.amount = metadata.Amount;
-      if (metadata.PhoneNumber) record.phone = String(metadata.PhoneNumber);
-      if (metadata.TransactionDate) record.transactionDate = metadata.TransactionDate;
+      if (metadata.MpesaReceiptNumber) patch.receipt = metadata.MpesaReceiptNumber;
+      if (metadata.Amount) patch.amount = Number(metadata.Amount);
+      if (metadata.PhoneNumber) {
+        const paying = String(metadata.PhoneNumber);
+        patch.phone = paying;
+        patch.payingPhone = paying;
+        if (!existing?.receivingPhone) {
+          patch.receivingPhone = paying;
+        }
+      }
+      if (metadata.TransactionDate) patch.transactionDate = String(metadata.TransactionDate);
     }
 
-    transactions.set(callback.CheckoutRequestID, record);
+    await saveTransaction(callback.CheckoutRequestID, patch);
     sendJson(response, 200, { ResultCode: 0, ResultDesc: 'Callback received successfully' });
-  }).catch(() => sendJson(response, 400, { success: false, message: 'Invalid callback JSON.' }));
+  } catch {
+    sendJson(response, 400, { success: false, message: 'Invalid callback JSON.' });
+  }
 }
 
 async function handleRequest(request, response) {
@@ -381,7 +526,7 @@ async function handleRequest(request, response) {
   }
 
   if (request.method === 'POST' && requestUrl.pathname === '/api/mpesa/callback') {
-    handleMpesaCallback(request, response);
+    await handleMpesaCallback(request, response);
     return;
   }
 

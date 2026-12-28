@@ -94,3 +94,118 @@ test('handleMpesaCallback handles successful and failed payment callbacks', asyn
     testServer.close();
   }
 });
+
+test('Supabase persistence preserves receivingPhone and status endpoint omits phone numbers', async () => {
+  const originalUrl = process.env.SUPABASE_URL;
+  const originalKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const originalFetch = global.fetch;
+
+  const checkoutId = 'ws_TEST_SUPA_' + Date.now();
+  const dbRows = new Map([
+    [checkoutId, {
+      checkout_request_id: checkoutId,
+      merchant_request_id: 'm-supa-1',
+      status: 'PENDING',
+      product_type: 'network',
+      offer_id: null,
+      bundle: '1GB 1Hr',
+      amount: 19,
+      paying_phone: '254712000001',
+      receiving_phone: '254799000002',
+      receipt: null,
+      result_code: null,
+      result_description: null,
+      transaction_date: null,
+      fulfilled: false,
+      fulfilled_at: null
+    }]
+  ]);
+
+  const seenCalls = [];
+  process.env.SUPABASE_URL = 'https://example.supabase.co';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
+
+  global.fetch = async (url, options = {}) => {
+    const urlStr = String(url);
+    if (urlStr.startsWith('https://example.supabase.co/rest/v1/mpesa_transactions')) {
+      seenCalls.push({ url: urlStr, method: options.method || 'GET', body: options.body ? JSON.parse(options.body) : null });
+      if ((options.method || 'GET') === 'GET') {
+        const match = urlStr.match(/checkout_request_id=eq\.([^&]+)/);
+        const key = match ? decodeURIComponent(match[1]) : null;
+        const row = key ? dbRows.get(key) : null;
+        return new Response(JSON.stringify(row ? [row] : []), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+      if (options.method === 'POST') {
+        const patch = JSON.parse(options.body);
+        const existing = dbRows.get(patch.checkout_request_id) || {};
+        const merged = { ...existing, ...patch };
+        dbRows.set(patch.checkout_request_id, merged);
+        return new Response(JSON.stringify([merged]), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    }
+    return originalFetch(url, options);
+  };
+
+  const testServer = http.createServer(server.listeners('request')[0]);
+  await new Promise(resolve => testServer.listen(0, '127.0.0.1', resolve));
+  const testPort = testServer.address().port;
+
+  try {
+    // Callback arrives on a cold serverless instance (not in local Map)
+    transactions.delete(checkoutId);
+    const cbRes = await originalFetch(`http://127.0.0.1:${testPort}/api/mpesa/callback`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        Body: {
+          stkCallback: {
+            MerchantRequestID: 'm-supa-1',
+            CheckoutRequestID: checkoutId,
+            ResultCode: 0,
+            ResultDesc: 'The service request is processed successfully.',
+            CallbackMetadata: {
+              Item: [
+                { Name: 'Amount', Value: 19 },
+                { Name: 'MpesaReceiptNumber', Value: 'SUPA123ABC' },
+                { Name: 'PhoneNumber', Value: 254712000001 }
+              ]
+            }
+          }
+        }
+      })
+    });
+    assert.equal(cbRes.status, 200);
+    const stored = dbRows.get(checkoutId);
+    assert.equal(stored.status, 'SUCCESS');
+    assert.equal(stored.receipt, 'SUPA123ABC');
+    assert.equal(stored.paying_phone, '254712000001');
+    assert.equal(stored.receiving_phone, '254799000002');
+    assert.ok(seenCalls.some(call => call.method === 'POST'));
+
+    // Status check on another cold serverless instance returns public view only
+    transactions.delete(checkoutId);
+    const statusRes = await originalFetch(`http://127.0.0.1:${testPort}/api/mpesa/status/${checkoutId}`);
+    assert.equal(statusRes.status, 200);
+    const statusJson = await statusRes.json();
+    assert.equal(statusJson.status, 'SUCCESS');
+    assert.equal(statusJson.receipt, 'SUPA123ABC');
+    assert.equal(statusJson.amount, 19);
+    assert.equal(statusJson.bundle, '1GB 1Hr');
+    assert.equal('payingPhone' in statusJson, false);
+    assert.equal('receivingPhone' in statusJson, false);
+    assert.equal('phone' in statusJson, false);
+  } finally {
+    global.fetch = originalFetch;
+    if (originalUrl === undefined) delete process.env.SUPABASE_URL;
+    else process.env.SUPABASE_URL = originalUrl;
+    if (originalKey === undefined) delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    else process.env.SUPABASE_SERVICE_ROLE_KEY = originalKey;
+    testServer.close();
+  }
+});
