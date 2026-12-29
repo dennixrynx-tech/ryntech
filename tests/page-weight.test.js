@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
-const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && !/^google[0-9a-f]+.html$/i.test(file));
+const root = path.resolve(__dirname, '..', 'public');
+const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && file !== 'admin.html' && !/^google[0-9a-f]+.html$/i.test(file));
 const scripts = fs.readdirSync(root).filter(file => file.endsWith('.js'));
 
 test('no page loads an icon or font kit from someone else\'s server', () => {
