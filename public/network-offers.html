@@ -286,6 +286,7 @@
         </button>
 
         <img id="offersBadgeImg" src="images/network-offers-badge.jpg" alt="RynCorp Networks Solutions Offers" class="network-offers-badge-img">
+        <a id="offersBadgeLink" class="network-offers-badge-link" href="https://ryncorp.tech/network-offers.html" aria-label="Open the Ryncorp Network Solutions offers page" hidden></a>
 
         <button type="button" id="nextOffersBadgeBtn" class="network-offers-badge-nav network-offers-badge-next" aria-label="Next offer badge" title="Next offer badge">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -330,12 +331,27 @@
         'images/network-offers-badge-9.jpg',
         'images/network-offers-badge-10.jpg'
       ];
+      // Clickable areas over the printed link on each offer badge (percentages of the image).
+      const badgeHotspots = [
+        null,
+        { x1: 51.98, y1: 84.11, x2: 96.05, y2: 89.82 },
+        { x1: 51.07, y1: 82.14, x2: 96.72, y2: 88.21 },
+        { x1: 53.79, y1: 77.86, x2: 96.50, y2: 84.46 },
+        { x1: 53.11, y1: 76.34, x2: 96.61, y2: 91.52 },
+        { x1: 51.50, y1: 84.20, x2: 96.99, y2: 89.06 },
+        { x1: 51.50, y1: 84.20, x2: 96.99, y2: 89.06 },
+        { x1: 51.50, y1: 84.20, x2: 96.99, y2: 89.06 },
+        { x1: 51.50, y1: 84.20, x2: 96.99, y2: 89.06 }
+      ];
       let index = 0;
       let touchStartX = null;
+      let suppressHotspotClick = false;
       const openBtn = document.getElementById('openOffersBadgeBtn');
       const dialog = document.getElementById('networkOffersBadgeDialog');
       const closeBtn = document.getElementById('closeOffersBadgeBtn');
       const img = document.getElementById('offersBadgeImg');
+      const hotspot = document.getElementById('offersBadgeLink');
+      const viewport = img && img.closest('.network-offers-badge-viewport');
       const counter = document.getElementById('offersBadgeCounter');
       const downloadBtn = document.getElementById('downloadOffersBadgeBtn');
       const dotsContainer = document.getElementById('offersBadgeDots');
@@ -364,6 +380,20 @@
         });
       };
 
+      const positionHotspot = () => {
+        if (!hotspot) return;
+        const spot = badgeHotspots[index];
+        if (!spot || !viewport || !img.offsetWidth || !img.offsetHeight) {
+          hotspot.hidden = true;
+          return;
+        }
+        hotspot.hidden = false;
+        hotspot.style.left = (img.offsetLeft + img.offsetWidth * spot.x1 / 100) + 'px';
+        hotspot.style.top = (img.offsetTop + img.offsetHeight * spot.y1 / 100) + 'px';
+        hotspot.style.width = (img.offsetWidth * (spot.x2 - spot.x1) / 100) + 'px';
+        hotspot.style.height = (img.offsetHeight * (spot.y2 - spot.y1) / 100) + 'px';
+      };
+
       const render = (direction = 0) => {
         if (direction !== 0) {
           img.classList.remove('is-sliding-left', 'is-sliding-right');
@@ -372,6 +402,7 @@
         }
         img.src = badges[index];
         img.alt = `RynCorp Networks Solutions Offers Badge ${index + 1} of ${badges.length}`;
+        positionHotspot();
         if (downloadBtn) {
           downloadBtn.href = badges[index];
           downloadBtn.setAttribute('download', `ryncorp-offer-badge-${index + 1}.jpg`);
@@ -398,6 +429,7 @@
         index = 0;
         render(0);
         dialog.showModal();
+        requestAnimationFrame(positionHotspot);
       });
       closeBtn?.addEventListener('click', () => dialog.close());
       downloadBtn?.addEventListener('click', (e) => {
@@ -422,19 +454,38 @@
         }
       });
 
-      img.addEventListener('touchstart', (e) => {
+      const onBadgeTouchStart = (e) => {
+        suppressHotspotClick = false;
         touchStartX = e.changedTouches[0]?.screenX ?? null;
-      }, { passive: true });
+      };
 
-      img.addEventListener('touchend', (e) => {
+      const onBadgeTouchEnd = (e) => {
         if (touchStartX === null) return;
         const deltaX = (e.changedTouches[0]?.screenX ?? touchStartX) - touchStartX;
         touchStartX = null;
         if (Math.abs(deltaX) > 40) {
+          suppressHotspotClick = true;
           if (deltaX < 0) goNext();
           else goPrev();
         }
-      }, { passive: true });
+      };
+
+      img.addEventListener('touchstart', onBadgeTouchStart, { passive: true });
+      img.addEventListener('touchend', onBadgeTouchEnd, { passive: true });
+
+      img.addEventListener('load', positionHotspot);
+      window.addEventListener('resize', positionHotspot);
+
+      if (hotspot) {
+        hotspot.addEventListener('touchstart', onBadgeTouchStart, { passive: true });
+        hotspot.addEventListener('touchend', onBadgeTouchEnd, { passive: true });
+        hotspot.addEventListener('click', (e) => {
+          if (suppressHotspotClick) {
+            e.preventDefault();
+            suppressHotspotClick = false;
+          }
+        });
+      }
 
       dialog.addEventListener('click', (e) => {
         if (e.target === dialog || e.target.classList.contains('network-offers-badge-stage')) {

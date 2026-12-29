@@ -7108,6 +7108,7 @@ img, svg, video, canvas, dialog { max-width: 100%; }
   letter-spacing: 0.04em;
 }
 .network-offers-badge-viewport {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
@@ -7116,6 +7117,18 @@ img, svg, video, canvas, dialog { max-width: 100%; }
   align-items: center;
   justify-content: center;
   gap: 1rem;
+}
+.network-offers-badge-link {
+  position: absolute;
+  z-index: 2;
+  border-radius: 9px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.network-offers-badge-link:focus-visible {
+  outline: 2px solid #f5cf6b;
+  outline-offset: 2px;
+  background: rgba(245, 207, 107, 0.14);
 }
 .network-offers-badge-img {
   display: block;
