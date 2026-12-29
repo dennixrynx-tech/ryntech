@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'public');
 
 test('the landing page carries no sign-up form of its own and sends visitors to the working portal', () => {
   const landing = fs.readFileSync(path.join(root, 'index.html'), 'utf8');

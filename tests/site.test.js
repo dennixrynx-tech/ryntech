@@ -277,7 +277,7 @@ test('founder profile provides the four requested chapters and verification link
   const contactLinks = html.match(/<div class="founder-contact-links">([\s\S]*?)<\/div>/);
   assert.ok(contactLinks, 'Missing founder contact links');
   assert.match(contactLinks[1], /href="mailto:dennixrynx@gmail\.com"/);
-  assert.match(contactLinks[1], /href="https:\/\/wa\.me\/254715990127"/);
+  assert.match(contactLinks[1], /href="https:\/\/wa\.me\/254715992618"/);
   assert.match(contactLinks[1], /href="https:\/\/www\.linkedin\.com\/in\/eng-dennis-kimutai-korir-48b65b253"/);
   assert.match(contactLinks[1], /href="tel:\+254715990127"/);
   assert.equal((contactLinks[1].match(/<a\b/g) || []).length, 4);

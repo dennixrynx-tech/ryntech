@@ -3,9 +3,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { server } = require('../server');
+const { server } = require('../server/server.js');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'public');
 const sitemapPath = path.join(root, 'sitemap.xml');
 
 function readSitemap() {
@@ -24,7 +24,7 @@ function readPage(file) {
   };
 }
 
-const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && file !== '404.html' && !/^google[0-9a-f]+.html$/i.test(file));
+const pages = fs.readdirSync(root).filter(file => file.endsWith('.html') && file !== '404.html' && file !== 'admin.html' && !/^google[0-9a-f]+.html$/i.test(file));
 
 test('robots.txt allows crawling and names the sitemap', () => {
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');

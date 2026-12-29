@@ -4,8 +4,30 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'public');
 const ORIGIN = 'https://ryncorp.tech';
+const CACHE_NAME = 'ryncorp-v3';
+
+// The files the worker precaches on install (see ASSETS in public/sw.js).
+const PRECACHED = [
+  '/',
+  '/home',
+  '/network-offers',
+  '/network-payment',
+  '/styles.css',
+  '/site-shell.css',
+  '/site-shell.js',
+  '/icons.css',
+  '/app.js',
+  '/manifest.json',
+  '/network-offers.json',
+  '/images/RYNCORPLOGO.png',
+  '/images/icon-192.png'
+];
+
+function absolute(url) {
+  return new URL(typeof url === 'string' ? url : url.url, ORIGIN).toString();
+}
 
 // Loads sw.js in a sandbox with a stand-in for caches, fetch and the events
 // API, so the worker's real code decides what is served and from where.
@@ -19,15 +41,15 @@ function loadWorker(network) {
       if (!stores.has(name)) stores.set(name, new Map());
       const entries = stores.get(name);
       return {
-        addAll: async urls => { for (const url of urls) entries.set(new URL(url, ORIGIN).toString(), { body: 'precached' }); },
-        put: async (key, response) => { entries.set(typeof key === 'string' ? key : key.url, { body: response.__body }); }
+        addAll: async urls => { for (const url of urls) entries.set(absolute(url), { body: 'precached' }); },
+        put: async (key, response) => { entries.set(absolute(key), { body: response.__body }); }
       };
     },
     match: async key => {
-      const url = (typeof key === 'string' ? key : key.url).split('?')[0];
+      const url = absolute(key);
       for (const entries of stores.values()) {
         const hit = entries.get(url);
-        if (hit) return { __body: hit.body, status: 200, type: 'basic', clone() { return this; } };
+        if (hit) return { __body: hit.body, status: 200, ok: true, type: 'basic', clone() { return this; } };
       }
       return undefined;
     },
@@ -39,15 +61,15 @@ function loadWorker(network) {
     URL,
     console,
     Response: class {
-      constructor(body, init = {}) { this.__body = body; this.status = init.status || 200; this.type = 'basic'; }
+      constructor(body, init = {}) { this.__body = body; this.status = init.status || 200; this.type = 'basic'; this.ok = this.status >= 200 && this.status < 300; }
       clone() { return new this.constructor(this.__body, { status: this.status }); }
     },
     caches,
     fetch: async request => {
-      const url = (typeof request === 'string' ? request : request.url).split('?')[0];
+      const url = absolute(request);
       hits.set(url, (hits.get(url) || 0) + 1);
       if (!(url in network)) throw new Error('offline');
-      return { __body: network[url], status: 200, type: 'basic', clone() { return this; } };
+      return { __body: network[url], status: 200, ok: true, redirected: false, type: 'basic', clone() { return this; } };
     },
     self: {
       location: { origin: ORIGIN },
@@ -80,61 +102,79 @@ function loadWorker(network) {
   return { load, install: () => lifeEvent('install'), activate: () => lifeEvent('activate'), stores, hits, caches };
 }
 
-test('a page is fetched from the network every time, so a deploy is seen on the next visit', async () => {
+const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+
+test('pages outside the offline set are fetched from the network every time, so a deploy is seen on the next visit', async () => {
+  const network = { [`${ORIGIN}/founder`]: 'founder-v1' };
+  const worker = loadWorker(network);
+
+  assert.equal(await worker.load('/founder', 'navigate'), 'founder-v1');
+  network[`${ORIGIN}/founder`] = 'founder-v2';
+  assert.equal(await worker.load('/founder', 'navigate'), 'founder-v2');
+});
+
+test('pages kept for offline are served from the cache and refreshed in the background', async () => {
   const network = { [`${ORIGIN}/home`]: 'home-v1' };
   const worker = loadWorker(network);
 
   assert.equal(await worker.load('/home', 'navigate'), 'home-v1');
   network[`${ORIGIN}/home`] = 'home-v2';
-  assert.equal(await worker.load('/home', 'navigate'), 'home-v2');
+  assert.equal(await worker.load('/home', 'navigate'), 'home-v1', 'the cached page answers first');
+  await settle();
+  assert.equal(await worker.load('/home', 'navigate'), 'home-v2', 'the background fetch refreshes the cache');
 });
 
-test('stylesheets are fetched fresh and the ?v= variants share one cache entry', async () => {
+test('stylesheets are served from the cache and refreshed in the background', async () => {
   const network = { [`${ORIGIN}/styles.css`]: 'css-v1' };
   const worker = loadWorker(network);
 
-  assert.equal(await worker.load('/styles.css?v=old'), 'css-v1');
+  assert.equal(await worker.load('/styles.css'), 'css-v1');
   network[`${ORIGIN}/styles.css`] = 'css-v2';
-  assert.equal(await worker.load('/styles.css?v=old'), 'css-v2', 'a returning visitor should get the new stylesheet');
-
-  await worker.load('/styles.css?v=other');
-  const entry = worker.stores.get('ryncorp-2026-12-20');
-  assert.ok(entry, 'the worker should cache under its versioned name');
-  assert.equal(entry.size, 1, 'both ?v= variants should share one entry');
+  assert.equal(await worker.load('/styles.css'), 'css-v1', 'a returning visitor gets the cached stylesheet first');
+  await settle();
+  assert.equal(await worker.load('/styles.css'), 'css-v2');
+  assert.ok(worker.stores.has(CACHE_NAME), 'the worker should cache under its current name');
 });
 
-test('images and fonts are served from the cache and not refetched', async () => {
+test('images and fonts are served from the cache first and refreshed in the background', async () => {
   const network = { [`${ORIGIN}/images/logo.png`]: 'png-v1' };
   const worker = loadWorker(network);
 
   assert.equal(await worker.load('/images/logo.png'), 'png-v1');
   network[`${ORIGIN}/images/logo.png`] = 'png-v2';
-  assert.equal(await worker.load('/images/logo.png'), 'png-v1');
-  assert.equal(worker.hits.get(`${ORIGIN}/images/logo.png`), 1, 'the image should be read from the cache');
+  assert.equal(await worker.load('/images/logo.png'), 'png-v1', 'the cached image answers first');
+  await settle();
+  assert.equal(await worker.load('/images/logo.png'), 'png-v2', 'the next visit sees the refreshed image');
 });
 
-test('api calls and the apk are left to the network', async () => {
+test('api calls, the admin page and the apk are left to the network', async () => {
   const worker = loadWorker({});
   assert.equal(await worker.load('/api/mpesa/status/abc'), undefined);
+  assert.equal(await worker.load('/admin'), undefined);
   assert.equal(await worker.load('/assets/downloads/ryncorp-innovatives.apk'), undefined);
 });
 
-test('an offline visit still gets the cached page', async () => {
-  const network = { [`${ORIGIN}/founder`]: 'founder-v1' };
+test('an offline visit still gets the cached page, and other pages get the offline notice', async () => {
+  const network = { [`${ORIGIN}/home`]: 'home-v1' };
   const worker = loadWorker(network);
-  assert.equal(await worker.load('/founder', 'navigate'), 'founder-v1');
-  delete network[`${ORIGIN}/founder`];
-  assert.equal(await worker.load('/founder', 'navigate'), 'founder-v1');
+
+  assert.equal(await worker.load('/home', 'navigate'), 'home-v1');
+  delete network[`${ORIGIN}/home`];
+  assert.equal(await worker.load('/home', 'navigate'), 'home-v1');
+
+  const notice = await worker.load('/founder', 'navigate');
+  assert.match(notice, /Internet Connection Required/);
 });
 
 test('activating keeps only the current cache and precaches the offline files', async () => {
-  const worker = loadWorker({});
+  const network = Object.fromEntries(PRECACHED.map(url => [new URL(url, ORIGIN).toString(), 'ok']));
+  const worker = loadWorker(network);
   worker.stores.set('ryncorp-v1', new Map());
   await worker.install();
   await worker.activate();
 
   assert.equal(worker.stores.has('ryncorp-v1'), false, 'the old cache should be deleted');
-  const current = worker.stores.get('ryncorp-2026-12-20');
+  const current = worker.stores.get(CACHE_NAME);
   assert.ok(current, 'the current cache should exist');
   assert.ok(current.has(`${ORIGIN}/home`) && current.has(`${ORIGIN}/styles.css`), 'the offline files should be precached');
 });

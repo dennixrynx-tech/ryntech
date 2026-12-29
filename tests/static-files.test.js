@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
-const { server } = require('../server');
+const { server } = require('../server/server.js');
 
 const publicPaths = ['/', '/home', '/ryncorp-wifi', '/styles.css', '/images/RYNCORPLOGO.png', '/wifi-offers.json'];
 const privatePaths = [
